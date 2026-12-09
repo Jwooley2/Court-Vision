@@ -1,5 +1,23 @@
 # Court Vision — Mark's Project Status
 
+## December 8, 2026 — Founder-requested development restart
+
+**Product direction:** career-summary-first basketball comparisons; no season-by-season imports or PER/WS/BPM/VORP. TS% stays, individual honors and team titles remain distinct, and each profile gets an original reviewed story.
+
+**Live inspections:**
+- Supabase project `hflvhyzewmdvlfqzonbk` is `ACTIVE_HEALTHY`; Michael Jordan and LeBron James each have a regular and playoff career summary and complete currently selected core-accolade records. Jordan HOF true; LeBron HOF false. No live production DB records/schema changed during this December session.
+- Vercel project `court-vision` was unpaused and preview builds reenabled by founder request. A fresh **development preview** from `forge/comparisons-player-bios` was deployed and HTTP tested on directory, both profiles, and comparison. It works; a production/main release is still held until the draft-PR chain is reviewed.
+- The GitHub **main** branch remains at the November 2026 state. Draft PRs #17–#21 are still open; PR #21 carries the distinctive bios, real source-backed Jordan/LeBron head-to-head comparisons, and the approved career-only plan.
+- Scout issue #13 shows **10 partially collected new retired players**, as of Dec 4, zero fully verified/import-ready. Do **not** treat locally passing manifests or numerical checks as approval to publish, and do not import into production without source rights, backups and founder approval.
+- The existing daily Supabase check, weekly Scout collection, weekly Mark report and weekly Scout research schedules were already configured. No duplicate task was created in December.
+
+**Current engineering milestone:**
+- New incremental **draft PR #23** `forge/career-totals-pilot-20261208` adds a small source-reviewed Jordan/LeBron **career-totals read-only pilot** in the profiles and selectable head-to-head comparison. Points, rebounds, assists, steals and blocks totals are from official career records with freeze date, separate from playoff summaries; a game-count guard prevents mixing LeBron's 2025–26 snapshot with live 2026–27 values.
+- Added arithmetic/range/cutoff regression tests and `docs/regular-career-totals-migration-plan-2026-12-08.md` proposing a nullable one-row-per-player Supabase extension only after a genuine offsite backup, rollback and explicit founder approval. No migration executed and no paid project/branch created.
+- Preview and CI status must be read from the final GitHub/Vercel run; do not claim passed until actually verified. Source snapshots are temporary; before scaling, replace them with fully backed up per-player career totals in Supabase.
+
+**Next practical step:** review stacked PRs #18→#20→#21→#23; finalize the offsite backup/data-source-use approach, approve a narrow career-summary totals migration, and then graduate Scout's vetted 10 held player candidates. Browser interactions (metric toggles, reset and mobile UI) still need a real end-user test. Do not silently merge or release unreviewed code.
+
 _Last reviewed: 2026-11-06. This is a planning and coordination record, not a claim that any agent is running continuously._
 
 ## Latest verified milestone — November 6, 2026
