@@ -6,6 +6,7 @@ import { summarizeAccolades } from "@/lib/accolade-summary";
 import { groupLegacyHonors } from "@/lib/legacy-honors";
 import { readPlayoffShooting } from "@/lib/playoff-shooting-sources";
 import { getPlayerBio, renderBioSegments } from "@/lib/player-bios";
+import { getCareerTotals } from "@/lib/career-totals";
 
 function formatStat(value: number | string | null | undefined, decimals = 1) {
   if (value === null || value === undefined) return "—";
@@ -125,6 +126,7 @@ export default async function PlayerProfilePage({
   if (!profile) notFound();
   const { player, careerStats, accolades, playoffs } = profile;
   const bio = getPlayerBio(player.external_id);
+  const careerTotals = getCareerTotals(player.external_id, careerStats?.games_played);
   const playoffShooting = readPlayoffShooting(player.external_id, playoffs.games);
   const playoffSummary = playoffShooting && playoffs.summary
     ? { ...playoffs, summary: { ...playoffs.summary, career_fg_pct: playoffShooting.percentage } }
@@ -232,6 +234,34 @@ export default async function PlayerProfilePage({
         <p>SPG: {formatStat(careerStats?.career_spg)}</p>
         <p>BPG: {formatStat(careerStats?.career_bpg)}</p>
       </section>
+
+      {careerTotals && (
+        <section style={{ marginBottom: "2rem" }} aria-label="Regular-season career totals">
+          <h2>Regular-Season Career Totals</h2>
+          <div style={{
+            display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(115px, 1fr))",
+            gap: "0.85rem",
+          }}>
+            {([
+              ["Points", careerTotals.points],
+              ["Rebounds", careerTotals.rebounds],
+              ["Assists", careerTotals.assists],
+              ["Steals", careerTotals.steals],
+              ["Blocks", careerTotals.blocks],
+            ] as const).map(([label, value]) => (
+              <div key={label} style={{ border: "1px solid #444", borderRadius: 9, padding: "0.8rem", background: "#171717" }}>
+                <strong style={{ fontSize: "1.5rem" }}>{value == null ? "—" : value.toLocaleString("en-US")}</strong>
+                <div style={{ color: "#aaa" }}>{label}</div>
+              </div>
+            ))}
+          </div>
+          <p style={{ color: "#aaa", fontSize: "0.85rem" }}>
+            {careerTotals.sourceCutoff}. Regular season only; playoff totals are separate.
+            {" "}Career snapshot: <a href={careerTotals.primarySource} target="_blank" rel="noreferrer">NBA</a>
+            {" "}· <a href={careerTotals.crossCheckSource} target="_blank" rel="noreferrer">Basketball Reference</a>.
+          </p>
+        </section>
+      )}
 
       <section style={{ marginBottom: "2rem" }}>
         <h2>Efficiency</h2>

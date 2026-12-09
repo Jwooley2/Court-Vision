@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { readPlayers, readPlayerProfile } from "@/lib/player-data";
 import ComparisonBoard, { type ComparisonPlayer } from "./ComparisonBoard";
+import { getCareerTotals } from "@/lib/career-totals";
 
 type Query = { left?: string; right?: string };
 type LoadedProfile = NonNullable<Awaited<ReturnType<typeof readPlayerProfile>>>;
@@ -13,6 +14,7 @@ function n(value: unknown): number | null {
 
 function makeComparison(profile: LoadedProfile): ComparisonPlayer {
   const { player, careerStats, playoffs, accolades } = profile;
+  const totals = getCareerTotals(player.external_id, careerStats?.games_played);
   const awards = (accolades ?? []) as { league: string; accolade_name: string }[];
   const count = (name: string, league = "NBA") =>
     awards.filter(award => award.league === league && award.accolade_name === name).length;
@@ -26,6 +28,13 @@ function makeComparison(profile: LoadedProfile): ComparisonPlayer {
       bpg: n(careerStats?.career_bpg), fg: n(careerStats?.career_fg_pct),
       three: n(careerStats?.career_3p_pct), ft: n(careerStats?.career_ft_pct),
       ts: n(careerStats?.career_ts_pct),
+    },
+    totals: {
+      points: totals?.points ?? null,
+      rebounds: totals?.rebounds ?? null,
+      assists: totals?.assists ?? null,
+      steals: totals?.steals ?? null,
+      blocks: totals?.blocks ?? null,
     },
     playoffs: {
       games: n(playoffs.games), appearances: n(playoffs.seasons),

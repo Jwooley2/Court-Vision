@@ -14,6 +14,7 @@ import { summarizeStoredPlayoffCareer } from "./playoff-career";
 import { summarizePlayoffSeasons } from "./playoff-summary";
 import { readPlayoffShooting } from "./playoff-shooting-sources";
 import { getPlayerBio, renderBioSegments } from "./player-bios";
+import { getCareerTotals, careerTotalsIssues } from "./career-totals";
 import ComparePage from "../app/compare/page";
 import ComparisonBoard from "../app/compare/ComparisonBoard";
 
@@ -537,4 +538,61 @@ test("every currently hosted player directory card has its own short story tease
   assert.ok(html.includes("From the streets of Akron"));
   assert.ok(html.includes("Michael Jordan"));
   assert.ok(html.includes("LeBron James"));
+});
+
+test("curated regular career totals are internally consistent and bound to the exact career-game cutoff", () => {
+  const jordan = getCareerTotals("michael_jordan", 1072);
+  const lebron = getCareerTotals("lebron_james", "1622");
+  assert.ok(jordan);
+  assert.ok(lebron);
+  assert.deepEqual(careerTotalsIssues(jordan), []);
+  assert.deepEqual(careerTotalsIssues(lebron), []);
+  assert.equal(jordan.points, 32292);
+  assert.equal(jordan.assists, 5633);
+  assert.equal(lebron.points, 43440);
+  assert.equal(lebron.rebounds, 12095);
+  assert.equal(getCareerTotals("lebron_james", 1630), null, "active season cannot borrow an older career-total snapshot");
+  assert.equal(getCareerTotals("unreviewed_player", 1000), null);
+  assert.equal(getCareerTotals("michael_jordan", null), null);
+});
+
+test("featured player profile displays sourced regular career totals only when snapshot games match", async () => {
+  fixture(url => {
+    if (url.pathname.endsWith("/players"))
+      return response([{ id: 1, name: "Michael Jordan", external_id: "michael_jordan" }]);
+    if (url.pathname.endsWith("/player_career_stats"))
+      return response([{ games_played: 1072, career_ppg: 30.1 }]);
+    return response([]);
+  });
+  const html = renderToStaticMarkup(await PlayerProfilePage({params: Promise.resolve({id:"1"})}));
+  assert.ok(html.includes("Regular-Season Career Totals"));
+  assert.ok(html.includes("32,292"));
+  assert.ok(html.includes("5,633"));
+  assert.ok(html.includes("Source") || html.includes("Career snapshot"));
+  assert.ok(html.includes("Basketball Reference"));
+});
+
+test("comparison offers a selective career totals category while keeping TS% and avoiding invented metrics", () => {
+  const left = {
+    id: 1, name: "Michael Jordan", position: "SG", cutoff: "full retired career",
+    career: { games: 1072, ppg: 30.1, ts: 0.569 },
+    totals: { points: 32292, rebounds: 6672, assists: 5633, steals: 2514, blocks: 893 },
+    playoffs: { games: 179, appearances: 13, ppg: 33.4 },
+    honors: { championships: 6, mvps: 5 }, playoffGames: 179,
+  };
+  const right = {
+    id: 7, name: "LeBron James", position: "SF", cutoff: "2025–26",
+    career: { games: 1622, ppg: 26.8, ts: 0.590 },
+    totals: { points: 43440, rebounds: 12095, assists: 12016, steals: 2417, blocks: 1185 },
+    playoffs: { games: 302, appearances: 19, ppg: 28.2 },
+    honors: { championships: 4, mvps: 4 }, playoffGames: 302,
+  };
+  const html = renderToStaticMarkup(createElement(ComparisonBoard, {left,right}));
+  assert.ok(html.includes("Career Totals"));
+  assert.ok(html.includes("Career points"));
+  assert.ok(html.includes("32,292"));
+  assert.ok(html.includes("43,440"));
+  assert.ok(html.includes("True shooting"));
+  assert.ok(!html.includes("Win Shares"));
+  assert.ok(!html.includes("PER:"));
 });

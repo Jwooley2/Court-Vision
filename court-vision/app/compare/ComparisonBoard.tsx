@@ -9,11 +9,12 @@ export type ComparisonPlayer = {
   cutoff: string;
   career: Record<string, number | null>;
   playoffs: Record<string, number | null>;
+  totals?: Record<string, number | null>;
   honors: Record<string, number | null>;
   playoffGames: number | null;
 };
 
-type GroupName = "Regular Season" | "Playoffs" | "Accomplishments";
+type GroupName = "Regular Season" | "Career Totals" | "Playoffs" | "Accomplishments";
 
 const STAT_ROWS: Record<GroupName, { key: string; label: string; pct?: boolean }[]> = {
   "Regular Season": [
@@ -27,6 +28,13 @@ const STAT_ROWS: Record<GroupName, { key: string; label: string; pct?: boolean }
     { key: "three", label: "3-point %", pct: true },
     { key: "ft", label: "Free throw %", pct: true },
     { key: "ts", label: "True shooting %", pct: true },
+  ],
+  "Career Totals": [
+    { key: "points", label: "Career points" },
+    { key: "rebounds", label: "Career rebounds" },
+    { key: "assists", label: "Career assists" },
+    { key: "steals", label: "Career steals" },
+    { key: "blocks", label: "Career blocks" },
   ],
   "Playoffs": [
     { key: "games", label: "Playoff games" },
@@ -61,7 +69,7 @@ function fmt(value: number | null | undefined, pct?: boolean) {
 /** Transparent, no universal 'GOAT score': each fan chooses what matters. */
 export default function ComparisonBoard({ left, right }: { left: ComparisonPlayer; right: ComparisonPlayer }) {
   const [enabled, setEnabled] = useState<Record<GroupName, boolean>>({
-    "Regular Season": true, Playoffs: true, Accomplishments: true,
+    "Regular Season": true, "Career Totals": true, Playoffs: true, Accomplishments: true,
   });
   const [selected, setSelected] = useState<string[]>(Object.entries(STAT_ROWS).flatMap(([group, rows]) =>
     rows.map(row => group + ":" + row.key)));
@@ -100,14 +108,14 @@ export default function ComparisonBoard({ left, right }: { left: ComparisonPlaye
           </div>
         </details>
         <button type="button" style={{ marginTop: "1rem", background: "#292929", color: "#fff", border: "1px solid #666", borderRadius: 6, padding: "0.45rem 0.7rem", cursor: "pointer" }}
-          onClick={() => { setEnabled({ "Regular Season": true, Playoffs: true, Accomplishments: true }); setSelected(Object.entries(STAT_ROWS).flatMap(([group, rows]) => rows.map(row => group + ":" + row.key))); setShowDifferencesOnly(false); }}>
+          onClick={() => { setEnabled({ "Regular Season": true, "Career Totals": true, Playoffs: true, Accomplishments: true }); setSelected(Object.entries(STAT_ROWS).flatMap(([group, rows]) => rows.map(row => group + ":" + row.key))); setShowDifferencesOnly(false); }}>
           Reset comparison
         </button>
       </div>
       {!hasAny && <p role="status">Select at least one category and statistic to compare.</p>}
       {(Object.keys(STAT_ROWS) as GroupName[]).filter(group => enabled[group]).map(group => {
-        const l = group === "Regular Season" ? left.career : group === "Playoffs" ? left.playoffs : left.honors;
-        const r = group === "Regular Season" ? right.career : group === "Playoffs" ? right.playoffs : right.honors;
+        const l = group === "Regular Season" ? left.career : group === "Career Totals" ? (left.totals ?? {}) : group === "Playoffs" ? left.playoffs : left.honors;
+        const r = group === "Regular Season" ? right.career : group === "Career Totals" ? (right.totals ?? {}) : group === "Playoffs" ? right.playoffs : right.honors;
         const rows = STAT_ROWS[group].filter(row => selected.includes(group + ":" + row.key) &&
           (!showDifferencesOnly || fmt(l[row.key], row.pct) !== fmt(r[row.key], row.pct)));
         if (rows.length === 0) return null;
@@ -134,7 +142,7 @@ export default function ComparisonBoard({ left, right }: { left: ComparisonPlaye
         );
       })}
       <p style={{ color: "#aaa", fontSize: "0.875rem" }}>
-        Statistics reflect available career records, not era-adjusted equivalents.
+        Regular-season totals are frozen source-reviewed career snapshots; active-player totals may be newer elsewhere. Statistics are not era-adjusted equivalents.
         A dash means unavailable, not zero. {left.name}: {left.cutoff}. {right.name}: {right.cutoff}.
         Championship titles are separate from individual awards.
       </p>
