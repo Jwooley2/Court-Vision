@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "source_snapshot": "court-vision-career-batch-2026-12-04.zip",
+  "reviewed_on": "2026-12-08",
+  "publication_approved": false,
+  "allow_import": false,
+  "note": "Official-source verified SUPPLEMENTS to Scout's 10-person collected-but-held package. Do not merge blindly: compare against imported award-event IDs, categories, source labels and established team-vs-individual counting rules. All items are RESEARCH ONLY, not production changes.",
+  "items": [
+    {
+      "external_id": "kobe_bryant",
+      "scope": "NBA individual",
+      "category": "scoring_title",
+      "count": 2,
+      "verified_event_years": [
+        2006,
+        2007
+      ],
+      "season_labels": [
+        "2005-06",
+        "2006-07"
+      ],
+      "evidence_status": "official_NBA_year_and_count_confirmed",
+      "reason": "Scout staging omitted scoring-title count due to inconsistent phrasing on a Hall of Fame bio. Official NBA league scoring champions confirm exactly two PPG scoring titles.",
+      "official_sources": [
+        "https://www.nba.com/news/nba-players-with-multiple-scoring-titles",
+        "https://www.nba.com/news/history-season-review-2005-06",
+        "https://www.nba.com/news/history-season-review-2006-07"
+      ]
+    },
+    {
+      "external_id": "bill_russell",
+      "scope": "Olympic",
+      "category": "olympic_gold_medal",
+      "count": 1,
+      "verified_event_years": [
+        1956
+      ],
+      "season_labels": [
+        "Melbourne 1956"
+      ],
+      "evidence_status": "official_USA_and_FIBA_confirmed",
+      "reason": "Scout file listed no verified Olympic medals, but Russell was a 1956 United States gold-medal team member. Olympic medal is separate from NBA individual honors; do not count an absent Scout record as zero.",
+      "official_sources": [
+        "https://www.usab.com/news/2023/02/bill-russell-feature",
+        "https://www.fiba.basketball/en/news/Olympic-Legends-1956-Melbourne-Games",
+        "https://www.nba.com/celtics/russell"
+      ]
+    },
+    {
+      "external_id": "hakeem_olajuwon",
+      "scope": "NBA statistical leader",
+      "category": "rebounds_leader",
+      "count": 2,
+      "verified_event_years": null,
+      "season_labels": null,
+      "evidence_status": "official_NBA_count_only_years_pending",
+      "reason": "Scout's selected counts excluded twice leading the league in rebounds; do not invent seasons before checking the NBA leaders by year.",
+      "official_sources": [
+        "https://www.nba.com/news/houston-rockets-single-season-blocks-per-game-leaders",
+        "https://www.nba.com/news/all-time-all-nba-defensive-first-team-houston-rockets"
+      ]
+    },
+    {
+      "external_id": "hakeem_olajuwon",
+      "scope": "NBA statistical leader",
+      "category": "blocks_leader",
+      "count": 3,
+      "verified_event_years": null,
+      "season_labels": null,
+      "evidence_status": "official_NBA_count_only_years_pending",
+      "reason": "Scout's selected counts excluded three blocks titles; individual season-ending years remain to be checked.",
+      "official_sources": [
+        "https://www.nba.com/news/houston-rockets-single-season-blocks-per-game-leaders",
+        "https://www.nba.com/news/all-time-all-nba-defensive-first-team-houston-rockets"
+      ]
+    },
+    {
+      "external_id": "kareem_abdul_jabbar",
+      "scope": "NBA individual",
+      "category": "scoring_title",
+      "count": 2,
+      "verified_event_years": null,
+      "season_labels": null,
+      "evidence_status": "official_NBA_count_only_years_pending",
+      "reason": "Scout's selected counts omitted Kareem's two scoring titles; verify year labels before creating award events.",
+      "official_sources": [
+        "https://www.nba.com/news/history-nba-legend-kareem-abdul-jabbar",
+        "https://www.nba.com/news/nba-players-with-multiple-scoring-titles"
+      ]
+    },
+    {
+      "external_id": "bill_russell",
+      "scope": "Naismith Hall of Fame",
+      "category": "coach_induction_separate_from_player",
+      "count": 1,
+      "verified_event_years": [
+        2021
+      ],
+      "season_labels": [
+        "Class of 2021"
+      ],
+      "evidence_status": "official_NBA_team_confirmed",
+      "reason": "Russell is individually inducted as a PLAYER (class of 1975) and separately as COACH (class of 2021); don't count two player inductions or change player-hall-of-fame boolean.",
+      "official_sources": [
+        "https://www.nba.com/celtics/russell"
+      ]
+    }
+  ],
+  "important_policy_notes": [
+    "Team championships, Olympic medals, player vs coach HOF inductees and selected NBA individual awards are separate achievements.",
+    "Finals MVP award began in 1969: do not give Russell hypothetical retroactive Finals MVPs.",
+    "NBA 3PT absent for players who retired before the three-point line; historic STL/BLK unavailable is NULL, never zero.",
+    "Source count verification does not establish fully reconciled distinct award events, full player publication rights, or reviewed biography acceptance."
+  ]
+}
