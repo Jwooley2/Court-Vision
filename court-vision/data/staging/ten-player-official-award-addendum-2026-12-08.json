@@ -104,12 +104,70 @@
       "official_sources": [
         "https://www.nba.com/celtics/russell"
       ]
+    },
+    {
+      "external_id": "oscar_robertson",
+      "scope": "NBA other individual",
+      "category": "all_star_game_mvp",
+      "count": 3,
+      "verified_event_years": [
+        1961,
+        1964,
+        1969
+      ],
+      "season_labels": [
+        "1961 All-Star Game",
+        "1964 All-Star Game",
+        "1969 All-Star Game"
+      ],
+      "evidence_status": "official_NBA_year_and_count_confirmed",
+      "reason": "Scout's count of 3 is already correct; confirm the exact event years and keep All-Star Game MVP separate from regular-season MVP and All-Star selections.",
+      "official_sources": [
+        "https://www.nba.com/news/history-all-star-game-mvp",
+        "https://www.nba.com/news/history-nba-legend-oscar-robertson"
+      ]
+    },
+    {
+      "external_id": "oscar_robertson",
+      "scope": "NBA statistical leader",
+      "category": "official_assists_leader_conflicting_count",
+      "count": null,
+      "verified_event_years": null,
+      "season_labels": null,
+      "evidence_status": "conflict_review__not_importable",
+      "reason": "An NBA Sacramento/Kings feature says Robertson led assists per game seven times; NBA history/annual leader tables and basketball award lists give six officially credited assist-leader seasons (1960-61, 1961-62, 1963-64, 1964-65, 1965-66, 1968-69). The historic scoring/assist title was awarded by TOTAL assists rather than per-game average before 1969-70. Do not translate per-game leadership into an official season-title count without matching Court Vision's award policy.",
+      "official_sources": [
+        "https://www.nba.com/news/all-nba-first-team-players-sacramento-kings",
+        "https://www.nba.com/news/history-nba-legend-oscar-robertson",
+        "https://www.landofbasketball.com/awards/nba_assists_leader_player.htm"
+      ]
+    },
+    {
+      "external_id": "hakeem_olajuwon",
+      "scope": "NBA individual",
+      "category": "defensive_player_of_year",
+      "count": 2,
+      "verified_event_years": [
+        1993,
+        1994
+      ],
+      "season_labels": [
+        "1992-93",
+        "1993-94"
+      ],
+      "evidence_status": "official_NBA_year_count_confirmed",
+      "reason": "Scout's count and events already correct. Additional NBA Rockets reporting confirms both years. Avoid duplicate event on normalized import.",
+      "official_sources": [
+        "https://www.nba.com/news/defensive-player-of-the-year-houston-rockets",
+        "https://www.nba.com/news/all-time-all-nba-defensive-first-team-houston-rockets"
+      ]
     }
   ],
   "important_policy_notes": [
     "Team championships, Olympic medals, player vs coach HOF inductees and selected NBA individual awards are separate achievements.",
     "Finals MVP award began in 1969: do not give Russell hypothetical retroactive Finals MVPs.",
     "NBA 3PT absent for players who retired before the three-point line; historic STL/BLK unavailable is NULL, never zero.",
-    "Source count verification does not establish fully reconciled distinct award events, full player publication rights, or reviewed biography acceptance."
+    "Source count verification does not establish fully reconciled distinct award events, full player publication rights, or reviewed biography acceptance.",
+    "Oscar Robertson: NBA team writeups say seven season assist-per-game leads while officially credited assist-title seasons appear to be six (pre-1969-70 titles based on assists TOTAL). This is a REAL category conflict; do not guess or mark reconciled."
   ]
 }
