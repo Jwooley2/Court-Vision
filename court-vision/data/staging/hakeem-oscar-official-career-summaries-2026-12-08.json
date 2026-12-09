@@ -1,0 +1,171 @@
+{
+  "schema_version": "court_vision_career_only_1.0",
+  "generated_date": "2026-12-08",
+  "allow_production_import": false,
+  "summary": "Hakeem and Oscar four source-checked NBA career aggregate records; no season rows or advanced figures except TS%.",
+  "publication_gate": "award completeness + rights + bio approval + backup/rollback + founder explicit import approval",
+  "players": [
+    {
+      "external_id": "hakeem_olajuwon",
+      "carried_original_package": "court-vision-career-batch-2026-12-04.zip",
+      "identity": "inherited from Scout original; source-checked totals only",
+      "regular": {
+        "league": "NBA",
+        "scope": "career_regular",
+        "games": 1238,
+        "seasons": 18,
+        "totals": {
+          "points": 26946,
+          "rebounds": 13748,
+          "assists": 3058,
+          "steals": 2162,
+          "blocks": 3830,
+          "fgm": 10749,
+          "fga": 20991,
+          "three_pm": 25,
+          "three_pa": 124,
+          "ftm": 5423,
+          "fta": 7621
+        },
+        "averages": {
+          "points_per_game": 21.765751211631663,
+          "rebounds_per_game": 11.105008077544426,
+          "assists_per_game": 2.470113085621971,
+          "steals_per_game": 1.7463651050080775,
+          "blocks_per_game": 3.0936995153473346
+        },
+        "shooting": {
+          "fg_pct": 0.5120766042589682,
+          "three_pct": 0.20161290322580644,
+          "ft_pct": 0.7115864059834668,
+          "ts_pct": 0.5534368704876389
+        },
+        "source_cutoff": "retired full NBA career",
+        "official_source": "https://www.nba.com/stats/alltime-leaders?SeasonType=Regular+Season&StatCategory=STL",
+        "source_validation": "all comparable integer measures matched NBA.com all-time leaders as of 2026-12-08; not a license determination",
+        "verification_status": "primary_source_career_totals_checked"
+      },
+      "playoffs": {
+        "league": "NBA",
+        "scope": "career_playoffs",
+        "games": 145,
+        "totals": {
+          "points": 3755,
+          "rebounds": 1621,
+          "assists": 458,
+          "steals": 245,
+          "blocks": 472,
+          "fgm": 1504,
+          "fga": 2847,
+          "three_pm": 4,
+          "three_pa": 18,
+          "ftm": 743,
+          "fta": 1034
+        },
+        "averages": {
+          "points_per_game": 25.896551724137932,
+          "rebounds_per_game": 11.179310344827586,
+          "assists_per_game": 3.1586206896551725,
+          "steals_per_game": 1.6896551724137931,
+          "blocks_per_game": 3.2551724137931033
+        },
+        "shooting": {
+          "fg_pct": 0.5282753775904461,
+          "three_pct": 0.2222222222222222,
+          "ft_pct": 0.718568665377176,
+          "ts_pct": 0.5686016790027741
+        },
+        "source_cutoff": "retired full NBA postseason career",
+        "official_source": "https://www.nba.com/stats/alltime-leaders?ActiveFlag=No&SeasonType=Playoffs",
+        "source_validation": "all comparable integer measures matched NBA.com all-time leaders as of 2026-12-08; not a license determination",
+        "verification_status": "primary_source_career_totals_checked"
+      },
+      "source_rights_review": "pending",
+      "honors_complete": false,
+      "bio_approved": false,
+      "publication_status": "HELD_NOT_IMPORTABLE",
+      "coverage_note": "All five standard box totals tracked in NBA era."
+    },
+    {
+      "external_id": "oscar_robertson",
+      "carried_original_package": "court-vision-career-batch-2026-12-04.zip",
+      "identity": "inherited from Scout original; source-checked totals only",
+      "regular": {
+        "league": "NBA",
+        "scope": "career_regular",
+        "games": 1040,
+        "seasons": 14,
+        "totals": {
+          "points": 26710,
+          "rebounds": 7804,
+          "assists": 9887,
+          "steals": null,
+          "blocks": null,
+          "fgm": 9508,
+          "fga": 19620,
+          "three_pm": null,
+          "three_pa": null,
+          "ftm": 7694,
+          "fta": 9185
+        },
+        "averages": {
+          "points_per_game": 25.682692307692307,
+          "rebounds_per_game": 7.503846153846154,
+          "assists_per_game": 9.506730769230769,
+          "steals_per_game": null,
+          "blocks_per_game": null
+        },
+        "shooting": {
+          "fg_pct": 0.48460754332313966,
+          "three_pct": null,
+          "ft_pct": 0.8376701143168209,
+          "ts_pct": 0.5644213782785464
+        },
+        "source_cutoff": "retired full NBA career",
+        "official_source": "https://www.nba.com/stats/alltime-leaders?ActiveFlag=No&PerMode=Totals&SeasonType=Regular+Season",
+        "source_validation": "all comparable integer measures matched NBA.com all-time leaders as of 2026-12-08; not a license determination",
+        "verification_status": "primary_source_career_totals_checked"
+      },
+      "playoffs": {
+        "league": "NBA",
+        "scope": "career_playoffs",
+        "games": 86,
+        "totals": {
+          "points": 1910,
+          "rebounds": 578,
+          "assists": 769,
+          "steals": null,
+          "blocks": null,
+          "fgm": 675,
+          "fga": 1466,
+          "three_pm": null,
+          "three_pa": null,
+          "ftm": 560,
+          "fta": 655
+        },
+        "averages": {
+          "points_per_game": 22.209302325581394,
+          "rebounds_per_game": 6.72093023255814,
+          "assists_per_game": 8.94186046511628,
+          "steals_per_game": null,
+          "blocks_per_game": null
+        },
+        "shooting": {
+          "fg_pct": 0.46043656207366984,
+          "three_pct": null,
+          "ft_pct": 0.8549618320610687,
+          "ts_pct": 0.544407707216965
+        },
+        "source_cutoff": "retired full NBA postseason career",
+        "official_source": "https://www.nba.com/stats/alltime-leaders?SeasonType=Playoffs&StatCategory=FTM",
+        "source_validation": "all comparable integer measures matched NBA.com all-time leaders as of 2026-12-08; not a license determination",
+        "verification_status": "primary_source_career_totals_checked"
+      },
+      "source_rights_review": "pending",
+      "honors_complete": false,
+      "bio_approved": false,
+      "publication_status": "HELD_NOT_IMPORTABLE",
+      "coverage_note": "STL and BLK tracked only in late NBA career and left null; pre-3PT era means 3PM/3PA null; published subtotals excluded."
+    }
+  ]
+}

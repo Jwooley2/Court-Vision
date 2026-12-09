@@ -1,0 +1,191 @@
+{
+  "schema_version": "1.0-review-only",
+  "batch": "court-vision-scout-ten-player-bios-2026-12-08",
+  "editorial_policy": "court-vision/docs/player-biography-editorial-policy.md",
+  "allow_production_import": false,
+  "license_note": "Original editorial writing; supporting source pages are citations, not a grant to copy databases or full articles.",
+  "status": "draft_fact_anchor_source_found__founder_editorial_approval_pending",
+  "reviewed_date": "2026-12-08",
+  "players": [
+    {
+      "external_id": "kareem_abdul_jabbar",
+      "name": "Kareem Abdul-Jabbar",
+      "bio": "Before the skyhook was a signature, it was a warning. The UCLA star grew into a basketball chess master, sending the same impossibly high shot over defenders who knew exactly what was coming. **Kareem Abdul-Jabbar** stacked six MVPs and six championships while making the game's most recognizable weapon look almost effortless. Everyone saw it coming; almost nobody could do a thing about it.",
+      "narrative_facts": [
+        "Three NCAA titles with UCLA",
+        "Signature skyhook",
+        "Six NBA MVP awards",
+        "Six NBA championships"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-kareem-abdul-jabbar",
+        "https://www.nba.com/news/history-top-moments-kareem-record"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "magic_johnson",
+      "name": "Magic Johnson",
+      "bio": "At 6-foot-9, **“Magic” Johnson** played point guard like he'd borrowed a giant's body and brought a magician's hands. When Kareem was sidelined in Game 6 of the 1980 Finals, the rookie scored 42 points and helped close out the title. Five championships later, his grin, court vision, and dazzling passes had given the Lakers an identity: **Showtime**. He didn't just find the open man—he made everybody look up.",
+      "narrative_facts": [
+        "Six-foot-nine point guard",
+        "42 points in the title-clinching 1980 Finals Game 6",
+        "Five NBA championships",
+        "Showtime Lakers"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-magic-johnson",
+        "https://www.nba.com/news/history-finals-moments-magic-johnson-steps-in-at-center-in-1980"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "larry_bird",
+      "name": "Larry Bird",
+      "bio": "From the small town of French Lick, Indiana, **“Larry Legend”** brought a shooter's touch and a trash-talker’s confidence to Boston. One night against Portland, he sank ten baskets left-handed on his way to a 47-point triple-double—as if the right hand needed a rest. Three straight MVPs and three championships later, **Bird** had made the Celtics feared again. He didn't need to run past you when he could think two plays ahead.",
+      "narrative_facts": [
+        "French Lick upbringing",
+        "1986 Portland game: 10 left-handed made field goals, 47 points and triple-double",
+        "Three consecutive MVP awards",
+        "Three NBA championships"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-larry-bird",
+        "https://www.nba.com/news/week-history-larry-bird-left-handed-triple-double"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "wilt_chamberlain",
+      "name": "Wilt Chamberlain",
+      "bio": "They called him **“Wilt the Stilt”**, but even that nickname felt too small. One night he scored 100; for an entire season he averaged 50.4 points, daring the record book to keep up. Four MVPs, two championships, and a career record 23,924 rebounds later, **Wilt Chamberlain** had become less a stat-sheet entry than a challenge to its limits. Basketball measured the impossible—and kept finding Wilt's fingerprints all over it.",
+      "narrative_facts": [
+        "NBA-record 100-point game",
+        "1961–62 average of 50.4 PPG",
+        "Four MVP awards and two championships",
+        "23,924 career rebounds"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-wilt-chamberlain",
+        "https://www.hoophall.com/hall-of-famers/wilt-chamberlain"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "bill_russell",
+      "name": "Bill Russell",
+      "bio": "**Bill Russell** never needed a box score to explain what had just happened. He made defense contagious, turned rebounds into fast breaks, and gave Boston the backbone of a dynasty that claimed eleven titles. A five-time MVP and pioneering player-coach, Russell wasn't chasing the brightest spotlight—he was deciding who got to celebrate when the lights went out. Some of his greatest work couldn't even be counted: the league didn't yet record blocked shots.",
+      "narrative_facts": [
+        "Eleven NBA championships",
+        "Five NBA MVP awards",
+        "Player-coach and trailblazing Black head coach",
+        "Official blocked shots were not recorded in Russell's era"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-bill-russell",
+        "https://www.nba.com/celtics/russell"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "kobe_bryant",
+      "name": "Kobe Bryant",
+      "bio": "**Kobe Bryant** arrived in Los Angeles straight from high school carrying a confidence that didn't ask permission. **“The Black Mamba”** turned obsessive preparation into a nightly challenge, from an 81-point eruption to five championship parades. He hunted tough shots, trusted his work, and gave an entire generation a name for that relentless pursuit: **Mamba Mentality**. When the game was on the line, Kobe wanted the ball—and everyone in the building knew it.",
+      "narrative_facts": [
+        "Entered NBA from high school in 1996",
+        "81-point NBA game in January 2006",
+        "Five NBA championships",
+        "Black Mamba and Mamba Mentality"
+      ],
+      "sources": [
+        "https://www.nba.com/news/kobe-bryant-10-things-to-know",
+        "https://www.hoophall.com/hall-of-famers/kobe-bryant"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "shaquille_o_neal",
+      "name": "Shaquille O'Neal",
+      "bio": "**Shaquille O'Neal** didn't enter the paint so much as claim it. There was the size, the thunderous dunk, the chaos around the rim—and then a grin big enough to remind everyone that basketball was supposed to be fun, too. Three consecutive Finals MVPs helped power the Lakers to a three-peat, and Shaq finished with four NBA championships. Opponents could spend all week planning for **“Diesel”**; moving him was another matter.",
+      "narrative_facts": [
+        "Three consecutive Finals MVP awards in 2000, 2001 and 2002",
+        "Three-peat with Lakers",
+        "Four career NBA championships",
+        "Shaq's Diesel nickname"
+      ],
+      "sources": [
+        "https://www.nba.com/lakers/news/160403_shaqhof",
+        "https://www.hoophall.com/hall-of-famers/shaquille-oneal"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "tim_duncan",
+      "name": "Tim Duncan",
+      "bio": "**Tim Duncan** grew up in the Virgin Islands dreaming of Olympic swimming, until Hurricane Hugo devastated the local pools and changed his course. Basketball's unlikely gift was **“The Big Fundamental”**: a bank-shot artist who quietly dismantled teams without the theatrics. Five championships, two MVPs, and an entire NBA career in San Antonio later, he had made excellence look almost routine. It only looked ordinary until you noticed who kept winning.",
+      "narrative_facts": [
+        "St. Croix swimming upbringing and Hurricane Hugo",
+        "The Big Fundamental nickname",
+        "Five championships and two NBA MVPs",
+        "Entire NBA career with San Antonio Spurs"
+      ],
+      "sources": [
+        "https://www.nba.com/news/archive-75-tim-duncan",
+        "https://www.nba.com/news/history-top-moments-key-superstars-retire-in-2010s"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "hakeem_olajuwon",
+      "name": "Hakeem Olajuwon",
+      "bio": "The game seemed to slow down whenever **“The Dream”** caught the ball. A pivot, a feint, one more impossible turn—and defenders were still searching for the shot he'd already made. From Nigeria to Houston, **Hakeem Olajuwon** turned footwork into art and defense into terror, becoming league MVP, Defensive Player of the Year, and Finals MVP in the same 1994 season. Houston got back-to-back titles; basketball got the **Dream Shake**.",
+      "narrative_facts": [
+        "Nigeria to Houston basketball path",
+        "The Dream / Dream Shake",
+        "1994 MVP, DPOY and Finals MVP",
+        "1994 and 1995 NBA championships"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-hakeem-olajuwon",
+        "https://www.hoophall.com/hall-of-famers/hakeem-olajuwon"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    },
+    {
+      "external_id": "oscar_robertson",
+      "name": "Oscar Robertson",
+      "bio": "Long before the triple-double became a nightly headline, **“The Big O”** made it a season-long statement. **Oscar Robertson** could score, rebound, and create in the same possession, averaging a triple-double in 1961–62 when nobody had shown the NBA how to do it. He later helped Milwaukee win a championship—and fought for players' rights away from the court. The game didn't just have to keep up with Oscar; the league's rules had to catch up, too.",
+      "narrative_facts": [
+        "First to average NBA season-long triple-double in 1961–62",
+        "1971 NBA champion with Milwaukee Bucks",
+        "NBA Players Association leadership and antitrust suit",
+        "Big O nickname"
+      ],
+      "sources": [
+        "https://www.nba.com/news/history-nba-legend-oscar-robertson",
+        "https://www.nba.com/news/archive-75-oscar-robertson"
+      ],
+      "editorial_status": "awaiting_founder_review",
+      "fact_anchor_review": "official NBA and Naismith sources identified; final line-edit and fact approval required",
+      "publish_approved": false
+    }
+  ]
+}
