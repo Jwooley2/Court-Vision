@@ -108,7 +108,7 @@ export default function ComparisonBoard({ left, right }: { left: ComparisonPlaye
           </div>
         </details>
         <button type="button" style={{ marginTop: "1rem", background: "#292929", color: "#fff", border: "1px solid #666", borderRadius: 6, padding: "0.45rem 0.7rem", cursor: "pointer" }}
-          onClick={() => { setEnabled({ "Regular Season": true, Playoffs: true, Accomplishments: true }); setSelected(Object.entries(STAT_ROWS).flatMap(([group, rows]) => rows.map(row => group + ":" + row.key))); setShowDifferencesOnly(false); }}>
+          onClick={() => { setEnabled({ "Regular Season": true, "Career Totals": true, Playoffs: true, Accomplishments: true }); setSelected(Object.entries(STAT_ROWS).flatMap(([group, rows]) => rows.map(row => group + ":" + row.key))); setShowDifferencesOnly(false); }}>
           Reset comparison
         </button>
       </div>
