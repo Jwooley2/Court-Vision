@@ -16,6 +16,8 @@ export type CareerProfile = {
   statsSource?: string;
   playoffSource?: string;
   seasonSource?: string;
+  dataSource?: string;
+  regularCorrectionSource?: string;
 };
 
 export function averageFor(line: CareerLine, stat: CountingStat) {
