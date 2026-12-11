@@ -57,10 +57,10 @@ test("preview fixtures load through the SDK without real configuration or networ
   assert.equal(calls.length, 0);
 });
 
-test("preview fixture filters handle search, position, era and no matches", async () => {
+test("preview fixture filters handle search, position, playing decade and no matches", async () => {
   process.env.VERCEL_ENV = "preview";
   process.env.COURT_VISION_PREVIEW_FIXTURES = "true";
-  assert.equal((await readPlayers({ search: "guard", position: "PG", era: "2020s" }))[0].id, 9001);
+  assert.equal((await readPlayers({ search: "guard", position: "PG", decade: "2020s" }))[0].id, 9001);
   assert.equal((await readPlayers({ search: "Forward" }))[0].id, 9002);
   assert.deepEqual(await readPlayers({ search: "No match" }), []);
   assert.deepEqual(await readPlayers({ search: "*?" }), []);
@@ -146,10 +146,11 @@ test("detail-table failure is unavailable, never a missing player", async () => 
 
 test("directory preserves filters and distinguishes no matches from an outage", async () => {
   fixture(() => response([]));
-  assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", era: "1990s" }), []);
+  assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", decade: "1990s" }), []);
   assert.equal(calls[0].searchParams.get("name"), "ilike.%Fixture%");
   assert.equal(calls[0].searchParams.get("position"), "eq.SG");
-  assert.equal(calls[0].searchParams.get("era"), "eq.1990s");
+  assert.equal(calls[0].searchParams.get("external_id"), "in.(michael_jordan,hakeem_olajuwon)");
+  assert.equal(calls[0].searchParams.has("era"), false);
   fixture(() => { throw new TypeError("fetch failed: private endpoint"); });
   await assert.rejects(readPlayers({}), { message: "Player data unavailable (unavailable)" });
   assert.equal(calls.length, 2);
@@ -277,4 +278,15 @@ test("new player uses the same template and does not invent totals, a bio or pla
   assert.equal(result.career.playoffs, null);
   assert.equal(result.career.regular?.points, null);
   assert.equal(calls.length, 3);
+});
+
+test("playing decades include verified appearances, not just a signature era", async () => {
+  const { getPlayingDecades, playerIdsActiveIn, parsePlayingDecade } = await import("./playing-decades");
+  assert.deepEqual(getPlayingDecades("michael_jordan"), ["1980s", "1990s", "2000s"]);
+  assert.deepEqual(getPlayingDecades("lebron_james"), ["2000s", "2010s", "2020s"]);
+  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["hakeem_olajuwon", "lebron_james", "michael_jordan"]);
+  assert.deepEqual(playerIdsActiveIn("1970s"), ["oscar_robertson"]);
+  assert.deepEqual(getPlayingDecades("unknown_player"), []);
+  assert.equal(parsePlayingDecade("modern"), undefined);
+  assert.equal(parsePlayingDecade(["1980s", "2000s"]), undefined);
 });
