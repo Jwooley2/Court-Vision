@@ -109,7 +109,7 @@ test("valid profile reads independent detail tables concurrently", async () => {
   fixture(async url => {
     if (url.pathname.endsWith("/players")) return response([{ id: 1, name: "Fixture Player" }]);
     detailStarts++;
-    if (detailStarts === 3) release();
+    if (detailStarts === 2) release();
     await allStarted;
     if (url.pathname.endsWith("/player_career_stats")) return response([{ games_played: 10 }]);
     return response([{ id: 1 }]);
@@ -117,8 +117,7 @@ test("valid profile reads independent detail tables concurrently", async () => {
   const profile = await readPlayerProfile("1");
   assert.equal(profile?.careerStats.games_played, 10);
   assert.equal(profile?.accolades.length, 1);
-  assert.equal(profile?.seasons.length, 1);
-  assert.equal(detailStarts, 3);
+  assert.equal(detailStarts, 2);
 });
 
 test("missing optional data stays missing rather than becoming zero", async () => {
@@ -126,7 +125,7 @@ test("missing optional data stays missing rather than becoming zero", async () =
   const profile = await readPlayerProfile("7");
   assert.equal(profile?.careerStats, null);
   assert.deepEqual(profile?.accolades, []);
-  assert.deepEqual(profile?.seasons, []);
+  assert.ok(!calls.some(url => url.pathname.endsWith("/player_seasons")));
 });
 
 test("incomplete profile renders unknown accolades, never fabricated zero totals", async () => {
@@ -232,25 +231,50 @@ test("Jordan’s playoff totals imply audited per-game figures and do not reuse 
   assert.equal(playoffs.tsPct, null);
 });
 
-test("player detail cards and legacy season controls pair theme surfaces with legible text", async () => {
+test("LeBron’s profile uses the career-first template and dated verified stats", async () => {
   fixture(url => {
     if (url.pathname.endsWith("/players")) {
-      return response([{ id: 7, name: "Fixture Player", position: "SF", era: "Modern" }]);
-    }
-    if (url.pathname.endsWith("/player_seasons")) {
-      return response([{
-        id: 1, season_type: "regular_season", season_label: "2020-21",
-        source_citation_required: true,
-      }]);
+      return response([{ id: 7, name: "LeBron James", external_id: "lebron_james", championships: 4, mvps: 4 }]);
     }
     return response([]);
   });
   const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "7" }) }));
+  assert.match(html, /King James/);
+  assert.ok(html.indexOf("King James") < html.indexOf("Career Stats"));
+  assert.match(html, /Through the 2025–26 season and 2026 playoffs/);
+  assert.match(html, /43,440/);
+  assert.match(html, /59\.0%/);
+  assert.match(html, /Championships<\/p><p[^>]+>4<\/p>/);
   assert.match(html, /background:var\(--surface\);color:var\(--text-primary\)/);
-  assert.match(html, /aria-pressed="true"[^>]*color:var\(--button-text\);background:var\(--accent\)/);
-  assert.match(html, /aria-pressed="false"[^>]*color:var\(--text-primary\);background:var\(--surface\)/);
-  assert.match(html, /border-bottom:1px solid var\(--border\)/);
-  assert.match(html, /color:var\(--text-secondary\)[^>]*>Advanced season data sourced from/);
-  assert.doesNotMatch(html, /(?:color|background|border)[^;">]*:\s*#[0-9a-f]{3,8}/i);
-  assert.doesNotMatch(html, /Air Jordan/);
+  assert.match(html, /aria-pressed="true"[^>]*background-color:var\(--accent\);color:var\(--button-text\)/);
+  assert.match(html, /aria-pressed="false"[^>]*background-color:var\(--surface\);color:var\(--text-primary\)/);
+  assert.doesNotMatch(html, /NBA Seasons|Advanced Stats|Air Jordan/);
+  assert.ok(!calls.some(url => url.pathname.endsWith("/player_seasons")));
+  const { getCareerProfile } = await import("./profile-career");
+  const { averageFor } = await import("./career-line");
+  const playoffs = getCareerProfile("lebron_james", null).career.playoffs!;
+  assert.equal(playoffs.points, 8521);
+  assert.equal(averageFor(playoffs, "points")?.toFixed(1), "28.2");
+  assert.equal(playoffs.tsPct?.toFixed(1), "58.3");
+});
+
+test("new player uses the same template and does not invent totals, a bio or playoff stats", async () => {
+  fixture(url => {
+    if (url.pathname.endsWith("/players")) return response([{ id: 21, name: "New Player", external_id: "new_player" }]);
+    if (url.pathname.endsWith("/player_career_stats")) return response([{ games_played: 5, career_ppg: 9.5, career_spg: 0 }]);
+    if (url.pathname.endsWith("/player_accolades")) return response([{ id: 1, accolade_type: "rookie_award", accolade_name: "NBA Rookie of the Year" }]);
+    throw new Error("No season requests expected");
+  });
+  const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "21" }) }));
+  assert.match(html, /career-stats-heading/);
+  assert.match(html, /9\.5<\/td><td[^>]+>—<\/td>/);
+  assert.match(html, /0\.0<\/td><td[^>]+>—<\/td>/);
+  assert.match(html, /<details/);
+  assert.doesNotMatch(html, /NBA Seasons|Advanced Stats|Air Jordan|King James/);
+  const { getCareerProfile } = await import("./profile-career");
+  const result = getCareerProfile("new_player", { games_played: 5, career_ppg: 9.5 });
+  assert.equal(result.bio, null);
+  assert.equal(result.career.playoffs, null);
+  assert.equal(result.career.regular?.points, null);
+  assert.equal(calls.length, 3);
 });
