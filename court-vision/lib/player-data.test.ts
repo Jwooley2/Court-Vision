@@ -133,7 +133,7 @@ test("incomplete profile renders unknown accolades, never fabricated zero totals
   const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "7" }) }));
   assert.ok(html.includes("This profile is incomplete"));
   assert.ok(html.includes("Accolade data is not available"));
-  assert.equal((html.match(/font-weight:bold">—<\/p>/g) ?? []).length, 8);
+  assert.equal((html.match(/font-weight:bold">—<\/p>/g) ?? []).length, 15);
   assert.equal((html.match(/font-weight:bold">0<\/p>/g) ?? []).length, 0);
 });
 
@@ -149,7 +149,7 @@ test("directory preserves filters and distinguishes no matches from an outage", 
   assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", decade: "1990s" }), []);
   assert.equal(calls[0].searchParams.get("name"), "ilike.%Fixture%");
   assert.equal(calls[0].searchParams.get("position"), "eq.SG");
-  assert.equal(calls[0].searchParams.get("external_id"), "in.(michael_jordan,hakeem_olajuwon)");
+  assert.equal(calls[0].searchParams.get("external_id"), "in.(magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
   assert.equal(calls[0].searchParams.has("era"), false);
   fixture(() => { throw new TypeError("fetch failed: private endpoint"); });
   await assert.rejects(readPlayers({}), { message: "Player data unavailable (unavailable)" });
@@ -214,7 +214,8 @@ test("Jordan gets a career-only profile and keeps accolade details without a sea
   assert.ok(html.includes("Olympic Gold Medal"));
   assert.ok(html.includes("<summary"));
   assert.ok(html.includes("basketball-reference.com/players/j/jordami01.html"));
-  assert.ok(!html.includes("NBA Seasons"));
+  assert.match(html, /NBA Seasons<\/dt><dd>15<\/dd>/);
+  assert.match(html, /Chicago Bulls, Washington Wizards/);
   assert.ok(!html.includes("Advanced Stats"));
   assert.ok(!html.includes("This profile is incomplete"));
   assert.equal(calls.length, 3);
@@ -229,7 +230,9 @@ test("Jordan’s playoff totals imply audited per-game figures and do not reuse 
   assert.equal(playoffs.points, 5987);
   assert.equal((playoffs.points / playoffs.games).toFixed(1), "33.4");
   assert.equal(playoffs.fgPct, 48.7);
-  assert.equal(playoffs.tsPct, null);
+  assert.equal(playoffs.threePct?.toFixed(1), "33.2");
+  assert.equal(playoffs.ftPct?.toFixed(1), "82.8");
+  assert.equal(playoffs.tsPct?.toFixed(1), "56.8");
 });
 
 test("LeBron’s profile uses the career-first template and dated verified stats", async () => {
@@ -249,7 +252,9 @@ test("LeBron’s profile uses the career-first template and dated verified stats
   assert.match(html, /background:var\(--surface\);color:var\(--text-primary\)/);
   assert.match(html, /aria-pressed="true"[^>]*background-color:var\(--accent\);color:var\(--button-text\)/);
   assert.match(html, /aria-pressed="false"[^>]*background-color:var\(--surface\);color:var\(--text-primary\)/);
-  assert.doesNotMatch(html, /NBA Seasons|Advanced Stats|Air Jordan/);
+  assert.match(html, /Current Team<\/dt><dd>Philadelphia 76ers/);
+  assert.match(html, /NBA Seasons<\/dt><dd>23<\/dd>/);
+  assert.doesNotMatch(html, /Advanced Stats|Air Jordan/);
   assert.ok(!calls.some(url => url.pathname.endsWith("/player_seasons")));
   const { getCareerProfile } = await import("./profile-career");
   const { averageFor } = await import("./career-line");
@@ -271,7 +276,8 @@ test("new player uses the same template and does not invent totals, a bio or pla
   assert.match(html, /9\.5<\/td><td[^>]+>—<\/td>/);
   assert.match(html, /0\.0<\/td><td[^>]+>—<\/td>/);
   assert.match(html, /<details/);
-  assert.doesNotMatch(html, /NBA Seasons|Advanced Stats|Air Jordan|King James/);
+  assert.match(html, /NBA Seasons<\/dt><dd>—<\/dd>/);
+  assert.doesNotMatch(html, /Advanced Stats|Air Jordan|King James/);
   const { getCareerProfile } = await import("./profile-career");
   const result = getCareerProfile("new_player", { games_played: 5, career_ppg: 9.5 });
   assert.equal(result.bio, null);
@@ -284,9 +290,57 @@ test("playing decades include verified appearances, not just a signature era", a
   const { getPlayingDecades, playerIdsActiveIn, parsePlayingDecade } = await import("./playing-decades");
   assert.deepEqual(getPlayingDecades("michael_jordan"), ["1980s", "1990s", "2000s"]);
   assert.deepEqual(getPlayingDecades("lebron_james"), ["2000s", "2010s", "2020s"]);
-  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["hakeem_olajuwon", "lebron_james", "michael_jordan"]);
-  assert.deepEqual(playerIdsActiveIn("1970s"), ["oscar_robertson"]);
+  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["hakeem_olajuwon","lebron_james","michael_jordan"]);
+  assert.deepEqual(playerIdsActiveIn("1970s").sort(), ["jerry_west","julius_erving","kareem_abdul_jabbar","larry_bird","magic_johnson","moses_malone","oscar_robertson","wilt_chamberlain"]);
   assert.deepEqual(getPlayingDecades("unknown_player"), []);
   assert.equal(parsePlayingDecade("modern"), undefined);
   assert.equal(parsePlayingDecade(["1980s", "2000s"]), undefined);
+});
+
+
+test("individual accolade counts are dated NBA selections, not exhibition, college or unsourced rows", async () => {
+  const { nbaAccoladeCount } = await import("./player-profile-summary");
+  const award = (league: string, name: string, year: number | null) => ({
+    league, accolade_name: name, season_year: year, season_label: null,
+  });
+  const honors = [
+    award("NBA", "NBA All-Star", 2026),
+    award("NBA", "NBA All-Star", 2026),
+    award("NBA", "NBA All-Star", null),
+    award("NBA", "NBA All-Star Game MVP", 2025),
+    award("NCAA", "NBA All-Star", 2023),
+    award("NBA", "NBA All-Star", 2024),
+  ];
+  assert.equal(nbaAccoladeCount(honors, "NBA All-Star"), 2);
+  assert.equal(nbaAccoladeCount(honors, "NBA MVP"), null);
+});
+
+test("eight expansion profiles render with the shared public checklist and verification links", async () => {
+  let player: Record<string, unknown>;
+  fixture(url => {
+    if (url.pathname.endsWith("/players")) return response([player]);
+    if (url.pathname.endsWith("/player_career_stats")) return response([]);
+    if (url.pathname.endsWith("/player_accolades")) return response([{ id: 1, league: "NBA", accolade_type: "all_star", accolade_name: "NBA All-Star", season_year: 1980 }]);
+    throw new Error("Expansion profiles should not need season rows");
+  });
+  const roster = {
+    kareem_abdul_jabbar: "Kareem Abdul-Jabbar", magic_johnson: "Magic Johnson", wilt_chamberlain: "Wilt Chamberlain",
+    larry_bird: "Larry Bird", bill_russell: "Bill Russell", jerry_west: "Jerry West",
+    julius_erving: "Julius Erving", moses_malone: "Moses Malone",
+  };
+  for (const [external_id, name] of Object.entries(roster)) {
+    player = { id: 99, external_id, name, hall_of_fame: true };
+    const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "99" }) }));
+    for (const label of ["NBA Seasons", "Jersey", "Career Stats", "Regular Season", "Playoffs", "Total Individual NBA Accolades", "NBA.com", "Basketball-Reference", "DatabaseBasketball"]) {
+      assert.ok(html.includes(label), name + " should render " + label);
+    }
+    assert.match(html, /https:\/\/www\.nba\.com\//);
+    assert.match(html, /https:\/\/www\.basketball-reference\.com\/players\//);
+    assert.doesNotMatch(html, /Advanced Stats/);
+  }
+  const { getCareerProfile } = await import("./profile-career");
+  assert.equal(getCareerProfile("jerry_west", null).career.playoffs?.assists, 970);
+  assert.equal(getCareerProfile("julius_erving", null).career.playoffs?.blocks, 239);
+  assert.equal(getCareerProfile("moses_malone", null).career.playoffs?.steals, 84);
+  assert.equal(getCareerProfile("bill_russell", null).career.regular?.steals, null);
 });
