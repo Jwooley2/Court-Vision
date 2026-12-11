@@ -90,16 +90,16 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
         </p>}
 
       </>)}
-      {profile.dataSource && (
-        <p className="mt-3 text-sm" style={{ color: "var(--text-secondary)" }}>
-          Career data: <a className="underline" href={profile.dataSource}>DatabaseBasketball</a>.
-          {regular && profile.regularCorrectionSource && <> Regular-season rebounds confirmed with the <a className="underline" href={profile.regularCorrectionSource}>Naismith Hall of Fame</a>.</>}
-        </p>
-      )}
       {(statsSource || profile.seasonSource) && (
         <p className="mt-3 text-sm" style={{ color: "var(--text-secondary)" }}>
           {statsSource && <>Career figures cross-checked with <a className="underline" href={statsSource}>NBA.com</a>. </>}
           {profile.seasonSource && <><a className="underline" href={profile.seasonSource}>See full season-by-season stats on Basketball-Reference</a>.</>}
+        </p>
+      )}
+      {profile.dataSource && (
+        <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
+          Career data: <a className="underline" href={profile.dataSource}>DatabaseBasketball</a>.
+          {regular && profile.regularCorrectionSource && <> Regular-season rebounds confirmed with the <a className="underline" href={profile.regularCorrectionSource}>Naismith Hall of Fame</a>.</>}
         </p>
       )}
     </section>
