@@ -1,4 +1,5 @@
 import { withPlayerRead } from "./supabase";
+import { JORDAN_EXTERNAL_ID } from "./jordan-career";
 
 export type PlayerFilters = { search?: string; position?: string; era?: string };
 
@@ -28,12 +29,16 @@ export async function readPlayerProfile(id: string) {
       .select("*").eq("id", id).maybeSingle().retry(false);
     if (error) throw error;
     if (!player) return null;
+    // Jordan presents audited career summaries, not individual season rows.
+    // Keep the legacy season query unchanged for every other player.
+    const isJordan = player.external_id === JORDAN_EXTERNAL_ID;
     const [career, accolades, seasons] = await Promise.all([
       client.from("player_career_stats").select("*").eq("player_id", id).maybeSingle().retry(false),
       client.from("player_accolades").select("*").eq("player_id", id)
         .order("season_year", { ascending: true, nullsFirst: false })
         .order("accolade_name", { ascending: true }).retry(false),
-      client.from("player_seasons").select("*, teams (name, abbreviation)")
+      isJordan ? Promise.resolve({ data: [], error: null }) :
+        client.from("player_seasons").select("*, teams (name, abbreviation)")
         .eq("player_id", id).eq("league", "NBA")
         .in("season_type", ["regular_season", "playoffs"])
         .order("season_year", { ascending: true }).retry(false),
