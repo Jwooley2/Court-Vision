@@ -33,6 +33,12 @@ function getCareerStats(player: PlayerWithCareerStats) {
   return stats;
 }
 
+const filterStyle = {
+  padding: "0.75rem",
+  borderRadius: "8px",
+  border: "1px solid var(--text-secondary)",
+};
+
 export default async function PlayersPage({
   searchParams,
 }: {
@@ -52,7 +58,7 @@ export default async function PlayersPage({
         Players
       </h1>
 
-      <p style={{ marginBottom: "2rem" }}>
+      <p style={{ marginBottom: "2rem", color: "var(--text-secondary)" }}>
         Search and explore the Court Vision player database.
       </p>
 
@@ -64,29 +70,26 @@ export default async function PlayersPage({
           alignItems: "center",
           flexWrap: "wrap",
           marginBottom: "2rem",
+          colorScheme: "light dark",
         }}
       >
         <input
           type="text"
           name="search"
+          aria-label="Search players"
           placeholder="Search players..."
           defaultValue={search || ""}
           style={{
-            padding: "0.75rem",
+            ...filterStyle,
             width: "300px",
-            borderRadius: "8px",
-            border: "1px solid #444",
           }}
         />
 
         <select
           name="position"
+          aria-label="Filter by position"
           defaultValue={position || ""}
-          style={{
-            padding: "0.75rem",
-            borderRadius: "8px",
-            border: "1px solid #444",
-          }}
+          style={filterStyle}
         >
           <option value="">All Positions</option>
           <option value="PG">Point Guard</option>
@@ -98,12 +101,9 @@ export default async function PlayersPage({
 
         <select
           name="era"
+          aria-label="Filter by era"
           defaultValue={era || ""}
-          style={{
-            padding: "0.75rem",
-            borderRadius: "8px",
-            border: "1px solid #444",
-          }}
+          style={filterStyle}
         >
           <option value="">All Eras</option>
           <option value="1960s">1960s</option>
@@ -120,7 +120,7 @@ export default async function PlayersPage({
           style={{
             padding: "0.75rem 1rem",
             borderRadius: "8px",
-            border: "1px solid #444",
+            border: "1px solid transparent",
             cursor: "pointer",
           }}
         >
@@ -137,7 +137,7 @@ export default async function PlayersPage({
         )}
       </form>
 
-      <p style={{ marginBottom: "1rem", color: "#bbb" }}>
+      <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
         Showing {players?.length || 0} player
         {players?.length === 1 ? "" : "s"}
         {search ? ` for "${search}"` : ""}
@@ -162,12 +162,12 @@ export default async function PlayersPage({
               href={`/players/${typedPlayer.id}`}
               style={{
                 display: "block",
-                border: "1px solid #444",
+                border: "1px solid var(--border)",
                 borderRadius: "12px",
                 padding: "1rem",
                 textDecoration: "none",
-                color: "inherit",
-                background: "#111",
+                color: "var(--text-primary)",
+                background: "var(--surface)",
                 cursor: "pointer",
                 position: "relative",
                 zIndex: 1,
@@ -175,7 +175,7 @@ export default async function PlayersPage({
             >
               <h2 style={{ marginBottom: "0.25rem" }}>{typedPlayer.name}</h2>
 
-              <p style={{ marginBottom: "1rem", color: "#bbb" }}>
+              <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
                 {typedPlayer.position} • {typedPlayer.era}
               </p>
 
