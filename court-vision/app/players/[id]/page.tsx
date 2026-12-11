@@ -1,19 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readPlayerProfile } from "@/lib/player-data";
-import { JORDAN_EXTERNAL_ID } from "@/lib/jordan-career";
-import JordanCareerPanel from "./JordanCareerPanel";
-import SeasonStatsTable, { PlayerSeason } from "./SeasonStatsTable";
-
-function formatStat(value: number | string | null | undefined, decimals = 1) {
-  if (value === null || value === undefined) return "—";
-  return Number(value).toFixed(decimals);
-}
-
-function formatPercent(value: number | string | null | undefined) {
-  if (value === null || value === undefined) return "—";
-  return `${(Number(value) * 100).toFixed(1)}%`;
-}
+import { getCareerProfile } from "@/lib/profile-career";
+import CareerPanel from "./CareerPanel";
 
 type PlayerAccolade = {
   id: number;
@@ -121,17 +110,16 @@ export default async function PlayerProfilePage({
 
   const profile = await readPlayerProfile(id);
   if (!profile) notFound();
-  const { player, careerStats, accolades, seasons } = profile;
+  const { player, careerStats, accolades } = profile;
 
-  const isJordan = player.external_id === JORDAN_EXTERNAL_ID;
+  const content = getCareerProfile(player.external_id, careerStats);
   const typedAccolades = (accolades || []) as PlayerAccolade[];
   const groupedAccolades = groupAccolades(typedAccolades);
-  const typedSeasons = (seasons || []) as PlayerSeason[];
 
   const accoladeHighlights = [
     {
       label: "Championships",
-      value: countAccolades(typedAccolades, "NBA Champion"),
+      value: Math.max(countAccolades(typedAccolades, "NBA Champion"), Number(player.championships) || 0),
     },
     {
       label: "Finals MVPs",
@@ -139,7 +127,7 @@ export default async function PlayerProfilePage({
     },
     {
       label: "MVPs",
-      value: countAccolades(typedAccolades, "NBA MVP"),
+      value: Math.max(countAccolades(typedAccolades, "NBA MVP"), Number(player.mvps) || 0),
     },
     {
       label: "All-NBA 1st Team",
@@ -179,60 +167,21 @@ export default async function PlayerProfilePage({
         {player.position} • {player.era}
       </p>
 
-      {isJordan && (
+      {content.bio && (
         <p className="mb-8 max-w-2xl leading-relaxed">
-          Left off his high school varsity team as a sophomore, Michael Jordan
-          took rejection personally and made the basketball world pay for it.
-          Fueled by an insatiable hunger to win and a ruthless competitive spirit,{" "}
-          <strong>“Air Jordan”</strong> became the most feared man on the
-          hardwood. Six championships, six Finals MVPs, and countless shattered
-          dreams later, <strong>“His Airness”</strong> wasn’t just a legend.
-          He was the standard by which greatness would be judged.
+          {content.bio.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+            part.startsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part
+          )}
         </p>
       )}
 
-      {(typedAccolades.length === 0 || (!isJordan && (!careerStats || typedSeasons.length === 0))) && (
+      {(typedAccolades.length === 0 || content.career.regular === null) && (
         <p role="status">
           This profile is incomplete. Unavailable data is shown as —; it does not mean zero.
         </p>
       )}
 
-      {isJordan ? <JordanCareerPanel /> : (
-        <>
-          <section style={{ marginBottom: "2rem" }}>
-            <h2>Career Stats</h2>
-
-            <p>Games Played: {careerStats?.games_played ?? "—"}</p>
-            <p>Seasons Played: {careerStats?.seasons_played ?? "—"}</p>
-
-            <p>PPG: {formatStat(careerStats?.career_ppg)}</p>
-            <p>RPG: {formatStat(careerStats?.career_rpg)}</p>
-            <p>APG: {formatStat(careerStats?.career_apg)}</p>
-            <p>SPG: {formatStat(careerStats?.career_spg)}</p>
-            <p>BPG: {formatStat(careerStats?.career_bpg)}</p>
-          </section>
-
-          <section style={{ marginBottom: "2rem" }}>
-            <h2>Efficiency</h2>
-
-            <p>FG%: {formatPercent(careerStats?.career_fg_pct)}</p>
-            <p>3PT%: {formatPercent(careerStats?.career_3p_pct)}</p>
-            <p>FT%: {formatPercent(careerStats?.career_ft_pct)}</p>
-            <p>TS%: {formatPercent(careerStats?.career_ts_pct)}</p>
-          </section>
-
-          <section style={{ marginBottom: "2rem" }}>
-            <h2>Advanced Stats</h2>
-
-            <p>PER: {formatStat(careerStats?.career_per, 2)}</p>
-            <p>Win Shares: {formatStat(careerStats?.career_ws, 2)}</p>
-            <p>BPM: {formatStat(careerStats?.career_bpm, 2)}</p>
-            <p>VORP: {formatStat(careerStats?.career_vorp, 2)}</p>
-          </section>
-
-          <SeasonStatsTable seasons={typedSeasons} />
-        </>
-      )}
+      <CareerPanel profile={content.career} />
 
       <section style={{ marginBottom: "2rem" }}>
         <h2>Accolade Summary</h2>
@@ -258,7 +207,7 @@ export default async function PlayerProfilePage({
             >
               <p style={{ margin: 0, color: "var(--text-secondary)" }}>{highlight.label}</p>
               <p style={{ margin: 0, fontSize: "1.75rem", fontWeight: "bold" }}>
-                {typedAccolades.length > 0 ? highlight.value : "—"}
+                {highlight.value > 0 ? highlight.value : "—"}
               </p>
             </div>
           ))}
@@ -286,16 +235,11 @@ export default async function PlayerProfilePage({
                   ))}
                 </ul>
               );
-              return isJordan ? (
+              return (
                 <details key={groupName} className="mb-3">
                   <summary className="cursor-pointer font-semibold">{title}</summary>
                   {list}
                 </details>
-              ) : (
-                <div key={groupName} style={{ marginBottom: "1.5rem" }}>
-                  <h3>{title}</h3>
-                  {list}
-                </div>
               );
             }
           )
