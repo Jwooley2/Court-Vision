@@ -11,12 +11,12 @@ const career = {
 
 const players = [
   {
-    id: 9001, name: "Sample Guard", position: "PG", era: "2020s",
+    id: 9001, external_id: "fixture_guard", name: "Sample Guard", position: "PG", era: "2020s",
     championships: null, mvps: null, hall_of_fame: null,
     player_career_stats: [career],
   },
   {
-    id: 9002, name: "Sample Forward", position: "SF", era: "1990s",
+    id: 9002, external_id: "fixture_forward", name: "Sample Forward", position: "SF", era: "1990s",
     championships: null, mvps: null, hall_of_fame: null,
     player_career_stats: [],
   },

@@ -1,16 +1,20 @@
 import { withPlayerRead } from "./supabase";
+import { parsePlayingDecade, playerIdsActiveIn } from "./playing-decades";
+import { isPreviewFixtureMode } from "./preview-fixtures";
 
-export type PlayerFilters = { search?: string; position?: string; era?: string };
+export type PlayerFilters = { search?: string; position?: string; decade?: string };
 
-export function readPlayers({ search, position, era }: PlayerFilters) {
+export function readPlayers({ search, position, decade }: PlayerFilters) {
+  const fixtures = isPreviewFixtureMode();
+  const selectedDecade = parsePlayingDecade(decade, fixtures);
   return withPlayerRead(async (client) => {
     let query = client.from("players").select(`
-      id, name, position, era, championships, mvps, hall_of_fame,
+      id, external_id, name, position, era, championships, mvps, hall_of_fame,
       player_career_stats (career_ppg, career_rpg, career_apg)
     `).order("name").retry(false);
     if (search) query = query.ilike("name", `%${search}%`);
     if (position) query = query.eq("position", position);
-    if (era) query = query.eq("era", era);
+    if (selectedDecade) query = query.in("external_id", playerIdsActiveIn(selectedDecade, fixtures));
     const { data, error } = await query;
     if (error) throw error;
     return data ?? [];

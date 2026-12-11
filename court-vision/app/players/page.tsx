@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { readPlayers } from "@/lib/player-data";
+import { availablePlayingDecades, getPlayingDecades, parsePlayingDecade } from "@/lib/playing-decades";
+import { isPreviewFixtureMode } from "@/lib/preview-fixtures";
 
 function formatStat(value: number | string | null | undefined, decimals = 1) {
   if (value === null || value === undefined) return "—";
@@ -15,6 +17,7 @@ type CareerStats = {
 type PlayerWithCareerStats = {
   id: number;
   name: string;
+  external_id: string | null;
   position: string | null;
   era: string | null;
   championships: number | null;
@@ -45,12 +48,15 @@ export default async function PlayersPage({
   searchParams: Promise<{
     search?: string;
     position?: string;
-    era?: string;
+    decade?: string;
+    era?: string; // Support older bookmarked filter links.
   }>;
 }) {
-  const { search, position, era } = await searchParams;
-
-  const players = await readPlayers({ search, position, era });
+  const { search, position, decade, era } = await searchParams;
+  const fixtures = isPreviewFixtureMode();
+  const playedIn = parsePlayingDecade(decade ?? era, fixtures);
+  const decadeOptions = availablePlayingDecades(fixtures);
+  const players = await readPlayers({ search, position, decade: playedIn });
 
   return (
     <main style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
@@ -64,12 +70,13 @@ export default async function PlayersPage({
 
       <form
         action="/players"
+        aria-describedby="playing-decades-help"
         style={{
           display: "flex",
           gap: "0.75rem",
-          alignItems: "center",
+          alignItems: "end",
           flexWrap: "wrap",
-          marginBottom: "2rem",
+          marginBottom: "0.75rem",
           colorScheme: "light dark",
         }}
       >
@@ -82,6 +89,7 @@ export default async function PlayersPage({
           style={{
             ...filterStyle,
             width: "300px",
+            maxWidth: "100%",
           }}
         />
 
@@ -99,21 +107,17 @@ export default async function PlayersPage({
           <option value="C">Center</option>
         </select>
 
-        <select
-          name="era"
-          aria-label="Filter by era"
-          defaultValue={era || ""}
-          style={filterStyle}
-        >
-          <option value="">All Eras</option>
-          <option value="1960s">1960s</option>
-          <option value="1970s">1970s</option>
-          <option value="1980s">1980s</option>
-          <option value="1990s">1990s</option>
-          <option value="2000s">2000s</option>
-          <option value="2010s">2010s</option>
-          <option value="2020s">2020s</option>
-        </select>
+        <label className="flex flex-col gap-1 text-sm">
+          <span style={{ color: "var(--text-secondary)" }}>Played in</span>
+          <select
+            name="decade"
+            defaultValue={playedIn ?? ""}
+            style={filterStyle}
+          >
+            <option value="">Any decade</option>
+            {decadeOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+          </select>
+        </label>
 
         <button
           type="submit"
@@ -127,34 +131,41 @@ export default async function PlayersPage({
           Search
         </button>
 
-        {(search || position || era) && (
+        {(search || position || playedIn) && (
           <Link
             href="/players"
-            style={{ color: "inherit", textDecoration: "none" }}
+            className="p-2 underline"
           >
-            Clear
+            Clear filters
           </Link>
         )}
       </form>
 
+      <p id="playing-decades-help" className="mb-5 text-sm" style={{ color: "var(--text-secondary)" }}>
+        Players appear in every decade they played NBA games.
+      </p>
       <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
         Showing {players?.length || 0} player
         {players?.length === 1 ? "" : "s"}
         {search ? ` for "${search}"` : ""}
         {position ? ` (${position})` : ""}
-        {era ? ` in the ${era}` : ""}
+        {playedIn ? ` who played in the ${playedIn}` : ""}
       </p>
 
+      {players.length === 0 && (
+        <p>No players match these filters. <Link className="underline" href="/players">See all players</Link>.</p>
+      )}
       <div
         style={{
           display: "grid",
           gap: "1rem",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(260px, 100%), 1fr))",
         }}
       >
         {players?.map((player) => {
           const typedPlayer = player as PlayerWithCareerStats;
           const careerStats = getCareerStats(typedPlayer);
+          const decades = getPlayingDecades(typedPlayer.external_id, fixtures);
 
           return (
             <a
@@ -175,8 +186,11 @@ export default async function PlayersPage({
             >
               <h2 style={{ marginBottom: "0.25rem" }}>{typedPlayer.name}</h2>
 
+              <p style={{ color: "var(--text-secondary)" }}>
+                {typedPlayer.position ?? "Position not listed"}{typedPlayer.era ? ` · Signature era: ${typedPlayer.era}` : ""}
+              </p>
               <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
-                {typedPlayer.position} • {typedPlayer.era}
+                {decades.length > 0 ? `Played in: ${decades.join(" · ")}` : "Played in: not yet verified"}
               </p>
 
               <p>
