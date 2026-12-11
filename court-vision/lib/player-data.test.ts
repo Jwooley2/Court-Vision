@@ -185,3 +185,72 @@ test("one deadline covers serial stages and cancels concurrent reads", async () 
   assert.equal(aborted, 2);
   assert.ok(performance.now() - start < 500);
 });
+
+test("Jordan gets a career-only profile and keeps accolade details without a season-table request", async () => {
+  fixture(url => {
+    if (url.pathname.endsWith("/players")) {
+      return response([{ id: 1, external_id: "michael_jordan", name: "Michael Jordan" }]);
+    }
+    if (url.pathname.endsWith("/player_career_stats")) {
+      return response([{ career_ppg: 30.1, career_ts_pct: 0.569 }]);
+    }
+    if (url.pathname.endsWith("/player_accolades")) {
+      return response([{
+        id: 1, accolade_type: "international", accolade_name: "Olympic Gold Medal",
+        season_label: "1992 Summer Olympics",
+      }]);
+    }
+    throw new Error("Jordan’s profile should not need season rows");
+  });
+  const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "1" }) }));
+  assert.ok(html.includes("Career Stats"));
+  assert.ok(html.includes("Regular Season"));
+  assert.ok(html.includes("Playoffs"));
+  assert.match(html, /as a sophomore/);
+  assert.match(html, /Air Jordan/);
+  assert.ok(html.indexOf("Air Jordan") < html.indexOf("Career Stats"));
+  assert.ok(html.includes("32,292"));
+  assert.ok(html.includes("56.9%"));
+  assert.ok(html.includes("Olympic Gold Medal"));
+  assert.ok(html.includes("<summary"));
+  assert.ok(html.includes("basketball-reference.com/players/j/jordami01.html"));
+  assert.ok(!html.includes("NBA Seasons"));
+  assert.ok(!html.includes("Advanced Stats"));
+  assert.ok(!html.includes("This profile is incomplete"));
+  assert.equal(calls.length, 3);
+  assert.equal(calls.some(url => url.pathname.endsWith("/player_seasons")), false);
+});
+
+test("Jordan’s playoff totals imply audited per-game figures and do not reuse regular shooting metrics", async () => {
+  const { jordanCareer } = await import("./jordan-career");
+  const { playoffs } = jordanCareer;
+  assert.equal(playoffs.games, 179);
+  assert.equal(playoffs.seasons, 13);
+  assert.equal(playoffs.points, 5987);
+  assert.equal((playoffs.points / playoffs.games).toFixed(1), "33.4");
+  assert.equal(playoffs.fgPct, 48.7);
+  assert.equal(playoffs.tsPct, null);
+});
+
+test("player detail cards and legacy season controls pair theme surfaces with legible text", async () => {
+  fixture(url => {
+    if (url.pathname.endsWith("/players")) {
+      return response([{ id: 7, name: "Fixture Player", position: "SF", era: "Modern" }]);
+    }
+    if (url.pathname.endsWith("/player_seasons")) {
+      return response([{
+        id: 1, season_type: "regular_season", season_label: "2020-21",
+        source_citation_required: true,
+      }]);
+    }
+    return response([]);
+  });
+  const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "7" }) }));
+  assert.match(html, /background:var\(--surface\);color:var\(--text-primary\)/);
+  assert.match(html, /aria-pressed="true"[^>]*color:var\(--button-text\);background:var\(--accent\)/);
+  assert.match(html, /aria-pressed="false"[^>]*color:var\(--text-primary\);background:var\(--surface\)/);
+  assert.match(html, /border-bottom:1px solid var\(--border\)/);
+  assert.match(html, /color:var\(--text-secondary\)[^>]*>Advanced season data sourced from/);
+  assert.doesNotMatch(html, /(?:color|background|border)[^;">]*:\s*#[0-9a-f]{3,8}/i);
+  assert.doesNotMatch(html, /Air Jordan/);
+});

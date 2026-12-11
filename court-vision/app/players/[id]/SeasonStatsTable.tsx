@@ -64,6 +64,17 @@ function getSeasonTeamName(season: PlayerSeason) {
   return team.abbreviation || team.name || "—";
 }
 
+function seasonButtonStyle(active: boolean) {
+  return {
+    padding: "0.5rem 0.75rem",
+    borderRadius: "8px",
+    border: `1px solid var(${active ? "--accent" : "--text-secondary"})`,
+    color: active ? "var(--button-text)" : "var(--text-primary)",
+    background: active ? "var(--accent)" : "var(--surface)",
+    cursor: "pointer",
+  };
+}
+
 export default function SeasonStatsTable({
   seasons,
 }: {
@@ -115,15 +126,8 @@ export default function SeasonStatsTable({
           <button
             type="button"
             onClick={() => setActiveSeasonType("regular_season")}
-            style={{
-              padding: "0.5rem 0.75rem",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              color: "inherit",
-              background:
-                activeSeasonType === "regular_season" ? "#333" : "transparent",
-              cursor: "pointer",
-            }}
+            aria-pressed={activeSeasonType === "regular_season"}
+            style={seasonButtonStyle(activeSeasonType === "regular_season")}
           >
             Regular Season
           </button>
@@ -131,15 +135,8 @@ export default function SeasonStatsTable({
           <button
             type="button"
             onClick={() => setActiveSeasonType("playoffs")}
-            style={{
-              padding: "0.5rem 0.75rem",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              color: "inherit",
-              background:
-                activeSeasonType === "playoffs" ? "#333" : "transparent",
-              cursor: "pointer",
-            }}
+            aria-pressed={activeSeasonType === "playoffs"}
+            style={seasonButtonStyle(activeSeasonType === "playoffs")}
           >
             Playoffs
           </button>
@@ -147,15 +144,8 @@ export default function SeasonStatsTable({
           <button
             type="button"
             onClick={() => setActiveSeasonView("basic")}
-            style={{
-              padding: "0.5rem 0.75rem",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              color: "inherit",
-              background:
-                activeSeasonView === "basic" ? "#333" : "transparent",
-              cursor: "pointer",
-            }}
+            aria-pressed={activeSeasonView === "basic"}
+            style={seasonButtonStyle(activeSeasonView === "basic")}
           >
             Basic
           </button>
@@ -163,22 +153,15 @@ export default function SeasonStatsTable({
           <button
             type="button"
             onClick={() => setActiveSeasonView("advanced")}
-            style={{
-              padding: "0.5rem 0.75rem",
-              borderRadius: "8px",
-              border: "1px solid #444",
-              color: "inherit",
-              background:
-                activeSeasonView === "advanced" ? "#333" : "transparent",
-              cursor: "pointer",
-            }}
+            aria-pressed={activeSeasonView === "advanced"}
+            style={seasonButtonStyle(activeSeasonView === "advanced")}
           >
             Advanced
           </button>
         </div>
       </div>
 
-      <p style={{ color: "#bbb", marginTop: 0 }}>
+      <p style={{ color: "var(--text-secondary)", marginTop: 0 }}>
         {seasonTypeLabel} •{" "}
         {activeSeasonView === "basic" ? "Basic Stats" : "Advanced Stats"}
       </p>
@@ -234,7 +217,7 @@ export default function SeasonStatsTable({
                   <th
                     key={header}
                     style={{
-                      borderBottom: "1px solid #444",
+                      borderBottom: "1px solid var(--border)",
                       padding: "0.5rem",
                       textAlign: "left",
                       whiteSpace: "nowrap",
@@ -346,7 +329,7 @@ export default function SeasonStatsTable({
       )}
 
       {shouldShowSportsReferenceCitation && (
-        <p style={{ marginTop: "0.75rem", color: "#bbb", fontSize: "0.9rem" }}>
+        <p style={{ marginTop: "0.75rem", color: "var(--text-secondary)", fontSize: "0.9rem" }}>
           Advanced season data sourced from{" "}
           <a href={sportsReferenceUrl} target="_blank" rel="noreferrer">
             Sports Reference / Basketball Reference

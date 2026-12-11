@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readPlayerProfile } from "@/lib/player-data";
+import { JORDAN_EXTERNAL_ID } from "@/lib/jordan-career";
+import JordanCareerPanel from "./JordanCareerPanel";
 import SeasonStatsTable, { PlayerSeason } from "./SeasonStatsTable";
 
 function formatStat(value: number | string | null | undefined, decimals = 1) {
@@ -121,6 +123,7 @@ export default async function PlayerProfilePage({
   if (!profile) notFound();
   const { player, careerStats, accolades, seasons } = profile;
 
+  const isJordan = player.external_id === JORDAN_EXTERNAL_ID;
   const typedAccolades = (accolades || []) as PlayerAccolade[];
   const groupedAccolades = groupAccolades(typedAccolades);
   const typedSeasons = (seasons || []) as PlayerSeason[];
@@ -172,48 +175,64 @@ export default async function PlayerProfilePage({
         {player.name}
       </h1>
 
-      <p style={{ color: "#bbb", marginBottom: "2rem" }}>
+      <p style={{ color: "var(--text-secondary)", marginBottom: "2rem" }}>
         {player.position} • {player.era}
       </p>
 
-      {(!careerStats || typedAccolades.length === 0 || typedSeasons.length === 0) && (
+      {isJordan && (
+        <p className="mb-8 max-w-2xl leading-relaxed">
+          Left off his high school varsity team as a sophomore, Michael Jordan
+          took rejection personally and made the basketball world pay for it.
+          Fueled by an insatiable hunger to win and a ruthless competitive spirit,{" "}
+          <strong>“Air Jordan”</strong> became the most feared man on the
+          hardwood. Six championships, six Finals MVPs, and countless shattered
+          dreams later, <strong>“His Airness”</strong> wasn’t just a legend.
+          He was the standard by which greatness would be judged.
+        </p>
+      )}
+
+      {(typedAccolades.length === 0 || (!isJordan && (!careerStats || typedSeasons.length === 0))) && (
         <p role="status">
           This profile is incomplete. Unavailable data is shown as —; it does not mean zero.
         </p>
       )}
 
-      <section style={{ marginBottom: "2rem" }}>
-        <h2>Career Stats</h2>
+      {isJordan ? <JordanCareerPanel /> : (
+        <>
+          <section style={{ marginBottom: "2rem" }}>
+            <h2>Career Stats</h2>
 
-        <p>Games Played: {careerStats?.games_played ?? "—"}</p>
-        <p>Seasons Played: {careerStats?.seasons_played ?? "—"}</p>
+            <p>Games Played: {careerStats?.games_played ?? "—"}</p>
+            <p>Seasons Played: {careerStats?.seasons_played ?? "—"}</p>
 
-        <p>PPG: {formatStat(careerStats?.career_ppg)}</p>
-        <p>RPG: {formatStat(careerStats?.career_rpg)}</p>
-        <p>APG: {formatStat(careerStats?.career_apg)}</p>
-        <p>SPG: {formatStat(careerStats?.career_spg)}</p>
-        <p>BPG: {formatStat(careerStats?.career_bpg)}</p>
-      </section>
+            <p>PPG: {formatStat(careerStats?.career_ppg)}</p>
+            <p>RPG: {formatStat(careerStats?.career_rpg)}</p>
+            <p>APG: {formatStat(careerStats?.career_apg)}</p>
+            <p>SPG: {formatStat(careerStats?.career_spg)}</p>
+            <p>BPG: {formatStat(careerStats?.career_bpg)}</p>
+          </section>
 
-      <section style={{ marginBottom: "2rem" }}>
-        <h2>Efficiency</h2>
+          <section style={{ marginBottom: "2rem" }}>
+            <h2>Efficiency</h2>
 
-        <p>FG%: {formatPercent(careerStats?.career_fg_pct)}</p>
-        <p>3PT%: {formatPercent(careerStats?.career_3p_pct)}</p>
-        <p>FT%: {formatPercent(careerStats?.career_ft_pct)}</p>
-        <p>TS%: {formatPercent(careerStats?.career_ts_pct)}</p>
-      </section>
+            <p>FG%: {formatPercent(careerStats?.career_fg_pct)}</p>
+            <p>3PT%: {formatPercent(careerStats?.career_3p_pct)}</p>
+            <p>FT%: {formatPercent(careerStats?.career_ft_pct)}</p>
+            <p>TS%: {formatPercent(careerStats?.career_ts_pct)}</p>
+          </section>
 
-      <section style={{ marginBottom: "2rem" }}>
-        <h2>Advanced Stats</h2>
+          <section style={{ marginBottom: "2rem" }}>
+            <h2>Advanced Stats</h2>
 
-        <p>PER: {formatStat(careerStats?.career_per, 2)}</p>
-        <p>Win Shares: {formatStat(careerStats?.career_ws, 2)}</p>
-        <p>BPM: {formatStat(careerStats?.career_bpm, 2)}</p>
-        <p>VORP: {formatStat(careerStats?.career_vorp, 2)}</p>
-      </section>
+            <p>PER: {formatStat(careerStats?.career_per, 2)}</p>
+            <p>Win Shares: {formatStat(careerStats?.career_ws, 2)}</p>
+            <p>BPM: {formatStat(careerStats?.career_bpm, 2)}</p>
+            <p>VORP: {formatStat(careerStats?.career_vorp, 2)}</p>
+          </section>
 
-      <SeasonStatsTable seasons={typedSeasons} />
+          <SeasonStatsTable seasons={typedSeasons} />
+        </>
+      )}
 
       <section style={{ marginBottom: "2rem" }}>
         <h2>Accolade Summary</h2>
@@ -230,13 +249,14 @@ export default async function PlayerProfilePage({
             <div
               key={highlight.label}
               style={{
-                border: "1px solid #444",
+                border: "1px solid var(--border)",
                 borderRadius: "12px",
                 padding: "1rem",
-                background: "#111",
+                background: "var(--surface)",
+                color: "var(--text-primary)",
               }}
             >
-              <p style={{ margin: 0, color: "#bbb" }}>{highlight.label}</p>
+              <p style={{ margin: 0, color: "var(--text-secondary)" }}>{highlight.label}</p>
               <p style={{ margin: 0, fontSize: "1.75rem", fontWeight: "bold" }}>
                 {typedAccolades.length > 0 ? highlight.value : "—"}
               </p>
@@ -252,12 +272,9 @@ export default async function PlayerProfilePage({
           <p>Accolade data is not available for this profile yet.</p>
         ) : (
           groupedAccolades.map(
-            ([groupName, groupItems]: [string, PlayerAccolade[]]) => (
-              <div key={groupName} style={{ marginBottom: "1.5rem" }}>
-                <h3>
-                  {groupName} ({groupItems.length})
-                </h3>
-
+            ([groupName, groupItems]: [string, PlayerAccolade[]]) => {
+              const title = `${groupName} (${groupItems.length})`;
+              const list = (
                 <ul>
                   {groupItems.map((accolade) => (
                     <li key={accolade.id}>
@@ -268,8 +285,19 @@ export default async function PlayerProfilePage({
                     </li>
                   ))}
                 </ul>
-              </div>
-            )
+              );
+              return isJordan ? (
+                <details key={groupName} className="mb-3">
+                  <summary className="cursor-pointer font-semibold">{title}</summary>
+                  {list}
+                </details>
+              ) : (
+                <div key={groupName} style={{ marginBottom: "1.5rem" }}>
+                  <h3>{title}</h3>
+                  {list}
+                </div>
+              );
+            }
           )
         )}
       </section>
