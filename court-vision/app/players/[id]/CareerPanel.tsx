@@ -96,9 +96,17 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
           {profile.seasonSource && <><a className="underline" href={profile.seasonSource}>See full season-by-season stats on Basketball-Reference</a>.</>}
         </p>
       )}
+      {!regular && profile.playoffShootingSource && (
+        <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
+          Playoff shooting totals: <a className="underline" href={profile.playoffShootingSource}>DatabaseBasketball</a>.
+        </p>
+      )}
       {profile.dataSource && (
         <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
           Career data: <a className="underline" href={profile.dataSource}>DatabaseBasketball</a>.
+          {!regular && profile.playoffAssistCorrectionSource && <> Playoff assists confirmed with <a className="underline" href={profile.playoffAssistCorrectionSource}>Associated Press reporting</a>.</>}
+          {!regular && profile.playoffDefenseCorrectionSource && <> Playoff steals and blocks confirmed with <a className="underline" href={profile.playoffDefenseCorrectionSource}>the official record book</a>.</>}
+          {regular && profile.regularDefenseCorrectionSource && <> Career blocks confirmed with <a className="underline" href={profile.regularDefenseCorrectionSource}>NBA team records</a>.</>}
           {regular && profile.regularCorrectionSource && <> Regular-season rebounds confirmed with the <a className="underline" href={profile.regularCorrectionSource}>Naismith Hall of Fame</a>.</>}
         </p>
       )}

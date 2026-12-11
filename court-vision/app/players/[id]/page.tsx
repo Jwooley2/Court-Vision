@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readPlayerProfile } from "@/lib/player-data";
 import { getCareerProfile } from "@/lib/profile-career";
+import { getProfileIdentity, nbaAccoladeCategories, nbaAccoladeCount } from "@/lib/player-profile-summary";
 import CareerPanel from "./CareerPanel";
 
 type PlayerAccolade = {
@@ -53,19 +54,6 @@ const ACCOLADE_GROUP_ORDER = [
   "Other Honors",
 ];
 
-function countAccolades(
-  accolades: PlayerAccolade[],
-  accoladeName: string,
-  result?: string
-) {
-  return accolades.filter((accolade) => {
-    const nameMatches = accolade.accolade_name === accoladeName;
-    const resultMatches = result === undefined || accolade.result === result;
-
-    return nameMatches && resultMatches;
-  }).length;
-}
-
 function groupAccolades(
   accolades: PlayerAccolade[]
 ): Array<[string, PlayerAccolade[]]> {
@@ -93,7 +81,7 @@ function groupAccolades(
 function formatAccoladeDetails(accolade: PlayerAccolade) {
   const details = [
     accolade.result,
-    accolade.season_label,
+    accolade.season_label || accolade.season_year,
     accolade.team,
     accolade.league,
   ].filter(Boolean);
@@ -116,56 +104,48 @@ export default async function PlayerProfilePage({
   const typedAccolades = (accolades || []) as PlayerAccolade[];
   const groupedAccolades = groupAccolades(typedAccolades);
 
+  const identity = getProfileIdentity(player.external_id);
+  const championships = Math.max(nbaAccoladeCount(typedAccolades, "NBA Champion") ?? 0, Number(player.championships) || 0) || null;
+  const individualAccolades = nbaAccoladeCategories.map(([label, name]) => ({
+    label,
+    value: nbaAccoladeCount(typedAccolades, name),
+  }));
+  const recordedTotal = individualAccolades.reduce((sum, { value }) => sum + (value ?? 0), 0);
   const accoladeHighlights = [
-    {
-      label: "Championships",
-      value: Math.max(countAccolades(typedAccolades, "NBA Champion"), Number(player.championships) || 0),
-    },
-    {
-      label: "Finals MVPs",
-      value: countAccolades(typedAccolades, "NBA Finals MVP"),
-    },
-    {
-      label: "MVPs",
-      value: Math.max(countAccolades(typedAccolades, "NBA MVP"), Number(player.mvps) || 0),
-    },
-    {
-      label: "All-NBA 1st Team",
-      value: countAccolades(typedAccolades, "All-NBA", "First Team"),
-    },
-    {
-      label: "All-Defense 1st Team",
-      value: countAccolades(
-        typedAccolades,
-        "NBA All-Defensive Team",
-        "First Team"
-      ),
-    },
-    {
-      label: "All-Star",
-      value: countAccolades(typedAccolades, "NBA All-Star"),
-    },
-    {
-      label: "Scoring Titles",
-      value: countAccolades(typedAccolades, "NBA Scoring Champion"),
-    },
-    {
-      label: "Steals Titles",
-      value: countAccolades(typedAccolades, "NBA Steals Leader"),
-    },
+    { label: "Championships", value: championships },
+    { label: "Total Individual NBA Accolades", value: recordedTotal || null },
+    ...individualAccolades.map((entry) => entry.label === "MVPs"
+      ? { ...entry, value: Math.max(entry.value ?? 0, Number(player.mvps) || 0) || null }
+      : entry),
   ];
 
   return (
     <main style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
       <Link href="/players">← Back to Players</Link>
 
+      <header className="my-4 max-w-3xl rounded-xl border p-4" style={{
+        borderColor: player.hall_of_fame === true ? "var(--gold)" : "var(--border)",
+        background: "var(--surface)",
+      }}>
       <h1 style={{ fontSize: "3rem", marginTop: "1rem" }}>
         {player.name}
       </h1>
 
       <p style={{ color: "var(--text-secondary)", marginBottom: "2rem" }}>
-        {player.position} • {player.era}
+        {player.position ?? "Position not listed"}{player.era ? ` · Signature era: ${player.era}` : ""}
       </p>
+
+      <dl className="flex flex-wrap gap-x-5 gap-y-2">
+        {identity && <>
+          <div><dt>{identity.currentTeam ? "Teams in career stats" : "NBA Teams"}</dt><dd>{identity.teams}</dd></div>
+          <div><dt>Signature Jersey Numbers</dt><dd>{identity.jerseys}</dd></div>
+          {identity.currentTeam && <div><dt>Current Team</dt><dd>{identity.currentTeam}</dd></div>}
+        </>}
+        <div><dt>NBA Seasons</dt><dd>{content.career.regular?.seasons ?? "—"}</dd></div>
+        <div><dt>NBA Championships</dt><dd>{championships ?? "—"}</dd></div>
+        {player.hall_of_fame === true && <div><dt>Hall of Fame</dt><dd>Inducted</dd></div>}
+      </dl>
+      </header>
 
       {content.bio && (
         <p className="mb-8 max-w-2xl leading-relaxed">
@@ -185,7 +165,7 @@ export default async function PlayerProfilePage({
 
       <section style={{ marginBottom: "2rem" }}>
         <h2>Accolade Summary</h2>
-        <p>Counts reflect recorded accolades and may be incomplete.</p>
+        <p>Total Individual NBA Accolades counts recorded awards and selections in the categories below, plus NBA statistical titles. It excludes championships, Olympic and college honors, and exhibition or commemorative honors. A dash means no verified count is shown.</p>
 
         <div
           style={{
@@ -207,7 +187,7 @@ export default async function PlayerProfilePage({
             >
               <p style={{ margin: 0, color: "var(--text-secondary)" }}>{highlight.label}</p>
               <p style={{ margin: 0, fontSize: "1.75rem", fontWeight: "bold" }}>
-                {highlight.value > 0 ? highlight.value : "—"}
+                {highlight.value ?? "—"}
               </p>
             </div>
           ))}

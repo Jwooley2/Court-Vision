@@ -18,7 +18,7 @@ type CareerLine = {
 
 // Scope this audited snapshot to Jordan's completed NBA career. Sources and
 // cross-checks are recorded in the numerical audit included in draft PR #23.
-// Missing playoff shooting percentages below are not estimates or zeros.
+// Playoff shooting rates use verified career makes and attempts.
 export const jordanCareer: Record<"regular" | "playoffs", CareerLine> = {
   regular: {
     games: 1072, seasons: 15, points: 32292, rebounds: 6672, assists: 5633,
@@ -26,6 +26,6 @@ export const jordanCareer: Record<"regular" | "playoffs", CareerLine> = {
   },
   playoffs: {
     games: 179, seasons: 13, points: 5987, rebounds: 1152, assists: 1022,
-    steals: 376, blocks: 158, fgPct: 48.7, threePct: null, ftPct: null, tsPct: null,
+    steals: 376, blocks: 158, fgPct: 48.7, threePct: 100 * 148 / 446, ftPct: 100 * 1463 / 1766, tsPct: 100 * 5987 / (2 * (4497 + 0.44 * 1766)),
   },
 };

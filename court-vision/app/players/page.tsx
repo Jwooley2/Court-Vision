@@ -173,7 +173,7 @@ export default async function PlayersPage({
               href={`/players/${typedPlayer.id}`}
               style={{
                 display: "block",
-                border: "1px solid var(--border)",
+                border: typedPlayer.hall_of_fame === true ? "1px solid var(--gold)" : "1px solid var(--border)",
                 borderRadius: "12px",
                 padding: "1rem",
                 textDecoration: "none",
@@ -203,7 +203,7 @@ export default async function PlayersPage({
                 {typedPlayer.championships} Championships • {typedPlayer.mvps} MVPs
               </p>
 
-              <p>Hall of Fame: {typedPlayer.hall_of_fame ? "Yes" : "No"}</p>
+              <p>Hall of Fame: {typedPlayer.hall_of_fame === true ? "Yes" : typedPlayer.hall_of_fame === false ? "No" : "Not yet verified"}</p>
             </a>
           );
         })}
