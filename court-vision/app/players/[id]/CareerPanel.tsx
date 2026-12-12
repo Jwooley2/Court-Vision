@@ -86,7 +86,7 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
         </dl>
 
         {(statFields.some(([, key]) => line[key] === null || averageFor(line, key) === null) || shootingFields.some(([, key]) => line[key] === null)) && <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>
-          Dashes mean a career figure hasn’t been verified for Court Vision, not zero.
+          Dashes mean a career figure is unavailable or doesn’t apply, not zero.
         </p>}
 
       </>)}
@@ -103,7 +103,7 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
       )}
       {profile.dataSource && (
         <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
-          Career data: <a className="underline" href={profile.dataSource}>DatabaseBasketball</a>.
+          Career data: <a className="underline" href={profile.dataSource}>{profile.dataSourceLabel ?? "DatabaseBasketball"}</a>{profile.dataSourceLicense && <> (<a className="underline" href={profile.dataSourceLicense}>CC BY 4.0</a>; career averages and percentages calculated by Court Vision)</>}.
           {!regular && profile.playoffAssistCorrectionSource && <> Playoff assists confirmed with <a className="underline" href={profile.playoffAssistCorrectionSource}>Associated Press reporting</a>.</>}
           {!regular && profile.playoffDefenseCorrectionSource && <> Playoff steals and blocks confirmed with <a className="underline" href={profile.playoffDefenseCorrectionSource}>the official record book</a>.</>}
           {regular && profile.regularDefenseCorrectionSource && <> Career blocks confirmed with <a className="underline" href={profile.regularDefenseCorrectionSource}>NBA team records</a>.</>}

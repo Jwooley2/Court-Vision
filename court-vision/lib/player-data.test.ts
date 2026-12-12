@@ -149,7 +149,7 @@ test("directory preserves filters and distinguishes no matches from an outage", 
   assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", decade: "1990s" }), []);
   assert.equal(calls[0].searchParams.get("name"), "ilike.%Fixture%");
   assert.equal(calls[0].searchParams.get("position"), "eq.SG");
-  assert.equal(calls[0].searchParams.get("external_id"), "in.(magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
+  assert.equal(calls[0].searchParams.get("external_id"), "in.(tim_duncan,shaquille_oneal,kobe_bryant,magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
   assert.equal(calls[0].searchParams.has("era"), false);
   fixture(() => { throw new TypeError("fetch failed: private endpoint"); });
   await assert.rejects(readPlayers({}), { message: "Player data unavailable (unavailable)" });
@@ -290,7 +290,7 @@ test("playing decades include verified appearances, not just a signature era", a
   const { getPlayingDecades, playerIdsActiveIn, parsePlayingDecade } = await import("./playing-decades");
   assert.deepEqual(getPlayingDecades("michael_jordan"), ["1980s", "1990s", "2000s"]);
   assert.deepEqual(getPlayingDecades("lebron_james"), ["2000s", "2010s", "2020s"]);
-  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["hakeem_olajuwon","lebron_james","michael_jordan"]);
+  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["hakeem_olajuwon","kobe_bryant","lebron_james","michael_jordan","shaquille_oneal","tim_duncan"]);
   assert.deepEqual(playerIdsActiveIn("1970s").sort(), ["jerry_west","julius_erving","kareem_abdul_jabbar","larry_bird","magic_johnson","moses_malone","oscar_robertson","wilt_chamberlain"]);
   assert.deepEqual(getPlayingDecades("unknown_player"), []);
   assert.equal(parsePlayingDecade("modern"), undefined);
@@ -343,4 +343,34 @@ test("eight expansion profiles render with the shared public checklist and verif
   assert.equal(getCareerProfile("julius_erving", null).career.playoffs?.blocks, 239);
   assert.equal(getCareerProfile("moses_malone", null).career.playoffs?.steals, 84);
   assert.equal(getCareerProfile("bill_russell", null).career.regular?.steals, null);
+});
+
+test("Duncan, O’Neal and Bryant have a sourced career-first card", async () => {
+  let player: Record<string, unknown>;
+  fixture(url => {
+    if (url.pathname.endsWith("/players")) return response([player]);
+    if (url.pathname.endsWith("/player_career_stats")) return response([]);
+    if (url.pathname.endsWith("/player_accolades")) return response([{ id: 1, league: "NBA", accolade_type: "mvp", accolade_name: "NBA MVP", season_year: 2000 }]);
+    throw new Error("Should not need individual season rows");
+  });
+  const { getCareerProfile } = await import("./profile-career");
+  const { getPlayingDecades } = await import("./playing-decades");
+  for (const [id, name, regularPoints, playoffPoints] of [
+    ["tim_duncan", "Tim Duncan", 26496, 5172],
+    ["shaquille_oneal", "Shaquille O’Neal", 28596, 5250],
+    ["kobe_bryant", "Kobe Bryant", 33643, 5640],
+  ] as const) {
+    player = { id: 99, external_id: id, name, hall_of_fame: true };
+    const html = renderToStaticMarkup(await PlayerProfilePage({ params: Promise.resolve({ id: "99" }) }));
+    const content = getCareerProfile(id, null);
+    assert.equal(content.career.regular?.points, regularPoints);
+    assert.equal(content.career.playoffs?.points, playoffPoints);
+    assert.ok(content.bio && html.includes(content.bio));
+    assert.deepEqual(getPlayingDecades(id), ["1990s", "2000s", "2010s"]);
+    for (const label of ["Inducted", "NBA Seasons", "Career Stats", "Playoffs", "Total Individual NBA Accolades", "NBA.com", "Basketball-Reference", "Putting Up Numbers", "CC BY 4.0"]) {
+      assert.ok(html.includes(label), name + " should render " + label);
+    }
+    assert.doesNotMatch(html, /DatabaseBasketball|Advanced Stats/);
+  }
+  assert.equal(getCareerProfile("shaquille_oneal", null).career.playoffs?.threePct, null);
 });
