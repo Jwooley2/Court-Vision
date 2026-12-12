@@ -49,7 +49,7 @@ export const previewFixtureFetch: typeof fetch = async (input, init) => {
   if (!match) return Response.json({ message: "Unknown fixture table" }, { status: 404 });
   let rows = [...tables[match[1]]];
   for (const [field, filter] of url.searchParams) {
-    if (["select", "order"].includes(field)) continue;
+    if (["select", "order", "player_accolades.accolade_name"].includes(field)) continue;
     if (filter.startsWith("eq.")) rows = rows.filter(row => String(row[field]) === filter.slice(3));
     else if (field === "name" && filter.startsWith("ilike.")) {
       const pattern = filter.slice(6).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
