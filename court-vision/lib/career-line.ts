@@ -17,6 +17,8 @@ export type CareerProfile = {
   playoffSource?: string;
   seasonSource?: string;
   dataSource?: string;
+  dataSourceLabel?: string;
+  dataSourceLicense?: string;
   playoffShootingSource?: string;
   playoffAssistCorrectionSource?: string;
   playoffDefenseCorrectionSource?: string;

@@ -3,6 +3,9 @@
 type Decade = `${number}s`;
 
 const published = {
+  tim_duncan: ["1990s","2000s","2010s"],
+  shaquille_oneal: ["1990s","2000s","2010s"],
+  kobe_bryant: ["1990s","2000s","2010s"],
   kareem_abdul_jabbar: ["1960s","1970s","1980s"],
   magic_johnson: ["1970s","1980s","1990s"],
   wilt_chamberlain: ["1950s","1960s","1970s"],
