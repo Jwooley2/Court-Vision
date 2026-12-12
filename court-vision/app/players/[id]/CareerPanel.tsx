@@ -34,7 +34,7 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
           const active = mode === key;
           return (
             <button key={key} type="button" aria-pressed={active} onClick={() => setMode(key)}
-              className="cursor-pointer rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2"
+              className="cursor-pointer min-h-11 rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2"
               style={{
                 backgroundColor: active ? "var(--accent)" : "var(--surface)",
                 color: active ? "var(--button-text)" : "var(--text-primary)",

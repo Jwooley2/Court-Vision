@@ -62,3 +62,78 @@
 .savePreset input { min-width: 0; }
 .savedPresets { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: .65rem 0 .15rem; list-style: none; }
 .savedPresets button { overflow-wrap: anywhere; background: var(--surface-hover); color: var(--text-primary); cursor: pointer; }
+
+.phoneJump { display: none; }
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .hero { margin-bottom: 1.1rem; }
+  .panel { padding: .85rem; }
+  .presets { gap: .5rem; }
+  .presets button, .minimum select, .savedPresets button,
+  .savePreset :is(input, button), .checkbox {
+    min-height: 44px;
+  }
+  .minimum select, .savePreset input { font-size: 1rem; }
+  .savePreset { grid-template-columns: minmax(0, 1fr); }
+  .savedPresets li { max-width: 100%; }
+
+  .control input {
+    appearance: none;
+    min-width: 0;
+    height: 44px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .control input::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--text-secondary);
+  }
+  .control input::-webkit-slider-thumb {
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: var(--accent);
+  }
+  .control input::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--text-secondary);
+  }
+  .control input::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--accent);
+    background: var(--accent);
+  }
+  .page summary {
+    min-height: 44px;
+    padding-block: .65rem;
+  }
+
+  .phoneJump {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    margin-block: .15rem .65rem;
+    padding: .35rem .7rem;
+    border-radius: .5rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-size: .9rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .panel :global(#results-title), .panel:global(#ranking-weights) { scroll-margin-block-start: 4.25rem; }
+  .result { grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: .45rem; }
+  .result > div { overflow-wrap: anywhere; }
+  .breakdown dl > div { display: grid; gap: .1rem; }
+}
