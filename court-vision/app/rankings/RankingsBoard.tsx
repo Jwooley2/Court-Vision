@@ -61,7 +61,7 @@ export default function RankingsBoard({
         {preview && <p>Snapshot of the 12 live profiles on Dec. 11, 2026. This preview doesn’t change the live site.</p>}
       </header>
       <div className={styles.grid}>
-        <fieldset className={styles.panel}>
+        <fieldset className={styles.panel} id="ranking-weights" tabIndex={-1}>
           <legend>What matters to you?</legend>
           <div className={styles.presets} aria-label="Starting points">
             {(Object.keys(presets) as (keyof typeof presets)[]).map((name) => (
@@ -73,6 +73,7 @@ export default function RankingsBoard({
             ))}
           </div>
           {preset !== "Custom" && <p className={styles.muted} aria-live="polite">{presetDescriptions[preset]}</p>}
+          <a className={styles.phoneJump} href="#results-title">See your ranking <span aria-hidden="true">↓</span></a>
           <p className={styles.muted} id="weight-help">0 = ignore. 5 = highest importance.</p>
           <fieldset className={styles.group}>
             <legend>Career stats &amp; championships</legend>
@@ -118,12 +119,14 @@ export default function RankingsBoard({
             setMinimumElite(entry.minimumElite);
             setPreset("Custom");
           }} />
+          <a className={styles.phoneJump} href="#results-title">See your ranking <span aria-hidden="true">↓</span></a>
         </fieldset>
         <section className={styles.panel} aria-labelledby="results-title">
-          <h2 id="results-title">Your ranking</h2>
+          <h2 id="results-title" tabIndex={-1}>Your ranking</h2>
           <p className={styles.muted} aria-live="polite">
             {active ? `${ranked.length} of ${players.length} players fully ranked${partial.length ? ` · ${partial.length} with partial scores` : ""}` : "Choose at least one criterion to rank players."}
           </p>
+          <a className={styles.phoneJump} href="#ranking-weights">Back to weights <span aria-hidden="true">↑</span></a>
           <details className={styles.details}>
             <summary>How scoring works</summary>
             <p>Each stat is compared with the best value in the current roster, then combined using your weights. This is your score out of 100, not a Court Vision rating. Scores can change when the roster grows. Complete scores equal to one decimal place share a rank.</p>

@@ -120,14 +120,14 @@ export default async function PlayerProfilePage({
   ];
 
   return (
-    <main style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
-      <Link href="/players">← Back to Players</Link>
+    <article className="players-page" aria-labelledby="player-title">
+      <Link className="players-back" href="/players">← Back to Players</Link>
 
       <header className="my-4 max-w-3xl rounded-xl border p-4" style={{
         borderColor: player.hall_of_fame === true ? "var(--gold)" : "var(--border)",
         background: "var(--surface)",
       }}>
-      <h1 style={{ fontSize: "3rem", marginTop: "1rem" }}>
+      <h1 id="player-title" className="players-profile-title">
         {player.name}
       </h1>
 
@@ -171,7 +171,7 @@ export default async function PlayerProfilePage({
           style={{
             display: "grid",
             gap: "1rem",
-            gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(160px, 100%), 1fr))",
           }}
         >
           {accoladeHighlights.map((highlight) => (
@@ -217,7 +217,7 @@ export default async function PlayerProfilePage({
               );
               return (
                 <details key={groupName} className="mb-3">
-                  <summary className="cursor-pointer font-semibold">{title}</summary>
+                  <summary className="players-accolade-toggle">{title}</summary>
                   {list}
                 </details>
               );
@@ -225,6 +225,6 @@ export default async function PlayerProfilePage({
           )
         )}
       </section>
-    </main>
+    </article>
   );
 }

@@ -59,8 +59,8 @@ export default async function PlayersPage({
   const players = await readPlayers({ search, position, decade: playedIn });
 
   return (
-    <main style={{ padding: "2rem", fontFamily: "Arial, sans-serif" }}>
-      <h1 style={{ fontSize: "2.5rem", marginBottom: "0.5rem" }}>
+    <section className="players-page" aria-labelledby="players-title">
+      <h1 id="players-title" className="players-directory-title">
         Players
       </h1>
 
@@ -71,14 +71,7 @@ export default async function PlayersPage({
       <form
         action="/players"
         aria-describedby="playing-decades-help"
-        style={{
-          display: "flex",
-          gap: "0.75rem",
-          alignItems: "end",
-          flexWrap: "wrap",
-          marginBottom: "0.75rem",
-          colorScheme: "light dark",
-        }}
+        className="players-filters"
       >
         <input
           type="text"
@@ -86,11 +79,8 @@ export default async function PlayersPage({
           aria-label="Search players"
           placeholder="Search players..."
           defaultValue={search || ""}
-          style={{
-            ...filterStyle,
-            width: "300px",
-            maxWidth: "100%",
-          }}
+          className="players-search-box"
+          style={filterStyle}
         />
 
         <select
@@ -134,7 +124,7 @@ export default async function PlayersPage({
         {(search || position || playedIn) && (
           <Link
             href="/players"
-            className="p-2 underline"
+            className="players-clear"
           >
             Clear filters
           </Link>
@@ -208,6 +198,6 @@ export default async function PlayersPage({
           );
         })}
       </div>
-    </main>
+    </section>
   );
 }
