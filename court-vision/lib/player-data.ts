@@ -1,3 +1,4 @@
+import { rankingAwardNames } from "./rankings";
 import { withPlayerRead } from "./supabase";
 import { parsePlayingDecade, playerIdsActiveIn } from "./playing-decades";
 import { isPreviewFixtureMode } from "./preview-fixtures";
@@ -46,5 +47,19 @@ export async function readPlayerProfile(id: string) {
       careerStats: career.data,
       accolades: accolades.data ?? [],
     };
+  });
+}
+
+export function readRankingRoster() {
+  return withPlayerRead(async (client) => {
+    const { data, error } = await client.from("players").select(`
+      id, external_id, name, position, championships, mvps,
+      player_career_stats (games_played, seasons_played, career_ppg, career_rpg, career_apg,
+        career_spg, career_bpg, career_ts_pct),
+      player_accolades (league, accolade_name, season_label, season_year)
+    `)
+      .in("player_accolades.accolade_name", rankingAwardNames).order("name").retry(false);
+    if (error) throw error;
+    return data ?? [];
   });
 }
