@@ -103,10 +103,11 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
       )}
       {profile.dataSource && (
         <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
-          Career data: <a className="underline" href={profile.dataSource}>{profile.dataSourceLabel ?? "DatabaseBasketball"}</a>{profile.dataSourceLicense && <> (<a className="underline" href={profile.dataSourceLicense}>CC BY 4.0</a>; career averages and percentages calculated by Court Vision)</>}.
+          Career data: <a className="underline" href={profile.dataSource}>{profile.dataSourceLabel ?? "DatabaseBasketball"}</a>{profile.dataSourceLicense && <> (<a className="underline" href={profile.dataSourceLicense}>{profile.dataSourceLicenseLabel ?? "CC BY 4.0"}</a>; career averages and percentages calculated by Court Vision)</>}.
           {!regular && profile.playoffAssistCorrectionSource && <> Playoff assists confirmed with <a className="underline" href={profile.playoffAssistCorrectionSource}>Associated Press reporting</a>.</>}
           {!regular && profile.playoffDefenseCorrectionSource && <> Playoff steals and blocks confirmed with <a className="underline" href={profile.playoffDefenseCorrectionSource}>the official record book</a>.</>}
           {regular && profile.regularDefenseCorrectionSource && <> Career blocks confirmed with <a className="underline" href={profile.regularDefenseCorrectionSource}>NBA team records</a>.</>}
+          {regular && profile.regularReboundsCredit && <> Regular-season rebounds calculated by <a className="underline" href={profile.regularReboundsCredit.url}>{profile.regularReboundsCredit.label}</a> (<a className="underline" href={profile.regularReboundsCredit.licenseUrl}>{profile.regularReboundsCredit.licenseLabel}</a>).</>}
           {regular && profile.regularCorrectionSource && <> Regular-season rebounds confirmed with the <a className="underline" href={profile.regularCorrectionSource}>Naismith Hall of Fame</a>.</>}
         </p>
       )}

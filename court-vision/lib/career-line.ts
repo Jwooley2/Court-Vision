@@ -19,6 +19,8 @@ export type CareerProfile = {
   dataSource?: string;
   dataSourceLabel?: string;
   dataSourceLicense?: string;
+  dataSourceLicenseLabel?: string;
+  regularReboundsCredit?: { url: string; label: string; licenseUrl: string; licenseLabel: string };
   playoffShootingSource?: string;
   playoffAssistCorrectionSource?: string;
   playoffDefenseCorrectionSource?: string;
