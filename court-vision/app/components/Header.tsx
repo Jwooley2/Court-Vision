@@ -9,7 +9,6 @@ const links = [
   ["/rankings", "Rankings"],
   ["/starting-five", "Starting Five"],
   ["/compare", "Compare"],
-  ["/simulator", "Simulator"],
 ] as const;
 
 export default function Header() {

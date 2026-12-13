@@ -2,39 +2,34 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="page">
-      <h1 className="page-title">Court Vision</h1>
-
-      <p className="page-subtitle">
-        Discover, organize, test, and share your basketball philosophy.
-      </p>
+    <section className="page home-page" aria-labelledby="home-title">
+      <h1 id="home-title" className="page-title">Court Vision</h1>
+      <p className="page-subtitle">Compare basketball careers on your terms.</p>
 
       <div className="card-grid">
+        <Link href="/compare" className="card home-featured">
+          <h2>Compare players</h2>
+          <p>Start with Jordan vs. LeBron. Compare career stats and honors, then see who leads with your weights.</p>
+          <span className="home-featured-action">Start a comparison <span aria-hidden="true">→</span></span>
+        </Link>
+
         <Link href="/players" className="card">
           <h2>Players</h2>
-          <p>Search and explore the player database.</p>
+          <p>Find players by position or decade and explore their career profiles.</p>
         </Link>
 
         <Link href="/rankings" className="card">
           <h2>Rankings</h2>
-          <p>Create GOAT lists, position rankings, and era rankings.</p>
+          <p>Rank the roster by what matters to you, from championships to longevity.</p>
         </Link>
 
         <Link href="/starting-five" className="card">
           <h2>Starting Five</h2>
-          <p>Build your all-time starting lineup.</p>
+          <p>Pick your all-time lineup and save it on this device.</p>
         </Link>
 
-        <Link href="/compare" className="card">
-          <h2>Compare</h2>
-          <p>Compare players by career, season, era, or custom weights.</p>
-        </Link>
-
-        <Link href="/simulator" className="card">
-          <h2>Simulator</h2>
-          <p>Run matchups and test teams against your friends.</p>
-        </Link>
+        <p className="home-upcoming">Coming later: Team Simulator</p>
       </div>
-    </main>
+    </section>
   );
 }
