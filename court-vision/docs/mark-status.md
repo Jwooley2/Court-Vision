@@ -4,6 +4,8 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 
 ## December 12, 2026
 
+- Live-page polish is in isolated review: the homepage leads with Comparisons and describes only working features. Simulator is marked as coming later, with a clear status and a Starting Five link for visitors who open the old URL. No scoring, roster, or database changes.
+
 - [Rankings](https://court-vision-bice.vercel.app/rankings) is live. [All 15 profiles](https://court-vision-bice.vercel.app/players), including Duncan, O’Neal and Bryant, were verified live following PR #33.
 - The approved release combines Starting Five (five positional slots, flexible position filtering and browser-local saves) with the [responsive iPhone menu and touch controls](iphone-usability.md). No simulation, database change, or rankings scoring change is included. See [Starting Five preview](starting-five-preview.md).
 

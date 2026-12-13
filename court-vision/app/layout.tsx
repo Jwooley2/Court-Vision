@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Court Vision",
   description:
-    "Basketball analytics, rankings, team building, and AI-powered simulations.",
+    "Compare basketball careers, build rankings with your own criteria, and pick your all-time starting five.",
 };
 
 export default function RootLayout({

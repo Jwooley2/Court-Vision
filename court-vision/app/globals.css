@@ -271,3 +271,31 @@ input::placeholder {
   .players-clear, .players-back { display: inline-flex; align-items: center; min-height: 44px; }
   .players-accolade-toggle { padding-block: .65rem; min-height: 44px; }
 }
+
+.home-page {
+  margin-inline: auto;
+  max-width: 784px;
+}
+
+.home-page .card:focus-visible,
+.page > .card-grid .card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.home-featured {
+  border-color: var(--accent);
+}
+
+.home-featured-action {
+  display: block;
+  margin-top: .75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.home-upcoming {
+  margin: 0;
+  font-size: .875rem;
+  color: var(--text-secondary);
+}
