@@ -154,3 +154,36 @@ test("the award breakdown uses the very same dated, deduplicated events as the c
   assert.deepEqual(result.awardSeasons?.mvps,[1988,1991]);
   assert.equal(result.values.mvps,result.awardSeasons?.mvps?.length);
 });
+
+test("career total sliders use reviewed NBA regular-season data and stay opt-in", () => {
+  const load = (id: number, external_id: string) => toRankingPlayer({ id, name: external_id, external_id, position: null, championships: null, mvps: null });
+  const wilt = load(1, "wilt_chamberlain");
+  const kareem = load(2, "kareem_abdul_jabbar");
+  const duncan = load(3, "tim_duncan");
+  assert.equal(wilt.values.careerPoints, 31419);
+  assert.equal(wilt.values.careerRebounds, 23924);
+  assert.equal(wilt.values.careerAssists, 4643);
+  assert.equal(wilt.values.careerBlocks, null);
+  assert.equal(kareem.values.careerSteals, null);
+  assert.equal(duncan.values.careerBlocks, 3020);
+  for (const preset of Object.values(presets)) {
+    for (const key of ["careerPoints", "careerRebounds", "careerAssists", "careerSteals", "careerBlocks"] as const) assert.equal(preset[key], 0);
+  }
+  const points = rankPlayers([wilt, kareem, duncan], { ...presets["Clear weights"], careerPoints: 5 });
+  assert.deepEqual(points.ranked.map(row => row.player.id), [2, 1, 3]);
+  const blocks = rankPlayers([wilt, kareem, duncan], { ...presets["Clear weights"], careerPoints: 5, careerBlocks: 5 });
+  assert.deepEqual(blocks.ranked.map(row => row.player.id), [3]);
+  assert.deepEqual(blocks.partial.map(row => [row.rank, row.player.id]), [[2, 2], [3, 1]]);
+});
+
+test("the documented example and whole-roster normalization match the scoring engine", () => {
+  const roster = [player(1, { rebounds: 9, assists: 6 }), player(2, { rebounds: 12, assists: 10 })];
+  const mix = { ...presets["Clear weights"], rebounds: 4, assists: 2 };
+  assert.equal(rankPlayers(roster, mix).ranked.find(r => r.player.id === 1)?.score, 70);
+  const a = player(1, { scoring: 30, assists: 5 });
+  const b = player(2, { scoring: 18, assists: 9 });
+  const c = player(3, { scoring: 20, assists: 12 });
+  const equal = { ...presets["Clear weights"], scoring: 1, assists: 1 };
+  assert.equal(rankPlayers([a, b], equal).ranked[0].player.id, 2);
+  assert.equal(rankPlayers([a, b, c], equal).ranked.findIndex(r => r.player.id === 1) < rankPlayers([a, b, c], equal).ranked.findIndex(r => r.player.id === 2), true);
+});

@@ -122,3 +122,16 @@ td[data-side="right"] .awardBar > span { background: var(--gold); }
 .shareUrl input { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: .5rem; padding: .4rem; font-size: 1rem; }
 .shareActions { display: flex; flex-wrap: wrap; gap: .4rem; }
 .shareStatus { min-height: 1.2em; }
+
+.keyFinding { margin-top: .4rem; }
+.benchmarkNote, .explainer p { margin-top: .45rem; color: var(--text-secondary); font-size: .87rem; }
+.explainer summary { min-height: 44px; padding-block: .65rem; cursor: pointer; color: var(--accent); font-weight: 750; }
+.explainer table { margin-top: .45rem; }
+.explainer th small { display: block; font-weight: 400; }
+.explainer a { color: var(--accent); text-decoration: underline; }
+.explainerSources { margin-top: .5rem; }
+.longevity { min-width: 0; border-top: 1px solid var(--border); padding-block: .65rem; margin-top: .7rem; }
+.longevity legend { font-weight: 800; padding-right: .5rem; }
+.longevity > p { color: var(--text-secondary); font-size: .85rem; margin-bottom: .6rem; }
+.longevity > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem 1.2rem; }
+@media (max-width: 580px) { .longevity > div { grid-template-columns: minmax(0,1fr); } }

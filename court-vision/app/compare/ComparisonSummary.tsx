@@ -3,13 +3,15 @@
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { summarizeMatchup } from "../../lib/comparison-summary";
 import type { ComparisonPlayer } from "../../lib/player-comparison";
-import { criteria, overlapsTotalAccolades, presets, type Criterion, type Weights } from "../../lib/rankings";
+import { activeCriteria, criteria, longevityCriteria, overlapsTotalAccolades, presets, type Criterion, type Weights } from "../../lib/rankings";
 import { parseSavedPresets, SAVED_PRESET_KEY } from "../../lib/saved-rankings";
 import { comparisonLinkQuery, type SharedComparison } from "../../lib/comparison-link";
 import ComparisonShare from "./ComparisonShare";
 import styles from "./compare.module.css";
 
 const names = Object.keys(presets) as (keyof typeof presets)[];
+const longevityKeys = new Set<Criterion>(longevityCriteria.map(({ key }) => key));
+const statFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
 function savedSnapshot() { try { return window.localStorage.getItem(SAVED_PRESET_KEY) ?? ""; } catch { return ""; } }
 function subscribe(update: () => void) {
   function fromStorage(e: StorageEvent) { if (e.key === null || e.key === SAVED_PRESET_KEY) update(); }
@@ -35,6 +37,20 @@ export default function ComparisonSummary({players,left,right,shared,preview,edi
   const r=roster.find(p=>p.id===right.id)!;
   const maxMinimum=roster.reduce((max,p)=>Math.max(max,p.values.elite??0),minimum);
   const answer=summarizeMatchup(roster,l,r,weights,minimum);
+  const active = activeCriteria(weights);
+  const { lhs, rhs } = answer;
+  const bothComplete = lhs.kind === "full" && rhs.kind === "full";
+  const leader = bothComplete && lhs.score !== rhs.score ? (lhs.score > rhs.score ? left : right) : null;
+  const longevityOnly = active.length > 0 && active.every(({ key }) => longevityKeys.has(key));
+  const verdict = leader && longevityOnly ? `${leader.name} leads on longevity.` : answer.answer;
+  const metricLine = (value: number | null) => value === null ? "Unavailable" : statFormat.format(value);
+  const primary = answer.drivers[0];
+  const renderWeight = ({ key, label }: { key: Criterion; label: string }) => <label key={key}>
+    <span>{label}</span><output aria-hidden="true">{weights[key]}</output>
+    <input type="range" aria-label={label} min={0} max={5} step={1} value={weights[key]}
+      onChange={e=>adjust(key,Number(e.target.value))} />
+  </label>;
+
 
   function applyMix(value: string) {
     if (Object.hasOwn(presets,value)) {
@@ -65,20 +81,34 @@ export default function ComparisonSummary({players,left,right,shared,preview,edi
       <h2 id="summary-title">{receiving ? `${left.name} vs. ${right.name}` : "Comparison summary"}</h2>
       <p>{receiving ? "This matchup uses the sender’s weights. Make your own case without changing their link." : "Start with a Rankings preset, then change the weights to see how your answer changes."}</p>
     </div>
-    <div className={styles.answer} aria-live="polite">
-      <h3>{answer.answer}</h3>
-      <div className={styles.scoreCards}>
-        {[answer.lhs,answer.rhs].map(p=><div key={p.name}>
-          <strong>{p.name}</strong>
-          <p>{p.score===null ? p.kind==="below" ? "Below your minimum" : "No score" : <>{p.score.toFixed(1)} / 100{p.kind==="partial" && " · Partial"}</>}</p>
-          {p.missing.length>0 && <small>Unavailable: {p.missing.join(", ")}.</small>}
-        </div>)}
+    <div className={styles.answer}>
+      <div aria-live="polite">
+        <h3>{verdict}</h3>
+        {primary && <p className={styles.keyFinding}><strong>{primary.label}:</strong> {left.name} {metricLine(primary.left)} vs. {right.name} {metricLine(primary.right)} {primary.unit} · weight {primary.weight}/5</p>}
+        {receiving && <p className={styles.benchmarkNote}>Recalculated using the current Court Vision roster.</p>}
+        {!bothComplete && active.length > 0 && [answer.lhs, answer.rhs].map(p => p.kind !== "full" &&
+          <p className={styles.noCompare} key={p.name}><strong>{p.name}:</strong> {p.kind === "below" ? "Below your All-NBA minimum." : p.missing.length ? `Unavailable: ${p.missing.join(", ")}.` : "No comparable result."}</p>)}
+        {(answer.lhs.kind === "partial" || answer.rhs.kind === "partial") &&
+          <p className={styles.noCompare}>We don’t call a head-to-head winner when a player is missing part of the selected data.</p>}
       </div>
-      {answer.drivers.length>0 ? <div className={styles.drivers}>
-        <h4>What moved the result</h4>
-        <ul>{answer.drivers.map(d=><li key={d.key}><strong>{d.label}:</strong> {d.left.toFixed(Number.isInteger(d.left)?0:1)} vs. {d.right.toFixed(Number.isInteger(d.right)?0:1)} {d.unit}. {d.leading} gains {d.points.toFixed(1)} score points here (weight {d.weight}/5).</li>)}</ul>
-      </div> : (answer.lhs.kind==="partial" || answer.rhs.kind==="partial") &&
-        <p className={styles.noCompare}>Partial scores use available stats only and aren’t compared directly. Try lowering weights on stats that aren’t available for both players.</p>}
+      {active.length > 0 && <details className={styles.explainer}>
+        <summary>How we got this</summary>
+        <p>These are the stats you weighted, not grades. Weight 0 leaves a category out; higher weights give it more influence. <a href={preview ? "#compare-method" : "/rankings#ranking-method"}>How rankings work</a></p>
+        <table className={styles.table}>
+          <caption>Selected criteria</caption>
+          <thead><tr><th scope="col">Criterion</th><th scope="col">{left.name}</th><th scope="col">{right.name}</th></tr></thead>
+          <tbody>{active.map(({ key, label, unit }) => {
+            const driver = answer.drivers.find(d => d.key === key);
+            return <tr key={key}>
+              <th scope="row">{label}<small>Weight {weights[key]}/5 · {unit}</small>{driver && <small>Edge: {driver.leading}</small>}</th>
+              <td>{metricLine(l.values[key])}</td><td>{metricLine(r.values[key])}</td>
+            </tr>;
+          })}</tbody>
+        </table>
+        <div className={styles.explainerSources}>
+          {[left,right].map(p=><p key={p.id}><a href={`${preview ? "https://court-vision-bice.vercel.app" : ""}/players/${p.id}`}>{p.name}’s profile and sources</a></p>)}
+        </div>
+      </details>}
     </div>
     <div className={styles.shareToolbar}>
       {receiving ? <button type="button" className={styles.sharePrimary} onClick={() => {
@@ -111,12 +141,13 @@ export default function ComparisonSummary({players,left,right,shared,preview,edi
     <details className={styles.weightDetails} hidden={receiving}>
       <summary>Adjust individual weights</summary>
       <p>0 = ignore. 5 = highest importance. Total accolades can’t count alongside their individual components.</p>
-      <div>{criteria.map(({key,label})=><label key={key}>
-        <span>{label}</span><output aria-hidden="true">{weights[key]}</output>
-        <input type="range" aria-label={label} min={0} max={5} step={1} value={weights[key]}
-          onChange={e=>adjust(key,Number(e.target.value))} />
-      </label>)}</div>
+      <div>{criteria.filter(({ key }) => !longevityKeys.has(key)).map(renderWeight)}</div>
+      <fieldset className={styles.longevity}>
+        <legend>Longevity</legend>
+        <p>Career totals are NBA regular season only. Steals and blocks aren’t available for every era.</p>
+        <div>{longevityCriteria.map(renderWeight)}</div>
+      </fieldset>
     </details>
-    <div className={styles.notes}><p>Scores use the same formula as Rankings. Each stat is measured against the best value on the current roster, so scores can change as players are added.</p></div>
+    <div className={styles.notes} id="compare-method"><p>Results use the same formula as Rankings. Each stat is measured against the best value on the current roster, so the outcome can change as players are added.</p></div>
   </section>;
 }

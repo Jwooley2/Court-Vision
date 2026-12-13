@@ -11,7 +11,9 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 - [Rankings](https://court-vision-bice.vercel.app/rankings) is live. [All 15 profiles](https://court-vision-bice.vercel.app/players), including Duncan, O’Neal and Bryant, were verified live following PR #33.
 - The approved release combines Starting Five (five positional slots, flexible position filtering and browser-local saves) with the [responsive iPhone menu and touch controls](iphone-usability.md). No simulation, database change, or rankings scoring change is included. See [Starting Five preview](starting-five-preview.md).
 
-- Comparisons is live with any two available players, expandable honors, regular-season and playoff stats, and a preference-based Summary. The approved [shareable comparisons](shareable-comparisons.md) release restores the matchup and weights and lets recipients share a separate counter. Scoring and Rankings are unchanged.
+- Comparisons is live with any two available players, expandable honors, regular-season and playoff stats, and a preference-based Summary. The approved [shareable comparisons](shareable-comparisons.md) release restores the matchup and weights and lets recipients share a separate counter. Sharing does not change the scoring formula.
+
+- The approved [ranking and comparison explanations](rankings-transparency-preview.md) replace numeric grades with rank positions or explained verdicts. Career totals are optional Longevity criteria. Defensive Rating remains in preview pending a reusable source.
 
 ## Previous verified milestone — November 6, 2026
 
