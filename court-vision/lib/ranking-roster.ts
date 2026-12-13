@@ -25,7 +25,7 @@ type Row = {
 const reviewedThrough: Readonly<Record<string, number | undefined>> = {
   bill_russell: 1969, hakeem_olajuwon: 2002, jerry_west: 1974,
   julius_erving: 1987, kareem_abdul_jabbar: 1989, larry_bird: 1992,
-  dirk_nowitzki: 2019, karl_malone: 2004, charles_barkley: 2000, scottie_pippen: 2004,
+  john_stockton: 2003, dirk_nowitzki: 2019, karl_malone: 2004, charles_barkley: 2000, scottie_pippen: 2004,
   tim_duncan: 2016, shaquille_oneal: 2011, kobe_bryant: 2016,
   lebron_james: 2026, magic_johnson: 1996, michael_jordan: 2003,
   moses_malone: 1995, oscar_robertson: 1974, wilt_chamberlain: 1973,

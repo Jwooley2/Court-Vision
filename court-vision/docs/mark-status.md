@@ -4,6 +4,8 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 
 ## December 13, 2026
 
+- John Stockton: reviewed both career splits against NBA.com and Basketball-Reference. The credited DatabaseBasketball 2009 archive gives 845-for-2,202 from three in the regular season, matching NBA.com; Basketball-Reference reports 2,203 attempts. Both give the displayed 38.4%. Court Vision does not publish the raw attempt count or use 3P% in evaluation. Regular-season rebounds (4,051) are separately credited to the Putting Up Numbers calculation (CC BY 4.0). The import preserves all prior profiles.
+
 - Dirk Nowitzki cleared both career splits using Putting Up Numbers’ CC BY 4.0 derived statistics, checked against NBA.com and Basketball-Reference. The six other candidates in this cohort remain held.
 
 - Founder approved adding Karl Malone, Charles Barkley, and Scottie Pippen from ESPN’s 2016 ranks 16–25. Only those three passed the public data preflight. Historical totals credit DatabaseBasketball’s named archive; Malone’s regular-season rebound correction also credits the [Putting Up Numbers calculation](https://puttingupnumbers.com/nba/players/karl-malone/) under [CC BY 4.0](https://puttingupnumbers.com/nba/data/). NBA and Basketball-Reference are cross-check links. The other seven names stay staged pending coverage, discrepancies or reuse clearance.
