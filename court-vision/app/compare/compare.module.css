@@ -94,3 +94,31 @@ td[data-side="right"] .awardBar > span { background: var(--gold); }
 .weightDetails label { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .3rem; font-size: .9rem; font-weight: 700; }
 .weightDetails input { grid-column: 1 / -1; width: 100%; margin: 0; min-width: 0; min-height: 44px; accent-color: var(--accent); }
 @media (max-width: 580px) { .weightDetails > div { grid-template-columns: minmax(0,1fr); } }
+
+.shareToolbar { display: flex; flex-wrap: wrap; gap: .5rem; padding: .75rem .85rem .5rem; }
+.shareToolbar:empty { display: none; }
+.shareToolbar button, .shareActions :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: .4rem .72rem; border-radius: .5rem; border: 1px solid var(--border);
+  font-size: .88rem; font-weight: 750; background: var(--surface-hover); cursor: pointer;
+}
+.shareToolbar .sharePrimary, .shareActions .sharePrimary {
+  background: var(--accent); color: var(--button-text); border-color: var(--accent);
+}
+.preferenceControls[hidden] { display: none; }
+.sharedWeights { padding: 0 .85rem .65rem; }
+.sharedWeights summary { cursor: pointer; color: var(--accent); font-weight: 750; min-height: 44px; padding-block: .6rem; }
+.sharedWeights p { color: var(--text-secondary); font-size: .85rem; margin-top: .25rem; }
+.shareDialog {
+  position: fixed; inset: 0; margin: auto; width: min(29rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem); overflow: auto; border: 1px solid var(--border);
+  border-radius: .85rem; background: var(--surface); color: var(--text-primary);
+}
+.shareDialog::backdrop { background: rgb(0 0 0 / .62); }
+.shareDialogInner { display: grid; gap: .65rem; padding: 1rem; }
+.shareDialog h3 { font-size: 1.25rem; font-weight: 820; }
+.shareDialog p { color: var(--text-secondary); font-size: .88rem; }
+.shareUrl { display: grid; gap: .25rem; font-size: .9rem; font-weight: 750; }
+.shareUrl input { width: 100%; min-height: 44px; border: 1px solid var(--border); border-radius: .5rem; padding: .4rem; font-size: 1rem; }
+.shareActions { display: flex; flex-wrap: wrap; gap: .4rem; }
+.shareStatus { min-height: 1.2em; }
