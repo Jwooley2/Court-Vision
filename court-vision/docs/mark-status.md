@@ -4,6 +4,8 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 
 ## December 13, 2026
 
+- Dirk Nowitzki cleared both career splits using Putting Up Numbers’ CC BY 4.0 derived statistics, checked against NBA.com and Basketball-Reference. The six other candidates in this cohort remain held.
+
 - Founder approved adding Karl Malone, Charles Barkley, and Scottie Pippen from ESPN’s 2016 ranks 16–25. Only those three passed the public data preflight. Historical totals credit DatabaseBasketball’s named archive; Malone’s regular-season rebound correction also credits the [Putting Up Numbers calculation](https://puttingupnumbers.com/nba/players/karl-malone/) under [CC BY 4.0](https://puttingupnumbers.com/nba/data/). NBA and Basketball-Reference are cross-check links. The other seven names stay staged pending coverage, discrepancies or reuse clearance.
 
 ## December 12, 2026

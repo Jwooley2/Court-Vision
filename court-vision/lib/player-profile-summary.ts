@@ -31,6 +31,7 @@ export function nbaAccoladeCount(accolades: Accolade[], name: string) {
 }
 
 const identities = new Map<string, { teams: string; jerseys: string; currentTeam?: string }>([
+  ["dirk_nowitzki",{"teams":"Dallas Mavericks","jerseys":"#41"}],
   ["karl_malone",{"teams":"Utah Jazz, Los Angeles Lakers","jerseys":"#32, #11"}],
   ["charles_barkley",{"teams":"Philadelphia 76ers, Phoenix Suns, Houston Rockets","jerseys":"#34, #32, #4"}],
   ["scottie_pippen",{"teams":"Chicago Bulls, Houston Rockets, Portland Trail Blazers","jerseys":"#33"}],
