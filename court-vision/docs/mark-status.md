@@ -2,6 +2,10 @@
 
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
+## December 13, 2026
+
+- Founder approved adding Karl Malone, Charles Barkley, and Scottie Pippen from ESPN’s 2016 ranks 16–25. Only those three passed the public data preflight. Historical totals credit DatabaseBasketball’s named archive; Malone’s regular-season rebound correction also credits the [Putting Up Numbers calculation](https://puttingupnumbers.com/nba/players/karl-malone/) under [CC BY 4.0](https://puttingupnumbers.com/nba/data/). NBA and Basketball-Reference are cross-check links. The other seven names stay staged pending coverage, discrepancies or reuse clearance.
+
 ## December 12, 2026
 
 - The approved [Starting Five lineup grade](starting-five-grade-preview.md) displays one color-coded letter after all five slots are filled. Saved lineups, roster data, and the planned Simulator are unchanged.
