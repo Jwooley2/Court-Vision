@@ -6,12 +6,12 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 
 - The approved [Starting Five lineup grade](starting-five-grade-preview.md) displays one color-coded letter after all five slots are filled. Saved lineups, roster data, and the planned Simulator are unchanged.
 
-- Live-page polish is in isolated review: the homepage leads with Comparisons and describes only working features. Simulator is marked as coming later, with a clear status and a Starting Five link for visitors who open the old URL. No scoring, roster, or database changes.
+- Homepage and mobile menu polish is live: the homepage leads with Comparisons and describes only working features. Simulator is marked as coming later, with a clear status and a Starting Five link for visitors who open the old URL. No scoring, roster, or database changes.
 
 - [Rankings](https://court-vision-bice.vercel.app/rankings) is live. [All 15 profiles](https://court-vision-bice.vercel.app/players), including Duncan, O’Neal and Bryant, were verified live following PR #33.
 - The approved release combines Starting Five (five positional slots, flexible position filtering and browser-local saves) with the [responsive iPhone menu and touch controls](iphone-usability.md). No simulation, database change, or rankings scoring change is included. See [Starting Five preview](starting-five-preview.md).
 
-- Comparisons is ready for private review: any two available players, a dedicated honors section with expandable seasons, regular-season and playoff stats, and a separate preference-based Summary. See [Comparisons preview](comparisons-preview.md).
+- Comparisons is live with any two available players, expandable honors, regular-season and playoff stats, and a preference-based Summary. The approved [shareable comparisons](shareable-comparisons.md) release restores the matchup and weights and lets recipients share a separate counter. Scoring and Rankings are unchanged.
 
 ## Previous verified milestone — November 6, 2026
 

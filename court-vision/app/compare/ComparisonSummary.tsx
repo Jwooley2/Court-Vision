@@ -1,10 +1,12 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { summarizeMatchup } from "../../lib/comparison-summary";
 import type { ComparisonPlayer } from "../../lib/player-comparison";
 import { criteria, overlapsTotalAccolades, presets, type Criterion, type Weights } from "../../lib/rankings";
 import { parseSavedPresets, SAVED_PRESET_KEY } from "../../lib/saved-rankings";
+import { comparisonLinkQuery, type SharedComparison } from "../../lib/comparison-link";
+import ComparisonShare from "./ComparisonShare";
 import styles from "./compare.module.css";
 
 const names = Object.keys(presets) as (keyof typeof presets)[];
@@ -19,12 +21,15 @@ function subscribe(update: () => void) {
   };
 }
 
-export default function ComparisonSummary({players,left,right}: {players: ComparisonPlayer[]; left: ComparisonPlayer; right: ComparisonPlayer}) {
+export default function ComparisonSummary({players,left,right,shared,preview,editing,beginEditing}: {players: ComparisonPlayer[]; left: ComparisonPlayer; right: ComparisonPlayer; shared?: SharedComparison; preview: boolean; editing: boolean; beginEditing: () => void}) {
   const rawSaved=useSyncExternalStore(subscribe,savedSnapshot,()=> "");
   const saved=useMemo(()=>parseSavedPresets(rawSaved),[rawSaved]);
-  const [selected,setSelected]=useState("Start here");
-  const [weights,setWeights]=useState<Weights>(presets["Start here"]);
-  const [minimum,setMinimum]=useState(0);
+  const [selected,setSelected]=useState(shared ? "custom" : "Start here");
+  const [weights,setWeights]=useState<Weights>(shared?.weights ?? presets["Start here"]);
+  const [minimum,setMinimum]=useState(shared?.minimum ?? 0);
+  const presetRef = useRef<HTMLSelectElement>(null);
+  const receiving = Boolean(shared && !editing && shared.left === left.id && shared.right === right.id);
+  const linkQuery = comparisonLinkQuery(left.externalId, right.externalId, weights, minimum);
   const roster=useMemo(()=>players.map(({id,name,position,rankingValues})=>({id,name,position,values:rankingValues})),[players]);
   const l=roster.find(p=>p.id===left.id)!;
   const r=roster.find(p=>p.id===right.id)!;
@@ -56,24 +61,9 @@ export default function ComparisonSummary({players,left,right}: {players: Compar
 
   return <section className={styles.panel} aria-labelledby="summary-title">
     <div className={styles.sectionTop}>
-      <p className={styles.eyebrow}>Your criteria, applied</p>
-      <h2 id="summary-title">Comparison summary</h2>
-      <p>Start with a Rankings preset, then change the weights to see how your answer changes.</p>
-    </div>
-    <div className={styles.preferenceControls}>
-      <label><span>Weight preset</span>
-        <select value={selected} onChange={(event)=>applyMix(event.target.value)}>
-          {names.map(name=><option key={name}>{name}</option>)}
-          {saved.length>0 && <optgroup label="Private Rankings presets">{saved.map(({name},i)=><option key={name} value={`saved:${i}`}>{name}</option>)}</optgroup>}
-          <option value="custom" disabled>Custom weights</option>
-        </select>
-      </label>
-      <label><span>Minimum All-NBA seasons</span>
-        <select value={minimum} onChange={(event)=>{setMinimum(Number(event.target.value));setSelected("custom");}}>
-          <option value={0}>No minimum</option>
-          {Array.from({length:maxMinimum},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}
-        </select>
-      </label>
+      <p className={styles.eyebrow}>{receiving ? "Shared comparison" : "Your criteria, applied"}</p>
+      <h2 id="summary-title">{receiving ? `${left.name} vs. ${right.name}` : "Comparison summary"}</h2>
+      <p>{receiving ? "This matchup uses the sender’s weights. Make your own case without changing their link." : "Start with a Rankings preset, then change the weights to see how your answer changes."}</p>
     </div>
     <div className={styles.answer} aria-live="polite">
       <h3>{answer.answer}</h3>
@@ -90,7 +80,35 @@ export default function ComparisonSummary({players,left,right}: {players: Compar
       </div> : (answer.lhs.kind==="partial" || answer.rhs.kind==="partial") &&
         <p className={styles.noCompare}>Partial scores use available stats only and aren’t compared directly. Try lowering weights on stats that aren’t available for both players.</p>}
     </div>
-    <details className={styles.weightDetails}>
+    <div className={styles.shareToolbar}>
+      {receiving ? <button type="button" className={styles.sharePrimary} onClick={() => {
+        beginEditing();
+        requestAnimationFrame(() => presetRef.current?.focus());
+      }}>Make your case</button> : linkQuery &&
+        <ComparisonShare query={linkQuery} matchup={`${left.name} vs. ${right.name}`} counter={Boolean(shared)} preview={preview} />}
+
+    </div>
+    {receiving && <details id="shared-weights" className={styles.sharedWeights}>
+      <summary>Shared weights</summary>
+      <p>{criteria.filter(({ key }) => weights[key] > 0).map(({ key, label }) => `${label} ${weights[key]}/5`).join(" · ") || "No scoring weights set."}</p>
+      <p>{minimum ? `Minimum All-NBA seasons: ${minimum}` : "No All-NBA minimum."}</p>
+    </details>}
+    <div className={styles.preferenceControls} hidden={receiving}>
+      <label><span>Weight preset</span>
+        <select ref={presetRef} value={selected} onChange={(event)=>applyMix(event.target.value)}>
+          {names.map(name=><option key={name}>{name}</option>)}
+          {saved.length>0 && <optgroup label="Private Rankings presets">{saved.map(({name},i)=><option key={name} value={`saved:${i}`}>{name}</option>)}</optgroup>}
+          <option value="custom" disabled>Custom weights</option>
+        </select>
+      </label>
+      <label><span>Minimum All-NBA seasons</span>
+        <select value={minimum} onChange={(event)=>{setMinimum(Number(event.target.value));setSelected("custom");}}>
+          <option value={0}>No minimum</option>
+          {Array.from({length:maxMinimum},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}
+        </select>
+      </label>
+    </div>
+    <details className={styles.weightDetails} hidden={receiving}>
       <summary>Adjust individual weights</summary>
       <p>0 = ignore. 5 = highest importance. Total accolades can’t count alongside their individual components.</p>
       <div>{criteria.map(({key,label})=><label key={key}>
