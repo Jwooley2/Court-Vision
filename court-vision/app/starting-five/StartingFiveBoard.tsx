@@ -5,6 +5,8 @@ import {
   assignPlayer, fitsPosition, lineupStorageKey, matchesName, nextOpenSlot,
   parseLineup, positions, type Lineup, type LineupPlayer, type Position,
 } from "../../lib/starting-five";
+import { gradeLineup } from "../../lib/lineup-grade";
+import LineupGradePanel from "./LineupGradePanel";
 import styles from "./starting-five.module.css";
 
 const changed = "court-vision-starting-five-changed";
@@ -44,6 +46,7 @@ export default function StartingFiveBoard({players, preview = false, fixtureMode
   const [sessionOnly, setSessionOnly] = useState<Lineup | null>(null);
   const lineup = useMemo(() => sessionOnly ?? parseLineup(saved, players), [sessionOnly, saved, players]);
   const byKey = useMemo(() => new Map(players.map((p) => [p.key, p])), [players]);
+  const grade = useMemo(() => gradeLineup(lineup, byKey), [lineup, byKey]);
   const [active, setActive] = useState<Position | null | undefined>(undefined);
   const [query, setQuery] = useState("");
   const [allPositions, setAllPositions] = useState(false);
@@ -126,6 +129,7 @@ export default function StartingFiveBoard({players, preview = false, fixtureMode
                 })}
               </ul>
             </div>
+            <LineupGradePanel grade={grade} />
             <div className={styles.courtFooter}>
               <p>{sessionOnly ? "Browser storage isn’t available. Picks won’t survive a reload." : preview ? "Your picks are saved only in this preview’s browser." : "Your picks are saved only in this browser."}</p>
               {restore && <button type="button" className={styles.secondary} onClick={() => {
