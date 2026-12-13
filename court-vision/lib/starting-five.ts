@@ -11,6 +11,7 @@ export type LineupPlayer = {
   name: string;
   position: string | null;
   hallOfFame: boolean;
+  gradeStats?: { points: number | null; rebounds: number | null; assists: number | null };
 };
 
 export type Lineup = Partial<Record<Position, string>>;
