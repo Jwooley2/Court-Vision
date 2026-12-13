@@ -10,9 +10,18 @@ export const statCriteria = [
   { key: "blocks", label: "Blocks", unit: "BPG" },
 ] as const;
 
+export const careerTotalCriteria = [
+  { key: "careerPoints", label: "Career points", unit: "points", stat: "points" },
+  { key: "careerRebounds", label: "Career rebounds", unit: "rebounds", stat: "rebounds" },
+  { key: "careerAssists", label: "Career assists", unit: "assists", stat: "assists" },
+  { key: "careerSteals", label: "Career steals", unit: "steals", stat: "steals" },
+  { key: "careerBlocks", label: "Career blocks", unit: "blocks", stat: "blocks" },
+] as const;
+
 export const longevityCriteria = [
   { key: "seasons", label: "NBA seasons played", unit: "seasons" },
   { key: "elite", label: "All-NBA seasons", unit: "seasons" },
+  ...careerTotalCriteria,
 ] as const;
 
 export const awardCriteria = [

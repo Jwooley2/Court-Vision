@@ -44,3 +44,12 @@ test("incomplete, duplicate, removed and malformed comparison parameters are not
   assert.equal(comparisonLinkQuery("lebron_james", "lebron_james", presets.Championships, 0), null);
   assert.equal(comparisonLinkQuery("michael_jordan", "lebron_james", { ...presets.Championships, titles: Infinity }, 0), null);
 });
+
+test("career totals round-trip, and pre-totals share links default them to off", () => {
+  const old = readComparisonLink({ cv: "1", a: "michael_jordan", b: "lebron_james", w: "titles:5", m: "0" }, players);
+  assert.equal(old.kind === "shared" && old.comparison.weights.careerPoints, 0);
+  const weights = { ...presets["Built to Last"], careerPoints: 5, careerBlocks: 2 };
+  const query = comparisonLinkQuery("michael_jordan", "lebron_james", weights, 0)!;
+  const decoded = readComparisonLink(Object.fromEntries(query), players);
+  assert.deepEqual(decoded.kind === "shared" && decoded.comparison.weights, weights);
+});

@@ -15,7 +15,7 @@
 .presets { display: flex; flex-wrap: wrap; gap: .4rem; margin: .25rem 0 .8rem; }
 .presets button { border: 1px solid var(--border); border-radius: .6rem; padding: .5rem .65rem; background: var(--surface-hover); color: var(--text-primary); cursor: pointer; }
 .presets button[aria-pressed="true"] { background: var(--accent); color: var(--button-text); border-color: var(--accent); }
-.muted, .control small, .score small { color: var(--text-secondary); }
+.muted, .control small { color: var(--text-secondary); }
 .muted { font-size: .89rem; margin-bottom: .65rem; }
 .control { display: grid; grid-template-columns: 1fr auto; gap: .1rem .6rem; padding-top: .65rem; font-size: .92rem; font-weight: 650; }
 .control input { grid-column: 1 / -1; width: 100%; margin: 0; min-height: 1.55rem; accent-color: var(--accent); }
@@ -23,9 +23,8 @@
 .details p { color: var(--text-secondary); font-size: .9rem; margin: .5rem 0; }
 .details summary, .breakdown summary { color: var(--accent); cursor: pointer; }
 .results { margin-top: .4rem; list-style: none; padding: 0; }
-.result { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr) auto; align-items: start; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.result { display: grid; grid-template-columns: 2.25rem minmax(0, 1fr); align-items: start; gap: .6rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
 .rank { background: var(--surface-hover); color: var(--text-primary); border-radius: .45rem; font-weight: 750; text-align: center; padding: .2rem; }
-.score { font-weight: 750; font-variant-numeric: tabular-nums; text-align: right; }
 .breakdown { font-size: .8rem; margin-top: .2rem; }
 .breakdown dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .6rem; padding: .15rem 0; }
 .breakdown dd { margin: 0; }
@@ -133,7 +132,11 @@
     text-decoration: none;
   }
   .panel :global(#results-title), .panel:global(#ranking-weights) { scroll-margin-block-start: 4.25rem; }
-  .result { grid-template-columns: 1.9rem minmax(0, 1fr) auto; gap: .45rem; }
+  .result { grid-template-columns: 1.9rem minmax(0, 1fr); gap: .45rem; }
   .result > div { overflow-wrap: anywhere; }
   .breakdown dl > div { display: grid; gap: .1rem; }
 }
+
+.method { margin-top: .65rem; max-width: 68ch; scroll-margin-top: 5rem; }
+.method summary { min-height: 44px; padding-block: .58rem; font-weight: 750; text-decoration: underline; text-underline-offset: .16em; }
+.method .math { padding-inline: .7rem; margin-top: .6rem; border: 1px solid var(--border); border-radius: .5rem; }

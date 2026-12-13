@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { activeCriteria, awardCriteria, longevityCriteria, overlapsTotalAccolades, presetDescriptions, presets, rankPlayers, statCriteria, totalAccoladesCriterion, type Criterion, type RankingPlayer, type Weights } from "../../lib/rankings";
+import RankingMethod from "./RankingMethod";
 import AwardCount from "./AwardCount";
 import SavedPresets from "./SavedPresets";
 import styles from "./rankings.module.css";
@@ -24,7 +25,8 @@ export default function RankingsBoard({
     setPreset("Custom");
   }
   const slider = ({ key, label, unit }: { key: Criterion; label: string; unit: string }, award = false) => {
-    const coverageNotice = key === "steals" || key === "blocks";
+    const coverageNotice = key === "steals" || key === "blocks" || key === "careerSteals" || key === "careerBlocks";
+    const statName = key === "blocks" || key === "careerBlocks" ? "blocks" : "steals";
     return (
       <label className={styles.control} key={key}>
         <span>{award ? "Weight" : <>{label} <small>({unit})</small></>}</span>
@@ -33,7 +35,7 @@ export default function RankingsBoard({
           aria-label={award ? label + " weight" : label} aria-describedby={award ? "awards-help" : coverageNotice ? `weight-help ${key}-coverage` : "weight-help"}
           onChange={(e) => changeWeight(key, Number(e.target.value))} />
         {coverageNotice && <small className={styles.coverage} id={`${key}-coverage`}>
-          Not tracked in every era. Some players don’t have a complete career record for {key}.
+          Not tracked in every era. Some players don’t have a complete career record for {statName}.
         </small>}
       </label>
     );
@@ -42,11 +44,11 @@ export default function RankingsBoard({
   const profile = (player: RankingPlayer) => <a href={`${profileBase}/players/${player.id}`}>{player.name}</a>;
   const statsBreakdown = (player: RankingPlayer) => (
     <details className={styles.breakdown}>
-      <summary>Stats behind this score</summary>
+      <summary>View selected stats</summary>
       <dl>{selected.map(({ key, label, unit }) => {
         const value = player.values[key];
         const singular = value === 1 && ["seasons", "titles", "MVPs", "awards", "selections", "honors"].includes(unit);
-        const formatted = value === null ? "Unavailable" : `${Number.isInteger(value) ? value : value.toFixed(1)} ${singular ? unit.slice(0, -1) : unit}`;
+        const formatted = value === null ? "Unavailable" : `${Number.isInteger(value) ? value.toLocaleString("en-US") : value.toFixed(1)} ${singular ? unit.slice(0, -1) : unit}`;
         return <div key={key}><dt>{label}</dt><dd><AwardCount player={player} metric={key} label={label} formatted={formatted} /></dd></div>;
       })}</dl>
     </details>
@@ -58,7 +60,8 @@ export default function RankingsBoard({
         <h1 id="rankings-title">Your criteria. Your rankings.</h1>
         <p>Decide what makes a great career. Move the sliders and see how your list changes.</p>
         {fixtureMode && <p role="status">Test roster. These are sample players, not NBA records.</p>}
-        {preview && <p>Snapshot of the 12 live profiles on Dec. 11, 2026. This preview doesn’t change the live site.</p>}
+        {preview && <p>This preview uses a snapshot of the roster. It doesn’t change the live site.</p>}
+        <RankingMethod />
       </header>
       <div className={styles.grid}>
         <fieldset className={styles.panel} id="ranking-weights" tabIndex={-1}>
@@ -82,7 +85,9 @@ export default function RankingsBoard({
           <fieldset className={styles.group}>
             <legend>Longevity</legend>
             <p className={styles.muted}>Years played and years among the league’s best are different. Each season with any All-NBA selection counts once. It’s an elite-season proxy, not a literal top-25 list.</p>
-            {longevityCriteria.map((metric) => slider(metric))}
+            {longevityCriteria.slice(0, 2).map((metric) => slider(metric))}
+            <p className={styles.muted}>Career totals count NBA regular-season games only. All five weights are off in the preset mixes; use them if you value cumulative production.</p>
+            {longevityCriteria.slice(2).map((metric) => slider(metric))}
             <label className={styles.minimum}>
               <span>Minimum All-NBA seasons</span>
               <select value={minimumElite} onChange={(e) => { setMinimumElite(Number(e.target.value)); setPreset("Custom"); }}>
@@ -124,25 +129,18 @@ export default function RankingsBoard({
         <section className={styles.panel} aria-labelledby="results-title">
           <h2 id="results-title" tabIndex={-1}>Your ranking</h2>
           <p className={styles.muted} aria-live="polite">
-            {active ? `${ranked.length} of ${players.length} players fully ranked${partial.length ? ` · ${partial.length} with partial scores` : ""}` : "Choose at least one criterion to rank players."}
+            {active ? `${ranked.length} of ${players.length} players fully ranked${partial.length ? ` · ${partial.length} with partial data` : ""}` : "Choose at least one criterion to rank players."}
           </p>
           <a className={styles.phoneJump} href="#ranking-weights">Back to weights <span aria-hidden="true">↑</span></a>
-          <details className={styles.details}>
-            <summary>How scoring works</summary>
-            <p>Each stat is compared with the best value in the current roster, then combined using your weights. This is your score out of 100, not a Court Vision rating. Scores can change when the roster grows. Complete scores equal to one decimal place share a rank.</p>
-            <p>Points, rebounds, assists, steals and blocks are career per-game averages, using regular-season games unless labeled playoffs. Efficiency is true shooting for the listed split. Championships and MVPs are NBA career counts. Total Accolades counts individual NBA honors, including All-NBA, but not championships. Different eras had different awards available.</p>
-            <p>If some selected information is unavailable, the score uses only known stats at your original relative weights. Those players are numbered below the full rankings, even if a partial score is higher. Equal partial scores use the greater share of your selected weight first, then name. An award that didn’t exist during a player’s entire career is unavailable, not zero. A verified zero still counts. For awards introduced mid-career, only the years the award existed can contribute. All-NBA team sizes and rules have changed across eras.</p>
-          </details>
           {ranked.length > 0 && (
             <ol className={styles.results} role="list">
-              {ranked.map(({ player, score, rank }) => (
+              {ranked.map(({ player, rank }) => (
                 <li className={styles.result} key={player.id}>
                   <span className={styles.rank} aria-label={`Rank ${rank}`}>{rank}</span>
                   <div>
                     <strong>{profile(player)}</strong>
                     {statsBreakdown(player)}
                   </div>
-                  <span className={styles.score}>{score.toFixed(1)}<small> / 100</small></span>
                 </li>
               ))}
             </ol>
@@ -150,9 +148,9 @@ export default function RankingsBoard({
           {partial.length > 0 && (
             <section className={styles.partial} aria-labelledby="partial-results-title">
               <h3 id="partial-results-title">Below this line: missing ranking data</h3>
-              <p>The players below don’t meet all of your criteria. Numbering continues, but their scores use only the stats available and aren’t directly comparable to the scores above.</p>
+              <p>The players below don’t meet all of your criteria. Numbering continues, but their order uses only the stats available and isn’t directly comparable to the full rankings above.</p>
               <ol start={partial[0].rank} className={styles.results} role="list">
-                {partial.map(({ player, score, rank, missing, minimumUnverified, knownCount }) => (
+                {partial.map(({ player, rank, missing, minimumUnverified, knownCount }) => (
                   <li className={styles.result} key={player.id}>
                     <span className={styles.rank} aria-label={`Partial position ${rank}`}>{rank}</span>
                     <div>
@@ -161,7 +159,6 @@ export default function RankingsBoard({
                       <p className={styles.coverageLine}>Missing: {missing.map(({ label }) => label.toLowerCase()).join(", ")}.{minimumUnverified ? " Minimum not verified." : ""}</p>
                       {statsBreakdown(player)}
                     </div>
-                    <span className={styles.score}>{score.toFixed(1)}<small> / 100<br />Partial score</small></span>
                   </li>
                 ))}
               </ol>
@@ -169,7 +166,7 @@ export default function RankingsBoard({
           )}
           {unranked.length > 0 && (
             <div className={styles.gaps}>
-              <h3>No score with these criteria</h3>
+              <h3>Not ranked with these criteria</h3>
               <p>None of the stats you’ve weighted are available for these players.</p>
               <ul>{unranked.map(({ player, missing }) => (
                 <li key={player.id}>{profile(player)}: {missing.map(({ label }) => label.toLowerCase()).join(", ")} unavailable.</li>
