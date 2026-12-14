@@ -149,7 +149,7 @@ test("directory preserves filters and distinguishes no matches from an outage", 
   assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", decade: "1990s" }), []);
   assert.equal(calls[0].searchParams.get("name"), "ilike.%Fixture%");
   assert.equal(calls[0].searchParams.get("position"), "eq.SG");
-  assert.equal(calls[0].searchParams.get("external_id"), "in.(david_robinson,john_stockton,dirk_nowitzki,karl_malone,charles_barkley,scottie_pippen,tim_duncan,shaquille_oneal,kobe_bryant,magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
+  assert.equal(calls[0].searchParams.get("external_id"), "in.(kevin_garnett,david_robinson,john_stockton,dirk_nowitzki,karl_malone,charles_barkley,scottie_pippen,tim_duncan,shaquille_oneal,kobe_bryant,magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
   assert.equal(calls[0].searchParams.has("era"), false);
   fixture(() => { throw new TypeError("fetch failed: private endpoint"); });
   await assert.rejects(readPlayers({}), { message: "Player data unavailable (unavailable)" });
