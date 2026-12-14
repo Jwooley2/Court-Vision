@@ -4,6 +4,8 @@ _Last reviewed: 2026-12-12. This is a planning and coordination record, not a cl
 
 ## December 14, 2026
 
+- Kevin Durant matched both career splits through the same completed 2025–26 cutoff as Curry, with 5,280 regular-season assists in all three checks. In his traded 2022–23 season, the combined total is counted once. Putting Up Numbers’ attributed CC BY 4.0 calculated totals are the release source.
+
 - David Robinson and Kevin Garnett: matched both career splits field by field across Putting Up Numbers’ CC BY 4.0 computed results, NBA.com, and Basketball-Reference. The source confirms Robinson’s 1-for-10 playoff three-point line, and Garnett’s 174-for-632 regular and 15-for-55 postseason lines. No score or profile corrections for existing players.
 
 - Stephen Curry’s regular-season and playoff figures through the end of 2025–26 agree across Putting Up Numbers calculated totals (CC BY 4.0), NBA.com, and Basketball-Reference. Both splits use the same completed season cutoff. This addition does not change existing profiles or scoring.
