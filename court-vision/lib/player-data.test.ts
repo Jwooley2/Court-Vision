@@ -149,7 +149,7 @@ test("directory preserves filters and distinguishes no matches from an outage", 
   assert.deepEqual(await readPlayers({ search: "Fixture", position: "SG", decade: "1990s" }), []);
   assert.equal(calls[0].searchParams.get("name"), "ilike.%Fixture%");
   assert.equal(calls[0].searchParams.get("position"), "eq.SG");
-  assert.equal(calls[0].searchParams.get("external_id"), "in.(john_stockton,dirk_nowitzki,karl_malone,charles_barkley,scottie_pippen,tim_duncan,shaquille_oneal,kobe_bryant,magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
+  assert.equal(calls[0].searchParams.get("external_id"), "in.(kevin_garnett,david_robinson,john_stockton,dirk_nowitzki,karl_malone,charles_barkley,scottie_pippen,tim_duncan,shaquille_oneal,kobe_bryant,magic_johnson,larry_bird,moses_malone,michael_jordan,hakeem_olajuwon)");
   assert.equal(calls[0].searchParams.has("era"), false);
   fixture(() => { throw new TypeError("fetch failed: private endpoint"); });
   await assert.rejects(readPlayers({}), { message: "Player data unavailable (unavailable)" });
@@ -290,7 +290,7 @@ test("playing decades include verified appearances, not just a signature era", a
   const { getPlayingDecades, playerIdsActiveIn, parsePlayingDecade } = await import("./playing-decades");
   assert.deepEqual(getPlayingDecades("michael_jordan"), ["1980s", "1990s", "2000s"]);
   assert.deepEqual(getPlayingDecades("lebron_james"), ["2000s", "2010s", "2020s"]);
-  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["charles_barkley","dirk_nowitzki","hakeem_olajuwon","john_stockton","karl_malone","kobe_bryant","lebron_james","michael_jordan","scottie_pippen","shaquille_oneal","stephen_curry","tim_duncan"]);
+  assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["charles_barkley","david_robinson","dirk_nowitzki","hakeem_olajuwon","john_stockton","karl_malone","kevin_durant","kevin_garnett","kobe_bryant","lebron_james","michael_jordan","scottie_pippen","shaquille_oneal","stephen_curry","tim_duncan"]);
   assert.deepEqual(playerIdsActiveIn("1970s").sort(), ["jerry_west","julius_erving","kareem_abdul_jabbar","larry_bird","magic_johnson","moses_malone","oscar_robertson","wilt_chamberlain"]);
   assert.deepEqual(getPlayingDecades("unknown_player"), []);
   assert.equal(parsePlayingDecade("modern"), undefined);
