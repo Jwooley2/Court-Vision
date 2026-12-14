@@ -2,6 +2,10 @@
 
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
+## December 14, 2026
+
+- Stephen Curry’s regular-season and playoff figures through the end of 2025–26 agree across Putting Up Numbers calculated totals (CC BY 4.0), NBA.com, and Basketball-Reference. Both splits use the same completed season cutoff. This addition does not change existing profiles or scoring.
+
 ## December 13, 2026
 
 - John Stockton: reviewed both career splits against NBA.com and Basketball-Reference. The credited DatabaseBasketball 2009 archive gives 845-for-2,202 from three in the regular season, matching NBA.com; Basketball-Reference reports 2,203 attempts. Both give the displayed 38.4%. Court Vision does not publish the raw attempt count or use 3P% in evaluation. Regular-season rebounds (4,051) are separately credited to the Putting Up Numbers calculation (CC BY 4.0). The import preserves all prior profiles.
