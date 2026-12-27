@@ -31,6 +31,8 @@ export function nbaAccoladeCount(accolades: Accolade[], name: string) {
 }
 
 const identities = new Map<string, { teams: string; jerseys: string; currentTeam?: string }>([
+  ["tony_parker",{"teams":"San Antonio Spurs, Charlotte Hornets","jerseys":"#9"}],
+  ["vince_carter",{"teams":"Toronto Raptors, New Jersey Nets, Orlando Magic, Phoenix Suns, Dallas Mavericks, Memphis Grizzlies, Sacramento Kings, Atlanta Hawks","jerseys":"#15, #25"}],
   ["willis_reed",{"teams":"New York Knicks","jerseys":"#19"}],
   ["kevin_durant",{"teams":"Seattle SuperSonics, Oklahoma City Thunder, Golden State Warriors, Brooklyn Nets, Phoenix Suns, Houston Rockets","jerseys":"#35, #7","currentTeam":"Houston Rockets"}],
   ["kevin_garnett",{"teams":"Minnesota Timberwolves, Boston Celtics, Brooklyn Nets","jerseys":"#21, #5, #2"}],
