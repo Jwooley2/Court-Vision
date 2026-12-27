@@ -23,6 +23,7 @@ type Row = {
 // This release's audited award cohort. A new player needs an award check before
 // the absence of a dated event can be treated as a verified zero.
 const reviewedThrough: Readonly<Record<string, number | undefined>> = {
+  tony_parker: 2019, vince_carter: 2020,
   willis_reed: 1974, bill_russell: 1969, hakeem_olajuwon: 2002, jerry_west: 1974,
   julius_erving: 1987, kareem_abdul_jabbar: 1989, larry_bird: 1992,
   kevin_durant: 2026, david_robinson: 2003, kevin_garnett: 2016, stephen_curry: 2026, john_stockton: 2003, dirk_nowitzki: 2019, karl_malone: 2004, charles_barkley: 2000, scottie_pippen: 2004,
