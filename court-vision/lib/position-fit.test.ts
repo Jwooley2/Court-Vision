@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { documentedPosition, positionFit, positionReviews, roleList } from "./position-fit";
+import { additionalRoleLabel, additionalRoles, documentedPosition, positionFit, positionReviews, roleList } from "./position-fit";
 import type { LineupPlayer } from "./starting-five";
 
 const player = (key: string, position: string | null): LineupPlayer => ({ id:1,key,name:key,position,hallOfFame:true });
@@ -38,4 +38,21 @@ test("each explicit reviewed role has a rationale and an HTTPS reference", () =>
       assert.match(entry?.url ?? "", /^https:\/\//);
     }
   }
+});
+
+test("profile roles exclude the unchanged primary position and preserve tier order", () => {
+  assert.deepEqual(additionalRoles("lebron_james","SF").map(r=>[r.slot,r.tier]),[["PF","core"],["PG","secondary"],["SG","secondary"],["C","limited"]]);
+  assert.equal(additionalRoleLabel("lebron_james","SF"),"PF (core) · PG/SG (secondary) · C (limited)");
+  assert.equal(additionalRoleLabel("tim_duncan","PF"),"C (core)");
+  assert.equal(additionalRoleLabel("michael_jordan","SG"),"SF (secondary) · PG (limited)");
+  assert.equal(additionalRoleLabel("tim_duncan","PF/C"),"");
+  assert.equal(additionalRoleLabel("lebron_james","Small Forward"),"PF (core) · PG/SG (secondary) · C (limited)");
+});
+test("profile roles never manufacture an unreviewed alternate position", () => {
+  assert.equal(additionalRoleLabel("shaquille_oneal","C"),"");
+  assert.equal(additionalRoleLabel("new_player","PG"),"");
+  assert.equal(additionalRoleLabel("constructor",null),"");
+  assert.equal(additionalRoleLabel(null,"SF"),"");
+  assert.equal(additionalRoleLabel("moses_malone","C"),"PF (limited, ABA)");
+  assert.equal(additionalRoles("moses_malone","C")[0]?.league,"ABA");
 });

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { readPlayerProfile } from "@/lib/player-data";
+import { additionalRoleLabel, additionalRoles } from "@/lib/position-fit";
 import { getCareerProfile } from "@/lib/profile-career";
 import { getProfileIdentity, nbaAccoladeCategories, nbaAccoladeCount } from "@/lib/player-profile-summary";
 import CareerPanel from "./CareerPanel";
@@ -105,6 +106,8 @@ export default async function PlayerProfilePage({
   const groupedAccolades = groupAccolades(typedAccolades);
 
   const identity = getProfileIdentity(player.external_id);
+  const otherRoles = additionalRoleLabel(player.external_id, player.position);
+  const roleEvidence = additionalRoles(player.external_id, player.position);
   const championships = Math.max(nbaAccoladeCount(typedAccolades, "NBA Champion") ?? 0, Number(player.championships) || 0) || null;
   const individualAccolades = nbaAccoladeCategories.map(([label, name]) => ({
     label,
@@ -131,9 +134,24 @@ export default async function PlayerProfilePage({
         {player.name}
       </h1>
 
-      <p style={{ color: "var(--text-secondary)", marginBottom: "2rem" }}>
-        {player.position ?? "Position not listed"}{player.era ? ` · Signature era: ${player.era}` : ""}
-      </p>
+      <div className="players-position-block">
+        <p style={{ color: "var(--text-secondary)" }}>
+          <strong style={{ color: "var(--text-primary)" }}>{player.position ? `Primary position: ${player.position}` : "Position not listed"}</strong>{player.era ? ` · Signature era: ${player.era}` : ""}
+        </p>
+        {otherRoles && <>
+          <p className="players-other-roles"><span>Other roles:</span> {otherRoles}</p>
+          <details className="players-role-sources">
+            <summary>Position references</summary>
+            <p>Role labels reflect Court Vision’s documented career-role review, not measured playing-time percentages.</p>
+            <ul>
+              {roleEvidence.map(({slot, tier, note, url, league}) => <li key={slot}>
+                <strong>{slot} ({tier}{league ? `, ${league}` : ""})</strong>: {note}{" "}
+                <a href={url} target="_blank" rel="noreferrer">Reference</a>
+              </li>)}
+            </ul>
+          </details>
+        </>}
+      </div>
 
       <dl className="flex flex-wrap gap-x-5 gap-y-2">
         {identity && <>
