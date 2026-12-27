@@ -2,6 +2,10 @@
 
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
+## December 27, 2026
+
+- Willis Reed: player release approved by founder; both career splits match the named DatabaseBasketball 2009 archive, NBA-hosted 2017–18 Knicks guide p. 126 and Basketball-Reference. Archive reuse terms credited; incomplete career steals/blocks and untracked three-pointers are unavailable, not zero. 18 standard dated individual NBA honors; two titles, Hall of Fame and the 1961 NAIA title are tracked separately. Isolated 25-profile render and guarded insert rehearsal passed; confirm active production deployment and roster before declaring publication complete.
+
 ## December 14, 2026
 
 - Kevin Durant matched both career splits through the same completed 2025–26 cutoff as Curry, with 5,280 regular-season assists in all three checks. In his traded 2022–23 season, the combined total is counted once. Putting Up Numbers’ attributed CC BY 4.0 calculated totals are the release source.

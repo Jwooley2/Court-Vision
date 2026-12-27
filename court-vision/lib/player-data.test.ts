@@ -291,7 +291,7 @@ test("playing decades include verified appearances, not just a signature era", a
   assert.deepEqual(getPlayingDecades("michael_jordan"), ["1980s", "1990s", "2000s"]);
   assert.deepEqual(getPlayingDecades("lebron_james"), ["2000s", "2010s", "2020s"]);
   assert.deepEqual(playerIdsActiveIn("2000s").sort(), ["charles_barkley","david_robinson","dirk_nowitzki","hakeem_olajuwon","john_stockton","karl_malone","kevin_durant","kevin_garnett","kobe_bryant","lebron_james","michael_jordan","scottie_pippen","shaquille_oneal","stephen_curry","tim_duncan"]);
-  assert.deepEqual(playerIdsActiveIn("1970s").sort(), ["jerry_west","julius_erving","kareem_abdul_jabbar","larry_bird","magic_johnson","moses_malone","oscar_robertson","wilt_chamberlain"]);
+  assert.deepEqual(playerIdsActiveIn("1970s").sort(), ["jerry_west","julius_erving","kareem_abdul_jabbar","larry_bird","magic_johnson","moses_malone","oscar_robertson","willis_reed","wilt_chamberlain"]);
   assert.deepEqual(getPlayingDecades("unknown_player"), []);
   assert.equal(parsePlayingDecade("modern"), undefined);
   assert.equal(parsePlayingDecade(["1980s", "2000s"]), undefined);
