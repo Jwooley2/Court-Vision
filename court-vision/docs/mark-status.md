@@ -3,6 +3,8 @@
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
 ## December 27, 2026
+- Player cards additional-position preview: existing primary stays prominent; sourced alternate roles from the live Starting Five review appear on directory cards and profile headers, with expandable role references. ABA role explicitly labeled. Primary-only position filter clarified; no scoring or production data changes. Await founder review.
+- Starting Five PR #48 published and verified on production commit 677d820657f8746b7afec236eb627c67a1c13012: scouting narrative, co-primary full fit, 27 profiles intact.
 - Starting Five scouting-style summary revision (preview): replace the formula paraphrase with a conditional, player-specific game plan, scoring/creation/rebounding complements and plausible matchup questions. Actual grade math and position-fit tiers are unchanged and remain available in the collapsed details. Await founder review.
 - Starting Five versatility revision (preview): replace binary position fit with 100/80/60/40% graded credit for core, secondary, limited and unreviewed roles. Recognize multiple core roles; preserve production, balance, grade thresholds and database. Source-backed role extensions recorded in the preview. Founder review pending.
 - Starting Five summary: preview adds a deterministic team-dynamic paragraph under the earned letter, tied to statistical leaders, team balance, position fit and the largest scoring deduction. The grading rubric and data are unchanged; the optional math remains collapsed. See [methodology](starting-five-grade-preview.md). Awaiting founder review.

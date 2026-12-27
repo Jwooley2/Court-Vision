@@ -7,9 +7,9 @@ export type FitTier = keyof typeof fitCredits;
 export const fitLabels: Record<FitTier, string> = {
   core: "Core role", secondary: "Secondary role", limited: "Limited role", unreviewed: "Role not yet verified",
 };
-type Evidence = { tier: Exclude<FitTier, "unreviewed">; note: string; url: string };
+type Evidence = { tier: Exclude<FitTier, "unreviewed">; note: string; url: string; league?: "ABA" };
 type Review = Partial<Record<Position, Evidence>>;
-const role = (tier: Evidence["tier"], note: string, url: string): Evidence => ({tier, note, url});
+const role = (tier: Evidence["tier"], note: string, url: string, league?: "ABA"): Evidence => ({tier, note, url, ...(league ? {league} : {})});
 export const positionReviews: Record<string, Review> = {
   lebron_james: {
     SF: role("core", "Career's main wing position; the Lakers describe his extensive forward role.", "https://www.nba.com/lakers/news/180929-lakers-committed-positionless-basketball"),
@@ -59,7 +59,7 @@ export const positionReviews: Record<string, Review> = {
   scottie_pippen: {PG: role("secondary", "Started at point guard in his last Portland season.", "https://www.nba.com/news/history-nba-legend-scottie-pippen")},
   stephen_curry: {SG: role("limited", "Documented NBA shooting-guard minutes alongside another point guard in Golden State.", "https://morganhilltimes.com/warriors-routed-by-grizzlies/")},
   // Separate historical professional experience: ABA forward role, not NBA minutes.
-  moses_malone: {PF: role("limited", "Documented early professional forward role in the ABA; not evidence of NBA power-forward minutes.", "https://www.nba.com/news/history-nba-legend-moses-malone")},
+  moses_malone: {PF: role("limited", "Documented early professional forward role in the ABA; not evidence of NBA power-forward minutes.", "https://www.nba.com/news/history-nba-legend-moses-malone", "ABA")},
   julius_erving: {SG: role("limited", "Retired Players Association lists guard/forward; career reference confirms SG alongside his main SF role.", "https://www.legendsofbasketball.com/alumni/julius-erving/")},
 };
 export type PositionFit = { tier: FitTier; credit: number; evidence?: Evidence };
@@ -84,4 +84,30 @@ export function roleList(player: LineupPlayer): string {
   const byTier = (tier: FitTier) => positions.filter(([slot]) => positionFit(player, slot)?.tier === tier).map(([slot]) => slot).join("/");
   const core = byTier("core"), secondary = byTier("secondary"), limited = byTier("limited");
   return [core && `Core: ${core}`, secondary && `Secondary: ${secondary}`, limited && `Limited: ${limited}`].filter(Boolean).join(" · ") || "Position unlisted";
+}
+
+// A profile keeps its signature position verbatim; only sourced, additional
+// roles are exposed here (never the provisional fit fallback).
+export function additionalRoles(externalId: unknown, signaturePosition: string | null) {
+  if (typeof externalId !== "string" || !Object.hasOwn(positionReviews, externalId)) return [];
+  const review = positionReviews[externalId];
+  return (["core", "secondary", "limited"] as const).flatMap(tier =>
+    positions.flatMap(([slot]) => {
+      const evidence = review[slot];
+      return evidence?.tier === tier && !fitsPosition(signaturePosition, slot)
+        ? [{slot, ...evidence}]
+        : [];
+    }),
+  );
+}
+
+export function additionalRoleLabel(externalId: unknown, signaturePosition: string | null): string {
+  const roles = additionalRoles(externalId, signaturePosition);
+  return (["core", "secondary", "limited"] as const).flatMap(tier => {
+    const matching = roles.filter(role => role.tier === tier);
+    return ([undefined, "ABA"] as const).flatMap(league => {
+      const relevant = matching.filter(role => role.league === league);
+      return relevant.length ? [`${relevant.map(role => role.slot).join("/")} (${tier}${league ? `, ${league}` : ""})`] : [];
+    });
+  }).join(" · ");
 }

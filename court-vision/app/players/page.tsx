@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { readPlayers } from "@/lib/player-data";
 import { availablePlayingDecades, getPlayingDecades, parsePlayingDecade } from "@/lib/playing-decades";
+import { additionalRoleLabel } from "@/lib/position-fit";
 import { isPreviewFixtureMode } from "@/lib/preview-fixtures";
 
 function formatStat(value: number | string | null | undefined, decimals = 1) {
@@ -85,11 +86,11 @@ export default async function PlayersPage({
 
         <select
           name="position"
-          aria-label="Filter by position"
+          aria-label="Filter by primary position"
           defaultValue={position || ""}
           style={filterStyle}
         >
-          <option value="">All Positions</option>
+          <option value="">All Primary Positions</option>
           <option value="PG">Point Guard</option>
           <option value="SG">Shooting Guard</option>
           <option value="SF">Small Forward</option>
@@ -132,7 +133,7 @@ export default async function PlayersPage({
       </form>
 
       <p id="playing-decades-help" className="mb-5 text-sm" style={{ color: "var(--text-secondary)" }}>
-        Players appear in every decade they played NBA games.
+        Players appear in every decade they played NBA games. The position filter uses their primary position.
       </p>
       <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
         Showing {players?.length || 0} player
@@ -156,6 +157,7 @@ export default async function PlayersPage({
           const typedPlayer = player as PlayerWithCareerStats;
           const careerStats = getCareerStats(typedPlayer);
           const decades = getPlayingDecades(typedPlayer.external_id, fixtures);
+          const otherRoles = additionalRoleLabel(typedPlayer.external_id, typedPlayer.position);
 
           return (
             <a
@@ -177,8 +179,9 @@ export default async function PlayersPage({
               <h2 style={{ marginBottom: "0.25rem" }}>{typedPlayer.name}</h2>
 
               <p style={{ color: "var(--text-secondary)" }}>
-                {typedPlayer.position ?? "Position not listed"}{typedPlayer.era ? ` · Signature era: ${typedPlayer.era}` : ""}
+                <strong style={{ color: "var(--text-primary)" }}>{typedPlayer.position ?? "Position not listed"}</strong>{typedPlayer.era ? ` · Signature era: ${typedPlayer.era}` : ""}
               </p>
+              {otherRoles && <p className="players-other-roles"><span>Other roles:</span> {otherRoles}</p>}
               <p style={{ marginBottom: "1rem", color: "var(--text-secondary)" }}>
                 {decades.length > 0 ? `Played in: ${decades.join(" · ")}` : "Played in: not yet verified"}
               </p>

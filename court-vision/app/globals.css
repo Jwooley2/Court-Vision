@@ -299,3 +299,13 @@ input::placeholder {
   font-size: .875rem;
   color: var(--text-secondary);
 }
+
+/* Keep the primary position visually first; additional documented roles are compact. */
+.players-position-block { margin-bottom: 1.35rem; }
+.players-other-roles { margin: .25rem 0 .4rem; color: var(--text-secondary); font-size: .86rem; line-height: 1.45; overflow-wrap: anywhere; }
+.players-other-roles span { font-weight: 700; }
+.players-role-sources { font-size: .82rem; color: var(--text-secondary); }
+.players-role-sources summary { min-height: 44px; padding-block: .65rem; color: var(--accent); font-weight: 650; cursor: pointer; }
+.players-role-sources ul { margin: .4rem 0 0; padding-left: 1.25rem; list-style: disc; }
+.players-role-sources li { margin-top: .35rem; line-height: 1.45; }
+.players-role-sources a { color: var(--accent); text-decoration: underline; }
