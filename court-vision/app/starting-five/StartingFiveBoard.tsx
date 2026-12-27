@@ -2,9 +2,10 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import {
-  assignPlayer, fitsPosition, lineupStorageKey, matchesName, nextOpenSlot,
+  assignPlayer, lineupStorageKey, matchesName, nextOpenSlot,
   parseLineup, positions, type Lineup, type LineupPlayer, type Position,
 } from "../../lib/starting-five";
+import { documentedPosition, fitLabels, positionFit, roleList } from "../../lib/position-fit";
 import { gradeLineup } from "../../lib/lineup-grade";
 import LineupGradePanel from "./LineupGradePanel";
 import styles from "./starting-five.module.css";
@@ -56,7 +57,9 @@ export default function StartingFiveBoard({players, preview = false, fixtureMode
   const selected = positions.flatMap(([slot]) => lineup[slot] ? [lineup[slot]!] : []);
   const current = active === undefined ? nextOpenSlot(lineup, "C") : active;
   const currentLabel = positions.find(([slot]) => slot === current)?.[1];
-  const visible = current ? players.filter((p) => matchesName(p.name, query) && (allPositions || fitsPosition(p.position, current))) : [];
+  const visible = current ? players
+    .filter((p) => matchesName(p.name, query) && (allPositions || documentedPosition(p, current)))
+    .sort((a, b) => (positionFit(b, current)?.credit ?? 0) - (positionFit(a, current)?.credit ?? 0) || a.name.localeCompare(b.name)) : [];
   const liveBase = profileBase.replace(/\/$/, "");
 
   function write(next: Lineup) {
@@ -164,10 +167,12 @@ export default function StartingFiveBoard({players, preview = false, fixtureMode
                 <ul className={styles.players} aria-label="Available players" role="list">
                   {visible.map((player) => {
                     const picked = selected.includes(player.key);
+                    const fit = positionFit(player, current);
                     return <li key={player.key} className={styles.player}>
                       <div className={styles.playerIdentity}>
                         <a href={`${liveBase}/players/${player.id}`}>{player.name}</a>
-                        <small>{player.position ?? "Position unlisted"}{player.hallOfFame ? " · Hall of Fame" : ""}</small>
+                        <small>{roleList(player)}{player.hallOfFame ? " · Hall of Fame" : ""}</small>
+                        <small>{fit ? fitLabels[fit.tier] + " for " + current : "Position unavailable"}</small>
                       </div>
                       <button type="button" className={styles.add} disabled={picked}
                         aria-label={picked ? `${player.name} is in your lineup` : `Add ${player.name} at ${currentLabel?.toLowerCase()}`}

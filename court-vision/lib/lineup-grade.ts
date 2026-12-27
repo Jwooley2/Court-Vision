@@ -1,4 +1,6 @@
-import { fitsPosition, positions, type Lineup, type LineupPlayer, type Position } from "./starting-five";
+import { positions, type Lineup, type LineupPlayer, type Position } from "./starting-five";
+import { positionFit, type PositionFit } from "./position-fit";
+import { scoutLineup, type ScoutingPick } from "./lineup-scouting";
 
 export const gradeTiers = [
   ["F", 0, "red"], ["D", 50, "orange"], ["C", 60, "yellow"],
@@ -24,7 +26,7 @@ export function tierForScore(score: number): GradeTier {
 export type LineupGrade =
   | { status: "incomplete" }
   | { status: "unavailable"; names: string[] }
-  | { status: "graded"; tier: GradeTier; positionFits: number; averages: number[]; components: number[] };
+  | { status: "graded"; tier: GradeTier; positionFits: number; fitBreakdown: Array<PositionFit & {name: string; slot: Position}>; averages: number[]; components: number[]; summary: string };
 
 export function gradeLineup(lineup: Lineup, roster: ReadonlyMap<string, LineupPlayer>): LineupGrade {
   const picks = positions.flatMap(([slot]) => {
@@ -35,12 +37,15 @@ export function gradeLineup(lineup: Lineup, roster: ReadonlyMap<string, LineupPl
   if (picks.length !== 5 || new Set(picks.map(({ player }) => player.key)).size !== 5) return { status: "incomplete" };
 
   const missing: string[] = [];
+  const gradedPicks: ScoutingPick[] = [];
   let production = 0;
   let positionFits = 0;
+  let positionCredit = 0;
   const sums = [0, 0, 0];
   for (const { slot, player } of picks) {
     const { points, rebounds, assists } = player.gradeStats ?? { points: null, rebounds: null, assists: null };
-    if (!valid(points) || !valid(rebounds) || !valid(assists) || !positions.some(([role]) => fitsPosition(player.position, role))) {
+    const fit = positionFit(player, slot);
+    if (!valid(points) || !valid(rebounds) || !valid(assists) || !fit) {
       missing.push(player.name);
       continue;
     }
@@ -48,13 +53,15 @@ export function gradeLineup(lineup: Lineup, roster: ReadonlyMap<string, LineupPl
       sums[i] += value;
       production += weights[slot][i] * scaled(value, targets[i]);
     });
-    if (fitsPosition(player.position, slot)) positionFits++;
+    gradedPicks.push({ slot, player, values: [points, rebounds, assists], fit });
+    positionCredit += fit.credit;
+    if (fit.tier === "core") positionFits++;
   }
   if (missing.length) return { status: "unavailable", names: missing };
 
   const averages = sums.map(total => total / 5);
   const balance = averages.reduce((sum, value, i) => sum + scaled(value, balanceTargets[i]), 0) / 3;
-  const components = [55 * production / 5, 30 * balance, 15 * positionFits / 5];
+  const components = [55 * production / 5, 30 * balance, 3 * positionCredit];
   const score = components.reduce((sum, component) => sum + component, 0);
-  return { status: "graded", tier: tierForScore(score), positionFits, averages, components };
+  return { status: "graded", tier: tierForScore(score), positionFits, fitBreakdown: gradedPicks.map(({slot, player, fit}) => ({name: player.name, slot, ...fit})), averages, components, summary: scoutLineup(gradedPicks, averages, balanceTargets) };
 }
