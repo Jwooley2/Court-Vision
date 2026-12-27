@@ -18,6 +18,13 @@ export default function LineupGradePanel({ grade }: { grade: LineupGrade }) {
           )}
         </div>
       </div>
+      {grade.status === "graded" && (
+        <div className={styles.teamSummary} aria-live="polite">
+          <h4>Team dynamic</h4>
+          <p>{grade.summary}</p>
+          <small>Based on career production and listed positions, not a prediction of chemistry or wins.</small>
+        </div>
+      )}
       <details className={styles.gradeDetails}>
         <summary>How we graded it</summary>
         <dl>
@@ -32,7 +39,8 @@ export default function LineupGradePanel({ grade }: { grade: LineupGrade }) {
           <p>PG 35/10/55 · SG 60/15/25 · SF 50/25/25 · PF 40/45/15 · C 35/55/10.</p>
           <p>Balance uses the average across your five, split equally between fixed targets of 24 points, 9 rebounds and 6 assists. Position fit is the fraction of slots that match a listed position.</p>
           {grade.status === "graded" && <p>For this five: {grade.components[0].toFixed(1)} of 55 for production, {grade.components[1].toFixed(1)} of 30 for balance, and {grade.components[2].toFixed(1)} of 15 for fit.</p>}
-          <p>Grade cutoffs are fixed. Adding players to the roster does not change your grade.</p>
+          <p>Final score = production + balance + position fit. F &lt; 50; D ≥ 50; C ≥ 60; B ≥ 69; A ≥ 78; S ≥ 85; S+ ≥ 89. Grade cutoffs are fixed. Adding players to the roster does not change your grade.</p>
+          <p>The team summary uses the same career averages and listed positions. It identifies the statistical leaders, the biggest team-average shortfall, the positional matches, and the largest deduction from the three maximum component scores (55, 30, 15). No AI-generated guesses or extra scoring criteria are used.</p>
         </details>
       </details>
     </section>

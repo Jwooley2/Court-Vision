@@ -50,3 +50,40 @@ test("known zero is valid but missing, invalid or unlisted data is never treated
   assert.deepEqual(grade(players.map(p => p.key === "PG" ? {...p, gradeStats: undefined} : p)), {status: "unavailable", names: ["PG"]});
   assert.deepEqual(grade(players.map(p => p.key === "PF" ? {...p, position: null} : p)), {status: "unavailable", names: ["PF"]});
 });
+
+test("summary explains complete, balanced picks without inventing leaders", () => {
+  const result = grade(players);
+  assert.equal(result.status, "graded");
+  if (result.status !== "graded") return;
+  assert.match(result.summary, /scoring is evenly shared; rebounding is evenly shared; playmaking is evenly shared/);
+  assert.match(result.summary, /meet all three team-average targets/);
+  assert.match(result.summary, /All five are in listed positions/);
+  assert.match(result.summary, /full credit/);
+});
+
+test("summary names the actual leaders, including ties, and the biggest balance shortfall", () => {
+  const rows = players.map((p, i) => ({...p, gradeStats: {
+    points: i === 1 ? 30 : 24, rebounds: i === 4 ? 6 : 2, assists: i < 2 ? 10 : 6,
+  }}));
+  const result = grade(rows);
+  assert.equal(result.status, "graded");
+  if (result.status !== "graded") return;
+  assert.match(result.summary, /SG leads in scoring; C leads in rebounding; PG and SG share the playmaking lead/);
+  assert.match(result.summary, /rebounding is furthest behind/);
+  const maxDeduction = Math.max(...result.components.map((v, i) => [55, 30, 15][i] - v));
+  assert.equal(maxDeduction, 55 - result.components[0]);
+  assert.match(result.summary, /Biggest factor holding back the grade: players falling short of their individual position targets/);
+});
+
+test("summary updates after an out-of-position swap and is absent for incomplete inputs", () => {
+  const result = grade(players, { PG:"C", SG:"SG", SF:"SF", PF:"PF", C:"PG" });
+  assert.equal(result.status, "graded");
+  if (result.status !== "graded") return;
+  assert.match(result.summary, /2 of 5 picks are outside their listed positions/);
+  assert.match(result.summary, /Biggest factor holding back the grade: picks outside their listed positions/);
+  const oneMismatch = grade(players.map(p => p.key === "PG" ? {...p, position: "SG"} : p));
+  assert.equal(oneMismatch.status, "graded");
+  if (oneMismatch.status === "graded") assert.match(oneMismatch.summary, /PG is at PG, outside their listed position/);
+  assert.equal("summary" in grade(players, {PG: "PG"}), false);
+  assert.equal("summary" in grade(players.map(p => p.key === "PG" ? {...p, gradeStats: undefined} : p)), false);
+});

@@ -9,3 +9,10 @@ Draft rubric for founder review. Produces one color-coded letter (F, D, C, B, A,
 - Pending on a partial lineup; no grade if a selected player lacks a needed career input or listed position. The core fields cover older eras better than steals/blocks; this draft does not adjust for pace or claim to measure defense, chemistry, spacing, or playoff performance.
 
 The existing browser-local lineup remains the source of truth, keyed by stable player identifiers. Grade is computed on demand and not stored with picks. A future simulator can accept those same IDs/slots, but will need a separately approved simulation method. No changes to the Simulator, database, Rankings, or Compare in this branch.
+
+
+## December 27, 2026: team-dynamic summary (preview)
+
+The letter, formula, weights, thresholds, inputs and missing-data rules are unchanged. After five distinct players with complete grade inputs are picked, a deterministic client-side summary appears below the letter. It names the leaders (or co-leaders) in career scoring, rebounding and assists, describes the biggest shortfall among the three capped team-average target ratios, identifies listed-position fit, and explains which component lost the most points (maximums 55/30/15 minus earned points, including ties). Full-credit lineups explicitly say so. All-equal inputs do not invent leaders. A partial or ungradable lineup receives no summary. No new AI service, cost, data access, or simulator dependency.
+
+The team description is limited to recorded career averages and assigned slots; it does not infer chemistry, defense, spacing, or predicted game results. "How we graded it" and "Show me the math" remain collapsed by default.

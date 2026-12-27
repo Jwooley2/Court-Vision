@@ -86,3 +86,8 @@
 .gradeDetails p + p { margin-top: .55rem; }
 .gradeDetails dl { display: grid; gap: .45rem; margin: 0 0 .65rem; }
 .gradeDetails dt { font-size: .9rem; font-weight: 750; }
+
+.teamSummary { margin-top: .85rem; padding: .8rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); }
+.teamSummary h4 { font-size: .75rem; font-weight: 820; text-transform: uppercase; letter-spacing: .065em; color: var(--accent); margin-bottom: .35rem; }
+.teamSummary p { color: var(--text-primary); font-size: .94rem; line-height: 1.55; overflow-wrap: anywhere; }
+.teamSummary small { display: block; margin-top: .4rem; color: var(--text-secondary); font-size: .78rem; line-height: 1.4; }
