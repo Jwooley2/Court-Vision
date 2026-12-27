@@ -37,8 +37,8 @@ test("moving everyone out of position changes the grade without rejecting their 
   assert.equal(shifted.status, "graded");
   if (shifted.status !== "graded") return;
   assert.equal(shifted.positionFits, 0);
-  assert.equal(shifted.components[2], 0);
-  assert.equal(shifted.tier[0], "S");
+  assert.equal(shifted.components[2], 6);
+  assert.equal(shifted.tier[0], "S+");
 });
 test("known zero is valid but missing, invalid or unlisted data is never treated as zero", () => {
   assert.equal(gradeStat(0), 0);
@@ -57,7 +57,7 @@ test("summary explains complete, balanced picks without inventing leaders", () =
   if (result.status !== "graded") return;
   assert.match(result.summary, /scoring is evenly shared; rebounding is evenly shared; playmaking is evenly shared/);
   assert.match(result.summary, /meet all three team-average targets/);
-  assert.match(result.summary, /All five are in listed positions/);
+  assert.match(result.summary, /All five are in core roles/);
   assert.match(result.summary, /full credit/);
 });
 
@@ -79,11 +79,24 @@ test("summary updates after an out-of-position swap and is absent for incomplete
   const result = grade(players, { PG:"C", SG:"SG", SF:"SF", PF:"PF", C:"PG" });
   assert.equal(result.status, "graded");
   if (result.status !== "graded") return;
-  assert.match(result.summary, /2 of 5 picks are outside their listed positions/);
-  assert.match(result.summary, /Biggest factor holding back the grade: picks outside their listed positions/);
+  assert.match(result.summary, /3 of 5 are in core roles; 2 not yet verified receive partial fit credit/);
+  assert.match(result.summary, /Biggest factor holding back the grade: less-established or not-yet-verified positions/);
   const oneMismatch = grade(players.map(p => p.key === "PG" ? {...p, position: "SG"} : p));
   assert.equal(oneMismatch.status, "graded");
-  if (oneMismatch.status === "graded") assert.match(oneMismatch.summary, /PG is at PG, outside their listed position/);
+  if (oneMismatch.status === "graded") assert.match(oneMismatch.summary, /PG at PG has no verified role history here/);
   assert.equal("summary" in grade(players, {PG: "PG"}), false);
   assert.equal("summary" in grade(players.map(p => p.key === "PG" ? {...p, gradeStats: undefined} : p)), false);
+});
+
+test("graded fit credits are additive without changing production or balance", () => {
+  const rows = players.map(p => p.key === "PG" ? {...p, key:"lebron_james", position:"SF"} :
+    p.key === "PF" ? {...p, key:"dirk_nowitzki", position:"PF"} : p);
+  const result = grade(rows,{...lineup,PG:"lebron_james",PF:"dirk_nowitzki"});
+  assert.equal(result.status,"graded");
+  if (result.status !== "graded") return;
+  assert.deepEqual(result.components.slice(0,2).map(Math.round),[55,30]);
+  assert.ok(Math.abs(result.components[2] - 14.4) < 1e-9);
+  assert.equal(result.fitBreakdown[0].tier,"secondary");
+  assert.equal(result.positionFits,4);
+  assert.match(result.summary,/at PG is a secondary role/);
 });

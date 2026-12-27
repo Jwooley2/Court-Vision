@@ -1,4 +1,5 @@
-import { fitsPosition, positions, type Lineup, type LineupPlayer, type Position } from "./starting-five";
+import { positions, type Lineup, type LineupPlayer, type Position } from "./starting-five";
+import { positionFit, type PositionFit } from "./position-fit";
 
 export const gradeTiers = [
   ["F", 0, "red"], ["D", 50, "orange"], ["C", 60, "yellow"],
@@ -24,9 +25,9 @@ export function tierForScore(score: number): GradeTier {
 export type LineupGrade =
   | { status: "incomplete" }
   | { status: "unavailable"; names: string[] }
-  | { status: "graded"; tier: GradeTier; positionFits: number; averages: number[]; components: number[]; summary: string };
+  | { status: "graded"; tier: GradeTier; positionFits: number; fitBreakdown: Array<PositionFit & {name: string; slot: Position}>; averages: number[]; components: number[]; summary: string };
 
-type GradedPick = { slot: Position; player: LineupPlayer; values: readonly [number, number, number]; fits: boolean };
+type GradedPick = { slot: Position; player: LineupPlayer; values: readonly [number, number, number]; fit: PositionFit };
 
 const skillLabels = ["scoring", "rebounding", "playmaking"] as const;
 const list = (items: readonly string[]) => new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(items);
@@ -50,15 +51,20 @@ function explainLineup(picks: GradedPick[], averages: number[], components: numb
   const balance = close(minimum, 1)
     ? "Together, your five meet all three team-average targets."
     : `Compared with the team-average targets, ${list(gaps)} ${gaps.length === 1 ? "is" : "are"} furthest behind.`;
-  const mismatches = picks.filter(p => !p.fits);
-  const fit = mismatches.length === 0
-    ? "All five are in listed positions."
-    : mismatches.length === 1
-      ? `${mismatches[0].player.name} is at ${mismatches[0].slot}, outside their listed position.`
-      : `${mismatches.length} of 5 picks are outside their listed positions.`;
+  const reduced = picks.filter(p => p.fit.tier !== "core");
+  const fit = reduced.length === 0
+    ? "All five are in core roles, with no position-fit penalty."
+    : reduced.length === 1
+      ? reduced[0].fit.tier === "unreviewed"
+        ? `${reduced[0].player.name} at ${reduced[0].slot} has no verified role history here, so earns provisional fit credit.`
+        : `${reduced[0].player.name} at ${reduced[0].slot} is a ${reduced[0].fit.tier} role, so has a smaller position-fit deduction.`
+      : `${picks.length - reduced.length} of 5 are in core roles; ${list((["secondary", "limited", "unreviewed"] as const).flatMap(tier => {
+          const count = reduced.filter(p => p.fit.tier === tier).length;
+          return count ? [`${count} ${tier === "unreviewed" ? "not yet verified" : tier}`] : [];
+        }))} receive partial fit credit.`;
   const deductions = [55, 30, 15].map((max, i) => max - components[i]);
   const biggest = Math.max(...deductions);
-  const reasons = ["players falling short of their individual position targets", "the team falling short of its scoring, rebounding and assist targets", "picks outside their listed positions"];
+  const reasons = ["players falling short of their individual position targets", "the team falling short of its scoring, rebounding and assist targets", "less-established or not-yet-verified positions"];
   const limitingFactors = reasons.filter((_, i) => close(deductions[i], biggest));
   const why = close(biggest, 0)
     ? "The lineup earns full credit on this rubric."
@@ -78,10 +84,12 @@ export function gradeLineup(lineup: Lineup, roster: ReadonlyMap<string, LineupPl
   const gradedPicks: GradedPick[] = [];
   let production = 0;
   let positionFits = 0;
+  let positionCredit = 0;
   const sums = [0, 0, 0];
   for (const { slot, player } of picks) {
     const { points, rebounds, assists } = player.gradeStats ?? { points: null, rebounds: null, assists: null };
-    if (!valid(points) || !valid(rebounds) || !valid(assists) || !positions.some(([role]) => fitsPosition(player.position, role))) {
+    const fit = positionFit(player, slot);
+    if (!valid(points) || !valid(rebounds) || !valid(assists) || !fit) {
       missing.push(player.name);
       continue;
     }
@@ -89,15 +97,15 @@ export function gradeLineup(lineup: Lineup, roster: ReadonlyMap<string, LineupPl
       sums[i] += value;
       production += weights[slot][i] * scaled(value, targets[i]);
     });
-    const fits = fitsPosition(player.position, slot);
-    gradedPicks.push({ slot, player, values: [points, rebounds, assists], fits });
-    if (fits) positionFits++;
+    gradedPicks.push({ slot, player, values: [points, rebounds, assists], fit });
+    positionCredit += fit.credit;
+    if (fit.tier === "core") positionFits++;
   }
   if (missing.length) return { status: "unavailable", names: missing };
 
   const averages = sums.map(total => total / 5);
   const balance = averages.reduce((sum, value, i) => sum + scaled(value, balanceTargets[i]), 0) / 3;
-  const components = [55 * production / 5, 30 * balance, 15 * positionFits / 5];
+  const components = [55 * production / 5, 30 * balance, 3 * positionCredit];
   const score = components.reduce((sum, component) => sum + component, 0);
-  return { status: "graded", tier: tierForScore(score), positionFits, averages, components, summary: explainLineup(gradedPicks, averages, components) };
+  return { status: "graded", tier: tierForScore(score), positionFits, fitBreakdown: gradedPicks.map(({slot, player, fit}) => ({name: player.name, slot, ...fit})), averages, components, summary: explainLineup(gradedPicks, averages, components) };
 }
