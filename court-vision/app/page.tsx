@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReplayOpeningIntro } from "./components/OpeningIntro";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
 
         <p className="home-upcoming">Coming later: Team Simulator</p>
       </div>
+      <ReplayOpeningIntro />
     </section>
   );
 }

@@ -2,6 +2,10 @@
 
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
+## December 28, 2026
+- Brand direction approved by Jake: play-route CV monogram with tactical C arrow and X/O markers. Preserve prior eye concepts separately; seasonal variants remain concepts, not runtime changes.
+- Approved opening reveal: native SVG whiteboard draws Xs, Os and routes, then resolves into the basic CV logo in about 4.6 seconds. First visit only per browser, directly dismissible via Skip or Escape, reduced-motion autoplay bypass, optional homepage Replay intro control. Existing routes, player records, ranking/comparison/lineup math and infrastructure unchanged. Release gated on build and browser verification.
+
 ## December 27, 2026
 - Player cards additional-position preview: existing primary stays prominent; sourced alternate roles from the live Starting Five review appear on directory cards and profile headers, with expandable role references. ABA role explicitly labeled. Primary-only position filter clarified; no scoring or production data changes. Await founder review.
 - Starting Five PR #48 published and verified on production commit 677d820657f8746b7afec236eb627c67a1c13012: scouting narrative, co-primary full fit, 27 profiles intact.
