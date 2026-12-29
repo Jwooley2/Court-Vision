@@ -114,7 +114,7 @@ export default function Home() {
           <p className="cv-eyebrow"><span className="cv-kicker-line"/> BASKETBALL, REIMAGINED</p>
           <h1 id="home-title" className="cv-hero-title">COURT <span>VISION</span></h1>
           <p className="cv-hero-slogan">See the game differently.</p>
-          <p className="cv-hero-description">Compare legends, rank the greats, and build your dream five. Your criteria. Your perspective.</p>
+          <p className="cv-hero-description">Your perspective. Your criteria. Rank the greats and share comparisons with friends. All-time simulator coming soon.</p>
           <div className="cv-hero-actions"><Cta href="/compare" primary>Start comparing</Cta><a className="cv-cta cv-cta-outline" href="#features">Explore features<Arrow down/></a></div>
         </div>
         <a href="#features" className="cv-scroll-cue" aria-label="Scroll to explore features"><span/> SCROLL TO EXPLORE</a>
