@@ -160,9 +160,11 @@ export default async function PlayersPage({
           const otherRoles = additionalRoleLabel(typedPlayer.external_id, typedPlayer.position);
 
           return (
-            <a
+            <Link
               key={typedPlayer.id}
               href={`/players/${typedPlayer.id}`}
+              prefetch={false}
+              data-cv-player-select
               style={{
                 display: "block",
                 border: typedPlayer.hall_of_fame === true ? "1px solid var(--gold)" : "1px solid var(--border)",
@@ -197,7 +199,7 @@ export default async function PlayersPage({
               </p>
 
               <p>Hall of Fame: {typedPlayer.hall_of_fame === true ? "Yes" : typedPlayer.hall_of_fame === false ? "No" : "Not yet verified"}</p>
-            </a>
+            </Link>
           );
         })}
       </div>

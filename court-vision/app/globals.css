@@ -369,3 +369,33 @@ body:has(.cv-opening[open]) { overflow: hidden; }
     line-height: 1.45;
   }
 }
+
+/* Optional Court Vision sound control, available on every page. */
+.site-header { gap: clamp(.4rem, 1.2vw, 1rem); }
+.site-header .site-logo { flex-shrink: 0; }
+.site-header .site-nav { margin-left: auto; }
+.site-sound-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+  min-width: 44px; min-height: 44px; flex-shrink: 0; padding: .4rem .6rem;
+  color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border);
+  border-radius: .5rem; font-size: .73rem; font-weight: 650; cursor: pointer; white-space: nowrap;
+}
+.site-sound-toggle:hover { background: var(--surface-hover); color: var(--text-primary); }
+.site-sound-toggle[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.cv-home-header .site-sound-toggle { color: #d6d1c7; background: #252427; border-color: #48433b; }
+.cv-home-header .site-sound-toggle:hover, .cv-home-header .site-sound-toggle[aria-pressed="true"] { color: #f2b441; border-color: #b28a4e; background: #302b24; }
+@media (max-width: 960px) {
+  .site-sound-label { display: none; }
+  .site-sound-toggle { width: 44px; padding: 0; }
+  .site-header, .cv-home-header { padding-inline: 1rem; }
+  .site-header .site-nav { gap: .85rem; }
+}
+@media (max-width: 720px) {
+  .site-header, .cv-home-header { gap: .4rem; }
+  .site-header .site-logo { margin-right: auto; }
+  .site-header .site-nav { margin-left: 0; gap: .25rem; }
+}
+@media (max-width: 360px) {
+  .site-header { padding-inline: .5rem; gap: .25rem; }
+  .site-header .site-menu-toggle { padding-inline: .5rem; }
+}

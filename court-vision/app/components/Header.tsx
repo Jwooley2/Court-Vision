@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import SoundToggle from "./SoundToggle";
 
 const links = [
   ["/players", "Players"],
@@ -52,6 +53,7 @@ export function SiteNavigation({ pathname, linkBase = "" }: { pathname: string; 
             data-active={active} onClick={() => setOpen(false)}>{label}</Link>;
         })}
       </nav>
+      <SoundToggle />
     </header>
   );
 }

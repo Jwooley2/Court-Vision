@@ -2,6 +2,9 @@
 
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
+## December 29, 2026
+- Preview optional Court Vision sound effects using CC0 field recordings: bounce on feature landings, shoe squeak on player selection, net swish when completing a lineup, dry marker during intentional intro playback. Off by default; browser-local persistent control, locally bundled CC0 recordings with source and edit provenance in public/sounds/credits.json; no new dependencies, costs, data or grade changes. Await review and explicit production approval.
+
 ## December 28, 2026
 - Founder approved the homepage redesign for publication **without any photo** while the Westbrook clearance inquiry is pending. Original vector court and dark gold gradients replace the photo; centered Oswald, scroll-linked basketball, transitions, accessibility and prior routing remain. Photo is excluded from the release public assets; earlier preview remains preserved. Verify production release before reporting live.
 - Homepage revision 2: centered Oswald masthead, scroll-linked bouncing basketball visiting the four feature sections, stronger parallax, explicit per-page reduced-motion opt-in. Candidate real archival Westbrook action photo by Erik Drost (CC BY 2.0); attribution visible, [photo rights caveat](homepage-photo.md) documented. No production merge or photo-rights claim. Await founder review.
