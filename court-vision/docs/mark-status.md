@@ -3,6 +3,7 @@
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
 ## December 28, 2026
+- Browser favicon preview: the approved CV mark, simplified for 16px with a charcoal tile, cream monogram and gold X. SVG plus multi-size ICO replaces the default Next icon. No homepage, intro, data or scoring changes; awaiting founder approval.
 - Replay follow-up: Jake’s Chrome reports reduced motion. Manual Replay explicitly plays the full intro; automatic playback still respects the preference. A short conditional homepage note explains skipped autoplay. No system settings or other production features changed. Await release approval.
 - Brand direction approved by Jake: play-route CV monogram with tactical C arrow and X/O markers. Preserve prior eye concepts separately; seasonal variants remain concepts, not runtime changes.
 - Approved opening reveal: native SVG whiteboard draws Xs, Os and routes, then resolves into the basic CV logo in about 4.6 seconds. First visit only per browser, directly dismissible via Skip or Escape, reduced-motion autoplay bypass, optional homepage Replay intro control. Existing routes, player records, ranking/comparison/lineup math and infrastructure unchanged. Release gated on build and browser verification.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Court Vision</title>
+  <rect width="64" height="64" rx="12" fill="#131315"/>
+  <g transform="translate(3.25 13.0) scale(.135)">
+    <g fill="none" stroke="#fff3d7" stroke-width="39" stroke-linecap="butt" stroke-linejoin="round">
+      <path d="M58 238 C-15 163 54 43 196 43 L204 43"/>
+      <path d="M58 238 C96 264 158 262 207 222"/>
+    </g>
+    <path d="M194 6L256 43L191 83Z" fill="#fff3d7"/>
+    <path d="M208 105H259L283 211L367 88H422L309 272H262Z" fill="#fff3d7"/>
+    <circle cx="58" cy="238" r="24" fill="#131315" stroke="#fff3d7" stroke-width="19"/>
+    <g stroke="#f2b441" stroke-width="22" stroke-linecap="butt">
+      <path d="M299 38L340 79"/><path d="M340 38L299 79"/>
+    </g>
+  </g>
+</svg>
