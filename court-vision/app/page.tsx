@@ -1,5 +1,5 @@
 import Link from "next/link";
-import HomeMotion from "./components/HomeMotion";
+import HomeMotion, { HomeMotionToggle } from "./components/HomeMotion";
 import { ReplayOpeningIntro } from "./components/OpeningIntro";
 import "./home.css";
 
@@ -12,6 +12,20 @@ function Arrow({ down = false }: { down?: boolean }) {
 }
 function Cta({ href, children, primary = false }: { href: string; children: React.ReactNode; primary?: boolean }) {
   return <Link className={primary ? "cv-cta cv-cta-primary" : "cv-cta cv-cta-outline"} href={href}>{children}<Arrow /></Link>;
+}
+function ScrollBall() {
+  return <div className="cv-ball-route" aria-hidden="true">
+    <div className="cv-ball-track"/>
+    <div className="cv-scroll-ball">
+      <svg viewBox="0 0 48 48" width="48" height="48">
+        <defs><radialGradient id="cv-ball-fill" cx="34%" cy="26%" r="76%"><stop stopColor="#ffd287"/><stop offset=".43" stopColor="#ee993a"/><stop offset="1" stopColor="#a85519"/></radialGradient><clipPath id="cv-ball-clip"><circle cx="24" cy="24" r="21"/></clipPath></defs>
+        <circle cx="24" cy="24" r="21" fill="url(#cv-ball-fill)" stroke="#ffcb76" strokeWidth="1.25"/>
+        <g stroke="#4a2816" strokeWidth="1.9" fill="none" clipPath="url(#cv-ball-clip)">
+          <path d="M24 2v44M2 24h44M9 6Q25 24 9 42M39 6Q23 24 39 42"/>
+        </g>
+      </svg>
+    </div>
+  </div>;
 }
 function CompareArtwork() {
   return (
@@ -84,7 +98,7 @@ export default function Home() {
   return (
     <HomeMotion>
       <section className="cv-hero" data-hero aria-labelledby="home-title">
-        <div className="cv-hero-image" aria-hidden="true"/>
+        <div className="cv-hero-image" role="img" aria-label="Russell Westbrook dribbling against J. R. Smith during Oklahoma City Thunder versus Cleveland Cavaliers, January 25, 2015"/>
         <div className="cv-hero-shade" aria-hidden="true"/>
         <div className="cv-hero-inner">
           <p className="cv-eyebrow"><span className="cv-kicker-line"/> BASKETBALL, REIMAGINED</p>
@@ -94,10 +108,18 @@ export default function Home() {
           <div className="cv-hero-actions"><Cta href="/compare" primary>Start comparing</Cta><a className="cv-cta cv-cta-outline" href="#features">Explore features<Arrow down/></a></div>
         </div>
         <a href="#features" className="cv-scroll-cue" aria-label="Scroll to explore features"><span/> SCROLL TO EXPLORE</a>
-        <span className="cv-hero-detail" aria-hidden="true">BUILT FOR THE LOVE OF THE GAME.</span>
+        <div className="cv-hero-meta">
+          <HomeMotionToggle />
+          <p className="cv-photo-credit">
+            <a href="https://commons.wikimedia.org/wiki/File:Russell_Westbrook_dribbling_vs_Cavs.jpg" target="_blank" rel="noreferrer">Russell Westbrook vs. Cleveland, 2015 · Erik Drost</a>
+            {" · "}<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>
+            {" · cropped and color-treated"}
+          </p>
+        </div>
       </section>
 
       <section className="cv-features" id="features" aria-labelledby="features-title">
+        <ScrollBall />
         <div className="cv-feature-intro" data-reveal>
           <span className="cv-eyebrow"><span className="cv-kicker-line"/> THE EXPERIENCE</span>
           <h2 id="features-title">More than a stat sheet.</h2>
