@@ -358,3 +358,14 @@ body:has(.cv-opening[open]) { overflow: hidden; }
 @media (max-width: 600px) and (orientation: portrait) {
   .cv-opening-artwork { position: absolute; left: -15%; width: 130%; max-width: none; height: 100%; }
 }
+
+/* Only explain skipped autoplay to visitors who have requested reduced motion. */
+.cv-opening-motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cv-opening-motion-note {
+    display: block;
+    color: var(--text-secondary);
+    font-size: .8125rem;
+    line-height: 1.45;
+  }
+}

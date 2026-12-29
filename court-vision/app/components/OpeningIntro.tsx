@@ -103,8 +103,9 @@ export default function OpeningIntro() {
     }
     function start() {
       if (!dialog || dialog.open) return;
-      const reduced = motion.matches;
-      render(reduced ? DURATION : 0);
+      // Pressing Replay explicitly asks for the animation. Reduced motion
+      // suppresses automatic playback, not an intentional request.
+      render(0);
       try {
         dialog.showModal();
       } catch {
@@ -112,8 +113,7 @@ export default function OpeningIntro() {
       }
       try { localStorage.setItem(STORAGE_KEY, "seen"); } catch { /* optional storage */ }
       // A timer also closes the modal if requestAnimationFrame pauses in a background tab.
-      finishTimer = window.setTimeout(close, reduced ? 1100 : DURATION * 1000 + 220);
-      if (reduced) return;
+      finishTimer = window.setTimeout(close, DURATION * 1000 + 220);
       const began = performance.now();
       const tick = (now: number) => {
         if (!dialog.open) return;
@@ -170,9 +170,14 @@ export default function OpeningIntro() {
 
 export function ReplayOpeningIntro() {
   return (
-    <button type="button" className="cv-opening-replay"
-      onClick={() => window.dispatchEvent(new Event(REPLAY_EVENT))}>
-      ↻ Replay intro
-    </button>
+    <div className="cv-opening-replay-control">
+      <button type="button" className="cv-opening-replay"
+        onClick={() => window.dispatchEvent(new Event(REPLAY_EVENT))}>
+        ↻ Replay intro
+      </button>
+      <span className="cv-opening-motion-note">
+        Autoplay is off because of your device’s reduced-motion preference. Replay to watch.
+      </span>
+    </div>
   );
 }
