@@ -98,7 +98,17 @@ export default function Home() {
   return (
     <HomeMotion>
       <section className="cv-hero" data-hero aria-labelledby="home-title">
-        <div className="cv-hero-image" role="img" aria-label="Russell Westbrook dribbling against J. R. Smith during Oklahoma City Thunder versus Cleveland Cavaliers, January 25, 2015"/>
+        <div className="cv-hero-graphic" aria-hidden="true">
+          <svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid slice" fill="none">
+            <g stroke="currentColor" strokeWidth="1.35">
+              <rect x="52" y="48" width="896" height="504" rx="2"/>
+              <path d="M500 48v504M52 202h170v196H52m896-196H778v196h170M95 288v24m810-24v24"/>
+              <circle cx="500" cy="300" r="64"/>
+              <path d="M222 202a98 98 0 0 1 0 196m556-196a98 98 0 0 0 0 196M52 100h74a240 240 0 0 1 0 400H52m896-400h-74a240 240 0 0 0 0 400h74"/>
+              <circle cx="110" cy="300" r="13"/><circle cx="890" cy="300" r="13"/>
+            </g>
+          </svg>
+        </div>
         <div className="cv-hero-shade" aria-hidden="true"/>
         <div className="cv-hero-inner">
           <p className="cv-eyebrow"><span className="cv-kicker-line"/> BASKETBALL, REIMAGINED</p>
@@ -110,11 +120,6 @@ export default function Home() {
         <a href="#features" className="cv-scroll-cue" aria-label="Scroll to explore features"><span/> SCROLL TO EXPLORE</a>
         <div className="cv-hero-meta">
           <HomeMotionToggle />
-          <p className="cv-photo-credit">
-            <a href="https://commons.wikimedia.org/wiki/File:Russell_Westbrook_dribbling_vs_Cavs.jpg" target="_blank" rel="noreferrer">Russell Westbrook vs. Cleveland, 2015 · Erik Drost</a>
-            {" · "}<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>
-            {" · cropped and color-treated"}
-          </p>
         </div>
       </section>
 

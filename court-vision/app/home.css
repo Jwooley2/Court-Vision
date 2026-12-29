@@ -37,7 +37,7 @@
 }
 .cv-home :is(a,button):focus-visible { outline: 2px solid var(--cv-gold); outline-offset: 4px; }
 .cv-hero { min-height: clamp(600px, calc(100svh - 74px), 860px); position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden; }
-.cv-hero-image { position: absolute; inset: -3% 0 -12%; z-index: -3; background-image: url("/brand/home-westbrook.webp"); background-size: cover; background-position: 70% center; transform: translate3d(0,var(--cv-parallax),0); will-change: transform; }
+.cv-hero-graphic { position: absolute; inset: -3% 0 -12%; z-index: -3; background: radial-gradient(ellipse at 50% 36%, #3b3020 0%, #1d1b18 46%, #111113 83%); color: rgb(242 180 65 / .20); transform: translate3d(0,var(--cv-parallax),0); will-change: transform; }
 .cv-hero-shade { position: absolute; inset: 0; z-index: -2; background: linear-gradient(90deg,rgba(10,10,11,.67) 0%,rgba(10,10,11,.22) 51%,rgba(10,10,11,.03) 78%),linear-gradient(0deg,#111113 0%,transparent 23%,transparent 85%,rgb(17 17 19 / .22) 100%); }
 .cv-hero-inner { width: min(100%,1280px); margin-inline: auto; padding: 5rem 2.1rem 7.5rem; position: relative; }
 .cv-eyebrow { font-size: .72rem; color: var(--cv-gold); letter-spacing: .2em; font-weight: 750; display: inline-flex; align-items: center; gap: .7rem; margin: 0 0 1.2rem; text-transform: uppercase; }
@@ -159,7 +159,7 @@
   .cv-home-header .site-nav { background: #1b1a1b; border-color: #4b463d; }
   .cv-home-header .site-nav a[data-active="true"],.cv-home-header .site-nav a:hover { background: #302b24; }
   .cv-hero { min-height: clamp(650px,calc(100svh - 64px),760px); align-items: end; }
-  .cv-hero-image { inset: -2% 0 -8%; background-size: auto 100%; background-position: 94% 0%; }
+  .cv-hero-graphic { inset: -2% 0 -8%; }
   .cv-hero-shade { background: linear-gradient(0deg,#111113 0%,rgb(17 17 19 / .96) 30%,rgb(17 17 19 / .60) 58%,rgb(17 17 19 / .04) 83%),linear-gradient(90deg,rgb(17 17 19 / .46),transparent 80%); }
   .cv-hero-inner { padding: 15rem 1.25rem 4.25rem; }
   .cv-hero-title { font-size: clamp(5rem,19vw,7.2rem); margin-bottom: 1.25rem; }
@@ -196,18 +196,18 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .cv-home:not([data-motion-opt-in="true"]) *, .cv-home:not([data-motion-opt-in="true"]) *::before, .cv-home:not([data-motion-opt-in="true"]) *::after { animation: none!important; transition-duration: .01ms!important; scroll-behavior: auto!important; }
-  .cv-home:not([data-motion-opt-in="true"]) .cv-hero-image { transform: none!important; will-change: auto; }
+  .cv-home:not([data-motion-opt-in="true"]) .cv-hero-graphic { transform: none!important; will-change: auto; }
   .cv-home:not([data-motion-opt-in="true"]) .cv-entered { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) { html:has(.cv-home) { scroll-behavior: smooth; } }
 
-/* Revision 2: centered Oswald masthead and an attributed archival NBA action image. */
-.cv-hero-image { background-position: center 26%; filter: saturate(.70) sepia(.17); }
+/* Centered Oswald masthead over a photo-free, drawn court. */
+.cv-hero-graphic svg { width: 100%; height: 100%; display: block; }
 .cv-hero-shade {
   background:
-    radial-gradient(ellipse at 50% 50%, rgb(13 13 15 / .84) 3%, rgb(13 13 15 / .68) 28%,rgb(13 13 15 / .31) 76%),
-    linear-gradient(0deg,#111113 0%,rgb(17 17 19 / .18) 35%,rgb(17 17 19 / .28) 78%,rgb(17 17 19 / .20));
+    radial-gradient(ellipse at 50% 50%, rgb(13 13 15 / .66) 0%, rgb(13 13 15 / .39) 36%,rgb(13 13 15 / .06) 75%),
+    linear-gradient(0deg,#111113 0%,transparent 28%,transparent 80%,rgb(17 17 19 / .20));
 }
 .cv-hero-inner { text-align: center; padding: 5rem 2rem 8rem; }
 .cv-hero-title { font-size: clamp(4.8rem,10vw,9.5rem); line-height: .96; letter-spacing: -.025em; margin-bottom: 1.4rem; }
@@ -217,9 +217,6 @@
 .cv-hero-actions { justify-content: center; }
 .cv-hero-inner .cv-eyebrow { margin-bottom: 1.65rem; justify-content: center; }
 .cv-hero-meta { position: absolute; bottom: 23px; right: max(2rem,calc((100vw - 1212px)/2)); max-width: min(520px,50vw); text-align: right; }
-.cv-photo-credit { font-size: .64rem; line-height: 1.5; margin: 0; color: #ded7cb; text-shadow: 0 1px 2px #000; }
-.cv-photo-credit a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-.cv-photo-credit a:hover { color: var(--cv-gold); }
 .cv-motion-toggle { display: none; min-height: 44px; padding: .4rem .7rem; color: var(--cv-gold); background: #171717d6; border: 1px solid #b28a4e; border-radius: .45rem; font-size: .74rem; font-weight: 650; margin-bottom: .5rem; }
 .cv-motion-toggle:hover { background: #382c1d; }
 .cv-motion-toggle span { padding-right: .22rem; }
@@ -256,18 +253,17 @@ html:has(.cv-home[data-motion-opt-in="true"]) { scroll-behavior: smooth; }
 @keyframes cv-visual-slide { from { transform: translateY(24px) scale(.975); opacity:.70; } to { transform: translateY(0) scale(1); opacity:1; } }
 @media (max-width: 900px) { .cv-scroll-ball { width: 34px; height: 34px; } }
 @media (max-width: 720px) {
-  .cv-hero { min-height: clamp(680px,calc(100svh - 64px),820px); align-items: center; justify-content: end; flex-direction: column; }
-  .cv-hero-image { background-position: 28% 0%; background-size: auto 100%; }
-  .cv-hero-shade { background: linear-gradient(0deg,#111113 0%,rgb(17 17 19 /.94) 30%,rgb(17 17 19 /.67) 58%,rgb(17 17 19 /.17) 88%),linear-gradient(90deg,rgb(17 17 19 /.24),transparent); }
-  .cv-hero-inner { padding: 14.5rem 1.15rem 1.9rem; }
+  .cv-hero { min-height: clamp(680px,calc(100svh - 64px),820px); align-items: center; justify-content: center; flex-direction: column; }
+  .cv-hero-graphic svg { opacity: .8; }
+  .cv-hero-shade { background: radial-gradient(ellipse at 50% 50%,rgb(13 13 15 / .5),transparent 75%),linear-gradient(0deg,#111113 0%,transparent 34%,transparent 85%,rgb(17 17 19 / .20)); }
+  .cv-hero-inner { padding: 4.5rem 1.15rem 5.5rem; }
   .cv-hero-inner .cv-eyebrow { margin-bottom: 1rem; }
   .cv-hero-title { font-size: clamp(4.5rem,17vw,6.5rem); line-height: .93; margin-bottom: 1.05rem; }
   .cv-hero-title span { display: block; }
   .cv-hero-slogan { font-size: 1.35rem; }
   .cv-hero-description { max-width: 345px; }
   .cv-hero-actions { margin-top: 1.1rem; }
-  .cv-hero-meta { position: relative; right: auto; bottom: auto; width: min(100%, 440px); max-width: none; padding: 0 1.25rem 1.4rem; text-align: center; }
-  .cv-photo-credit { font-size: .62rem; }
+  .cv-hero-meta { position: absolute; right: auto; bottom: 18px; width: min(100%, 440px); max-width: none; padding: 0 1.25rem; text-align: center; }
   .cv-scroll-cue { display: none; }
   .cv-ball-track,.cv-scroll-ball { left: calc(100% - 15px); }
   .cv-scroll-ball { width: 25px; height: 25px; }
@@ -275,4 +271,4 @@ html:has(.cv-home[data-motion-opt-in="true"]) { scroll-behavior: smooth; }
   .cv-feature h3 { font-size: clamp(2.6rem, 10vw, 3.3rem); }
   .cv-feature-intro h2 { font-size: clamp(2.8rem, 10vw, 3.6rem); }
 }
-@media (max-width: 360px) { .cv-hero-inner { padding-top: 12.5rem; } .cv-hero-title { font-size: 4.4rem; } }
+@media (max-width: 360px) { .cv-hero-inner { padding-top: 3.5rem; } .cv-hero-title { font-size: 4.4rem; } }
