@@ -1,0 +1,86 @@
+{
+  "note": "Freesound public shared preview audio accessed 2026-12-29. Each creator marked source CC0. All recordings are non-musical sound effects. Credits retained voluntarily.",
+  "sounds": [
+    {
+      "effect": "bounce",
+      "title": "7.wav",
+      "author": "adcbicycle",
+      "source": "https://freesound.org/people/adcbicycle/sounds/13959/",
+      "publicPreview": "https://cdn.freesound.org/previews/13/13959_33634-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSha256": "9bbc0530923dbe72e9209b1ef9a504b4bacb2fc7d64520d56143b362296261bc",
+      "file": "bounce.wav",
+      "sha256": "de8a3a17f0b67ba52598447ded6469b23f75461b7145aba84cec0b2ab2b17625",
+      "trimSeconds": [
+        0,
+        0.36
+      ],
+      "durationSeconds": 0.36,
+      "format": "32000 Hz mono signed 16-bit PCM WAV",
+      "edits": "mono downmix/resampling, trimmed to one cue, 1 ms/15 ms fades and peak normalization",
+      "peak": 0.82
+    },
+    {
+      "effect": "squeak",
+      "title": "sneaker squeak rubber.wav",
+      "author": "shakaharu",
+      "source": "https://freesound.org/people/shakaharu/sounds/88502/",
+      "publicPreview": "https://cdn.freesound.org/previews/88/88502_357009-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSha256": "692791588b8dc1446ddb27364eb3f4380f5732cb4b9a1ba099ce34bf19629afe",
+      "file": "squeak.wav",
+      "sha256": "b328ade914a1bb93cea02be702183f3513c7d175faa9491cf0a043f7f9757849",
+      "trimSeconds": [
+        4.6,
+        5.0
+      ],
+      "durationSeconds": 0.4,
+      "format": "32000 Hz mono signed 16-bit PCM WAV",
+      "edits": "mono downmix/resampling, isolated longer sneaker skid, 1 ms/15 ms fades and peak normalization",
+      "peak": 0.55
+    },
+    {
+      "effect": "swish",
+      "title": "basketball through hoop.wav",
+      "author": "21100495",
+      "source": "https://freesound.org/people/21100495/sounds/655323/",
+      "publicPreview": "https://cdn.freesound.org/previews/655/655323_13723333-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSha256": "063f6d658f0982dcc3959617fa4a02213ac1b842d835a3fd8c6a53deeb810506",
+      "file": "swish.wav",
+      "sha256": "38aeccb7a830c730bc141777850ce6310e06b7dd9bc761d27d5412ea765c56cd",
+      "trimSeconds": [
+        5.11,
+        5.69
+      ],
+      "durationSeconds": 0.58,
+      "format": "32000 Hz mono signed 16-bit PCM WAV",
+      "edits": "mono downmix/resampling, trimmed to one cue, 1 ms/15 ms fades and peak normalization",
+      "peak": 0.71
+    },
+    {
+      "effect": "marker",
+      "title": "marker-whiteboard-oneshot01.wav",
+      "author": "newagesoup",
+      "source": "https://freesound.org/people/newagesoup/sounds/335932/",
+      "publicPreview": "https://cdn.freesound.org/previews/335/335932_4067257-hq.mp3",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "sourceSha256": "0b5c70a6f04708a5d4bbb1961a3ee83c2f8e28da278100cf65142cf4d410e634",
+      "file": "marker.wav",
+      "sha256": "94d81ff88055e13758d8a133706045c0f2d7ea07fcc179e49630b3d717810adb",
+      "trimSeconds": [
+        0,
+        0.36
+      ],
+      "durationSeconds": 0.36,
+      "format": "32000 Hz mono signed 16-bit PCM WAV",
+      "edits": "mono downmix/resampling, trimmed to one cue, 1 ms/15 ms fades and peak normalization",
+      "peak": 0.43,
+      "originalSource": "https://freesound.org/people/edctrainer/sounds/251677/"
+    }
+  ]
+}

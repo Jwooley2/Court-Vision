@@ -3,7 +3,7 @@
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
 ## December 29, 2026
-- Preview optional original Court Vision sound effects: bounce on feature landings, shoe squeak on player selection, net swish when completing a lineup, dry marker during intentional intro playback. Off by default; browser-local persistent control, no external audio assets, dependencies, costs, data or grade changes. Await review and explicit production approval.
+- Preview optional Court Vision sound effects using CC0 field recordings: bounce on feature landings, shoe squeak on player selection, net swish when completing a lineup, dry marker during intentional intro playback. Off by default; browser-local persistent control, locally bundled CC0 recordings with source and edit provenance in public/sounds/credits.json; no new dependencies, costs, data or grade changes. Await review and explicit production approval.
 
 ## December 28, 2026
 - Founder approved the homepage redesign for publication **without any photo** while the Westbrook clearance inquiry is pending. Original vector court and dark gold gradients replace the photo; centered Oswald, scroll-linked basketball, transitions, accessibility and prior routing remain. Photo is excluded from the release public assets; earlier preview remains preserved. Verify production release before reporting live.
