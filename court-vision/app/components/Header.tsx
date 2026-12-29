@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 
@@ -19,8 +20,9 @@ export default function Header() {
 export function SiteNavigation({ pathname, linkBase = "" }: { pathname: string; linkBase?: string }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+  const landing = pathname === "/";
   return (
-    <header className="site-header" onKeyDown={(event) => {
+    <header className={landing ? "site-header cv-home-header" : "site-header"} onKeyDown={(event) => {
       if (event.key === "Escape" && open && toggle.current?.getClientRects().length) {
         event.preventDefault();
         setOpen(false);
@@ -28,7 +30,8 @@ export function SiteNavigation({ pathname, linkBase = "" }: { pathname: string; 
       }
     }}>
       <Link href={linkBase + "/"} className="site-logo" onClick={() => setOpen(false)}>
-        Court Vision
+        {landing && <Image src="/icon.svg" alt="" width={38} height={38} unoptimized /> }
+        {landing ? <span>COURT VISION</span> : "Court Vision"}
       </Link>
 
       <button className="site-menu-toggle" type="button" ref={toggle}
