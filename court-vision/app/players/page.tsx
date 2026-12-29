@@ -164,7 +164,6 @@ export default async function PlayersPage({
               key={typedPlayer.id}
               href={`/players/${typedPlayer.id}`}
               prefetch={false}
-              data-cv-player-select
               style={{
                 display: "block",
                 border: typedPlayer.hall_of_fame === true ? "1px solid var(--gold)" : "1px solid var(--border)",

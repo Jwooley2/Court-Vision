@@ -140,3 +140,31 @@
 .method { margin-top: .65rem; max-width: 68ch; scroll-margin-top: 5rem; }
 .method summary { min-height: 44px; padding-block: .58rem; font-weight: 750; text-decoration: underline; text-underline-offset: .16em; }
 .method .math { padding-inline: .7rem; margin-top: .6rem; border: 1px solid var(--border); border-radius: .5rem; }
+
+/* Editorial Court Vision page styling – shared landing-page design language. */
+.page { max-width: 1160px; }
+.hero {
+  max-width: none;
+  padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.2rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+  font-family: var(--cv-heading); font-weight: 700;
+  font-size: clamp(2.1rem, 6vw, 3.75rem);
+  line-height: 1.12; letter-spacing: .015em; text-transform: uppercase;
+}
+.hero p:not(.eyebrow) { line-height: 1.55; max-width: 44rem; }
+.eyebrow::before {
+  display: inline-block; content: ""; width: 1.35rem; height: 2px;
+  margin-right: .55rem; vertical-align: middle; background: var(--gold);
+}
+
+.panel { background: var(--cv-panel); box-shadow: var(--cv-shadow); }
+.panel h2 { font-family: var(--cv-heading); font-size: 1.5rem; font-weight: 700; letter-spacing: .015em; }
+.presets button { min-height: 44px; }
+.presets button:not([aria-pressed="true"]):hover { border-color: var(--accent); }
+.rank { border: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.results > .result:nth-child(-n+3) .rank { color: var(--gold); border-color: #87714c; }
+.partial .rank { color: var(--text-primary); border-color: var(--border); }
+.minimum select { color-scheme: dark; }

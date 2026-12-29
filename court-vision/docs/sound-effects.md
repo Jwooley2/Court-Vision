@@ -12,3 +12,6 @@ All records below have individually verified [CC0 1.0](https://creativecommons.o
 | Marker | [marker-whiteboard-oneshot01.wav — newagesoup](https://freesound.org/people/newagesoup/sounds/335932/) | Short stroke, derivative of [edctrainer's original CC0 recording](https://freesound.org/people/edctrainer/sounds/251677/) |
 
 All files were resampled to 32 kHz mono PCM with small click-prevention fades and modest gain normalization. Base review includes the exact source share URL, raw and final SHA-256, trim bounds and license in the public manifest. Attribution is not required by CC0; credits retained voluntarily. Synthesized effects from the prior draft are removed from the candidate; no production merge authorized yet.
+
+## December 29 revision — simplified audio
+Jake requested only the basketball bounce and whiteboard marker effects for now. Player-selection squeak and lineup-completion swish are removed from active triggers, preload and distributed audio assets in the next preview. Their source credits and bytes remain recorded in the preceding approved release (commit 276394c66db69f22444b68aabbcd6f7f66074fff); they can be revisited later. No changes to player-selection behavior or lineup grading.

@@ -1,5 +1,5 @@
 {
-  "note": "Freesound public shared preview audio accessed 2026-12-29. Each creator marked source CC0. All recordings are non-musical sound effects. Credits retained voluntarily.",
+  "note": "Freesound public shared preview audio accessed 2026-12-29. Each creator marked source CC0. Only the two active recorded effects are distributed here; archived selection effects are in the previous release history.",
   "sounds": [
     {
       "effect": "bounce",
@@ -20,46 +20,6 @@
       "format": "32000 Hz mono signed 16-bit PCM WAV",
       "edits": "mono downmix/resampling, trimmed to one cue, 1 ms/15 ms fades and peak normalization",
       "peak": 0.82
-    },
-    {
-      "effect": "squeak",
-      "title": "sneaker squeak rubber.wav",
-      "author": "shakaharu",
-      "source": "https://freesound.org/people/shakaharu/sounds/88502/",
-      "publicPreview": "https://cdn.freesound.org/previews/88/88502_357009-hq.mp3",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "sourceSha256": "692791588b8dc1446ddb27364eb3f4380f5732cb4b9a1ba099ce34bf19629afe",
-      "file": "squeak.wav",
-      "sha256": "b328ade914a1bb93cea02be702183f3513c7d175faa9491cf0a043f7f9757849",
-      "trimSeconds": [
-        4.6,
-        5.0
-      ],
-      "durationSeconds": 0.4,
-      "format": "32000 Hz mono signed 16-bit PCM WAV",
-      "edits": "mono downmix/resampling, isolated longer sneaker skid, 1 ms/15 ms fades and peak normalization",
-      "peak": 0.55
-    },
-    {
-      "effect": "swish",
-      "title": "basketball through hoop.wav",
-      "author": "21100495",
-      "source": "https://freesound.org/people/21100495/sounds/655323/",
-      "publicPreview": "https://cdn.freesound.org/previews/655/655323_13723333-hq.mp3",
-      "license": "CC0-1.0",
-      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "sourceSha256": "063f6d658f0982dcc3959617fa4a02213ac1b842d835a3fd8c6a53deeb810506",
-      "file": "swish.wav",
-      "sha256": "38aeccb7a830c730bc141777850ce6310e06b7dd9bc761d27d5412ea765c56cd",
-      "trimSeconds": [
-        5.11,
-        5.69
-      ],
-      "durationSeconds": 0.58,
-      "format": "32000 Hz mono signed 16-bit PCM WAV",
-      "edits": "mono downmix/resampling, trimmed to one cue, 1 ms/15 ms fades and peak normalization",
-      "peak": 0.71
     },
     {
       "effect": "marker",

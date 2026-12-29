@@ -31,8 +31,8 @@ export function SiteNavigation({ pathname, linkBase = "" }: { pathname: string; 
       }
     }}>
       <Link href={linkBase + "/"} className="site-logo" onClick={() => setOpen(false)}>
-        {landing && <Image src="/icon.svg" alt="" width={38} height={38} unoptimized /> }
-        {landing ? <span>COURT VISION</span> : "Court Vision"}
+        <Image src="/icon.svg" alt="" width={38} height={38} unoptimized />
+        <span>COURT VISION</span>
       </Link>
 
       <button className="site-menu-toggle" type="button" ref={toggle}

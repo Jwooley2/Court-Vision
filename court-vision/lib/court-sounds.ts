@@ -4,7 +4,7 @@ import { COURT_SOUND_ASSETS, type CourtSound } from "./court-sound-assets";
 
 const KEY = "court-vision:sound-effects:v1";
 const CHANGE = "court-vision:sound-preference";
-const cooldown: Record<CourtSound, number> = { bounce: .16, squeak: .09, swish: .35, marker: .16 };
+const cooldown: Record<CourtSound, number> = { bounce: .18, marker: .16 };
 let preference: boolean | undefined;
 let context: AudioContext | undefined;
 let master: GainNode | undefined;
