@@ -135,3 +135,32 @@ td[data-side="right"] .awardBar > span { background: var(--gold); }
 .longevity > p { color: var(--text-secondary); font-size: .85rem; margin-bottom: .6rem; }
 .longevity > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .6rem 1.2rem; }
 @media (max-width: 580px) { .longevity > div { grid-template-columns: minmax(0,1fr); } }
+
+/* Editorial Court Vision page styling – shared landing-page design language. */
+.page { max-width: 1160px; }
+.hero {
+  max-width: none;
+  padding-bottom: clamp(1rem, 2.5vw, 1.75rem);
+  margin-bottom: clamp(1.2rem, 3vw, 2rem);
+  border-bottom: 1px solid var(--border);
+}
+.hero h1 {
+  font-family: var(--cv-heading); font-weight: 700;
+  font-size: clamp(2.1rem, 6vw, 3.75rem);
+  line-height: 1.12; letter-spacing: .015em; text-transform: uppercase;
+}
+.hero p:not(.eyebrow) { line-height: 1.55; max-width: 44rem; }
+.eyebrow::before {
+  display: inline-block; content: ""; width: 1.35rem; height: 2px;
+  margin-right: .55rem; vertical-align: middle; background: var(--gold);
+}
+
+.page { --opponent: #a6c9db; }
+.panel, .player { background: var(--cv-panel); box-shadow: var(--cv-shadow); }
+.player[data-side="right"] { border-top-color: var(--opponent); }
+.table th[data-side="right"] { box-shadow: inset 0 2px 0 var(--opponent); }
+td[data-side="right"] .awardBar > span { background: var(--opponent); }
+.sectionTop h2 { font-family: var(--cv-heading); font-weight: 700; letter-spacing: .015em; }
+.table { font-variant-numeric: tabular-nums; }
+.answer { background: linear-gradient(125deg, #3d3021, #272526); }
+.scoreCards > div { background: var(--cv-panel); }

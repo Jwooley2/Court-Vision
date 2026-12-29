@@ -7,7 +7,6 @@ import {
 } from "../../lib/starting-five";
 import { documentedPosition, fitLabels, positionFit, roleList } from "../../lib/position-fit";
 import { gradeLineup } from "../../lib/lineup-grade";
-import { playCourtSound } from "../../lib/court-sounds";
 import LineupGradePanel from "./LineupGradePanel";
 import styles from "./starting-five.module.css";
 
@@ -83,9 +82,6 @@ export default function StartingFiveBoard({players, preview = false, fixtureMode
     if (!current) return;
     const next = assignPlayer(lineup, current, player.key, players);
     if (next === lineup) return;
-    const completed = selected.length < positions.length && positions.every(([slot]) => Boolean(next[slot]));
-    // A new full lineup earns a swish; ordinary selections get the shoe squeak.
-    playCourtSound(completed ? "swish" : "squeak", true);
     write(next);
     setRestore(null);
     setNotice(`${player.name} added at ${currentLabel?.toLowerCase()}.`);

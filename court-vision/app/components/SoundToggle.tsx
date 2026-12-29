@@ -2,7 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from "react";
 import {
-  playCourtSound, setSoundEnabled, soundEnabled, soundServerSnapshot,
+  setSoundEnabled, soundEnabled, soundServerSnapshot,
   stopCourtSounds, subscribeSound, unlockCourtSound,
 } from "../../lib/court-sounds";
 
@@ -11,21 +11,15 @@ export default function SoundToggle() {
   useEffect(() => {
     // Persist the preference across routes and reloads, but honor browser gesture requirements.
     const gesture = (event: Event) => { if (event.isTrusted && soundEnabled()) void unlockCourtSound(); };
-    const select = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      if (event.target instanceof Element && event.target.closest("[data-cv-player-select]")) playCourtSound("squeak", true);
-    };
     const visibility = () => { if (document.hidden) stopCourtSounds(); };
     document.addEventListener("pointerup", gesture, true);
     document.addEventListener("touchend", gesture, true);
     document.addEventListener("keydown", gesture, true);
-    document.addEventListener("click", select, true);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       document.removeEventListener("pointerup", gesture, true);
       document.removeEventListener("touchend", gesture, true);
       document.removeEventListener("keydown", gesture, true);
-      document.removeEventListener("click", select, true);
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);

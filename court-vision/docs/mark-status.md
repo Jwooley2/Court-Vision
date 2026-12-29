@@ -3,6 +3,7 @@
 _Last reviewed: 2026-12-12. This is a planning and coordination record, not a claim that any agent is running continuously._
 
 ## December 29, 2026
+- Preview cohesive interior visual redesign and improved homepage basketball: charcoal, cream and gold palette and Oswald headings on all routes; original unbranded photorealistic basketball WebP, frame-rate independent scroll damping, stable layout anchors, rolling flight and landing squash. Founder requested only bounce and whiteboard marker sounds; the selection/swish recordings are omitted from active triggers and the proposed deployment while preserved in the previous release. No changes to data, player role/grade formulas, rankings, or comparison logic. Await release approval.
 - Preview optional Court Vision sound effects using CC0 field recordings: bounce on feature landings, shoe squeak on player selection, net swish when completing a lineup, dry marker during intentional intro playback. Off by default; browser-local persistent control, locally bundled CC0 recordings with source and edit provenance in public/sounds/credits.json; no new dependencies, costs, data or grade changes. Await review and explicit production approval.
 
 ## December 28, 2026

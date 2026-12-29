@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import HomeMotion, { HomeMotionToggle } from "./components/HomeMotion";
 import { ReplayOpeningIntro } from "./components/OpeningIntro";
 import "./home.css";
@@ -17,13 +18,9 @@ function ScrollBall() {
   return <div className="cv-ball-route" aria-hidden="true">
     <div className="cv-ball-track"/>
     <div className="cv-scroll-ball">
-      <svg viewBox="0 0 48 48" width="48" height="48">
-        <defs><radialGradient id="cv-ball-fill" cx="34%" cy="26%" r="76%"><stop stopColor="#ffd287"/><stop offset=".43" stopColor="#ee993a"/><stop offset="1" stopColor="#a85519"/></radialGradient><clipPath id="cv-ball-clip"><circle cx="24" cy="24" r="21"/></clipPath></defs>
-        <circle cx="24" cy="24" r="21" fill="url(#cv-ball-fill)" stroke="#ffcb76" strokeWidth="1.25"/>
-        <g stroke="#4a2816" strokeWidth="1.9" fill="none" clipPath="url(#cv-ball-clip)">
-          <path d="M24 2v44M2 24h44M9 6Q25 24 9 42M39 6Q23 24 39 42"/>
-        </g>
-      </svg>
+      <div className="cv-ball-impact">
+        <Image className="cv-ball-image" src="/brand/scroll-basketball.webp" width={56} height={56} alt="" loading="eager" unoptimized />
+      </div>
     </div>
   </div>;
 }

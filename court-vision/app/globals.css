@@ -1,47 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: light;
-  --background: #f8fafc;
-  --surface: #ffffff;
-  --surface-hover: #f1f5f9;
-  --border: #e2e8f0;
-
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-
-  --accent: #1e3a8a;
-  --accent-hover: #1e40af;
-  --button-text: #ffffff;
-
-  --gold: #d97706;
-  --gold-soft: #fef3c7;
-
-  --success: #15803d;
-  --danger: #b91c1c;
+@font-face {
+  font-family: "CV Oswald";
+  src: url("/brand/oswald-bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --background: #0f172a;
-    --surface: #1e293b;
-    --surface-hover: #273449;
-    --border: #334155;
-
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --button-text: #0f172a;
-
-    --gold: #fbbf24;
-    --gold-soft: #422006;
-
-    --success: #4ade80;
-    --danger: #f87171;
-  }
+/* The same charcoal, cream and gold palette as the Court Vision landing page. */
+:root {
+  color-scheme: dark;
+  --background: #111113;
+  --surface: #1c1c20;
+  --surface-hover: #2b2927;
+  --border: #524b40;
+  --text-primary: #fff3d7;
+  --text-secondary: #c5c0b5;
+  --accent: #f2b441;
+  --accent-hover: #ffd17b;
+  --button-text: #171410;
+  --gold: #f2b441;
+  --gold-soft: #3d3021;
+  --success: #81d6a4;
+  --danger: #ffaaa7;
+  --cv-heading: "CV Oswald", "Arial Narrow", Arial, sans-serif;
+  --cv-panel: linear-gradient(145deg, #222225, #1a1a1d 85%);
+  --cv-shadow: 0 12px 30px rgb(0 0 0 / .2);
 }
 
 * {
@@ -57,7 +41,7 @@ body {
 body {
   background: var(--background);
   color: var(--text-primary);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
 a {
@@ -398,4 +382,125 @@ body:has(.cv-opening[open]) { overflow: hidden; }
 @media (max-width: 360px) {
   .site-header { padding-inline: .5rem; gap: .25rem; }
   .site-header .site-menu-toggle { padding-inline: .5rem; }
+}
+
+
+/* Interior page identity. Keep court/trophy imagery subtle, with readability first. */
+.site-header:not(.cv-home-header) {
+  background: rgb(17 17 19 / .96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: rgb(255 243 215 / .12);
+  padding-inline: max(2rem, calc((100vw - 1280px)/2));
+}
+.site-header:not(.cv-home-header) .site-logo {
+  display: inline-flex; flex-direction: row; align-items: center;
+  gap: .65rem; font-family: var(--cv-heading); font-size: 1.5rem;
+  letter-spacing: .035em; min-height: 44px;
+}
+.site-header:not(.cv-home-header) .site-logo img { width: 38px; height: 38px; }
+.site-header:not(.cv-home-header) .site-logo::after { display: none; }
+.site-header:not(.cv-home-header) .site-nav a {
+  min-height: 44px; display: inline-flex; align-items: center;
+}
+.site-header:not(.cv-home-header) .site-nav a[data-active="true"] {
+  border-bottom: 2px solid var(--accent);
+}
+.page, .players-page {
+  max-width: 1160px; margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem);
+}
+.page-title, .players-directory-title, .players-profile-title {
+  font-family: var(--cv-heading); font-weight: 700;
+  font-size: clamp(2.1rem, 6vw, 3.75rem); line-height: 1.12;
+  letter-spacing: .015em; color: var(--text-primary);
+}
+.page-title, .players-directory-title { text-transform: uppercase; }
+.page-title::after, .players-directory-title::after {
+  display: block; content: ""; width: 2.75rem; height: 3px;
+  background: var(--gold); border-radius: 2px; margin-block: .85rem;
+}
+.page .card, .players-page > div > a[href^="/players/"],
+.players-page > header {
+  background-image: var(--cv-panel) !important;
+  box-shadow: var(--cv-shadow);
+}
+.players-page > div > a[href^="/players/"] {
+  transition: transform .25s ease, box-shadow .25s ease;
+  overflow: hidden;
+}
+.players-page > div > a[href^="/players/"] h2 {
+  font-family: var(--cv-heading); font-size: 1.6rem;
+  font-weight: 700; letter-spacing: .01em; line-height: 1.25;
+}
+.players-page > div > a[href^="/players/"] p { font-size: .9rem; line-height: 1.5; }
+.players-page > div > a[href^="/players/"] p:last-child {
+  font-size: .82rem; border-top: 1px solid var(--border);
+  padding-top: .65rem; margin-top: .65rem; color: var(--text-secondary);
+}
+@media (hover: hover) {
+  .players-page > div > a[href^="/players/"]:hover {
+    transform: translateY(-3px); box-shadow: 0 12px 30px rgb(0 0 0 / .36), 0 0 0 1px var(--accent);
+  }
+}
+.players-directory-title, .players-profile-title { margin-bottom: .75rem; }
+.players-filters {
+  padding: 1rem; border: 1px solid var(--border);
+  border-radius: .85rem; background: var(--cv-panel);
+}
+.players-filters :is(input,select) { border-color: var(--border); }
+.players-back { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.players-page > header { border-radius: 1rem; padding: clamp(1rem,3vw,1.75rem); }
+.players-profile-title { margin-top: 0; }
+.players-page > header dl {
+  border-top: 1px solid var(--border); padding-top: 1rem;
+}
+.players-page > header dl dt {
+  color: var(--text-secondary); font-size: .8rem;
+}
+.players-page > header dl dd { font-weight: 700; font-size: .95rem; }
+.players-page > p.leading-relaxed {
+  padding: .6rem 0 .6rem 1rem; border-left: 3px solid var(--gold);
+  font-size: 1.05rem; line-height: 1.7;
+}
+.players-page > section {
+  border: 1px solid var(--border); border-radius: .9rem;
+  padding: clamp(.85rem, 3vw, 1.4rem); background: var(--cv-panel);
+  box-shadow: var(--cv-shadow);
+}
+.players-page > section h2 {
+  font-family: var(--cv-heading); font-weight: 700;
+  font-size: 1.6rem; letter-spacing: .015em; margin-bottom: .6rem;
+}
+.players-page > section > p { color: var(--text-secondary); margin-bottom: .8rem; }
+.players-page > section > details {
+  border-top: 1px solid var(--border); padding-block: .35rem;
+}
+.players-page > section > details > ul {
+  color: var(--text-secondary); font-size: .9rem; line-height: 1.7;
+  padding-left: 1.3rem; padding-bottom: .5rem;
+}
+.players-accolade-toggle { color: var(--accent); }
+.players-page table { font-variant-numeric: tabular-nums; }
+.players-page table thead { color: var(--accent); }
+.players-page button { border-radius: .55rem; }
+@media (max-width: 960px) {
+  .site-header:not(.cv-home-header) { padding-inline: 1rem; }
+}
+@media (max-width: 720px) {
+  .site-header:not(.cv-home-header) .site-logo {
+    font-size: 1.2rem; gap: .4rem;
+  }
+  .site-header:not(.cv-home-header) .site-logo img { width: 32px; height: 32px; }
+  .site-header:not(.cv-home-header) .site-nav a[data-active="true"] { border-bottom: 0; }
+  .players-filters { padding: .7rem; }
+}
+@media (max-width: 360px) {
+  .site-header:not(.cv-home-header) { padding-inline: .5rem; }
+  .site-header:not(.cv-home-header) .site-logo { font-size: 1.02rem; gap: .3rem; }
+  .site-header:not(.cv-home-header) .site-logo img { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .players-page > div > a[href^="/players/"], .page .card { transition: none; }
+  .players-page > div > a[href^="/players/"]:hover, .page .card:hover { transform: none; }
 }
