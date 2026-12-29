@@ -6,6 +6,7 @@ import {
   type ComparisonPlayer, type CompareScale, type CompareView,
 } from "../../lib/player-comparison";
 import type { SharedComparison } from "../../lib/comparison-link";
+import { playCourtSound } from "../../lib/court-sounds";
 import styles from "./compare.module.css";
 import ComparisonHonors from "./ComparisonHonors";
 import ComparisonSummary from "./ComparisonSummary";
@@ -35,6 +36,7 @@ export default function ComparisonBoard({players, preview = false, fixtureMode =
         <span>{side === "left" ? "Player 1" : "Player 2"}</span>
         <select value={player.id} onChange={(e) => {
           const id = Number(e.target.value);
+          if (id !== player.id) playCourtSound("squeak", true);
           setEditing(true);
           setPair((current) => current ? pickComparison(current, side, id, players) : current);
         }}>

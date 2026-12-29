@@ -2,10 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import OpeningArtwork from "./OpeningArtwork";
+import { playCourtSound, stopCourtSounds, unlockCourtSound } from "../../lib/court-sounds";
 
 const STORAGE_KEY = "court-vision:opening-intro:v1";
 const REPLAY_EVENT = "court-vision:replay-opening";
 const DURATION = 4.6;
+const MARKER_CUES = [.15, .45, .75, 1.04, 1.37, 1.70, 2.04];
 
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const progress = (t: number, a: number, b: number) => {
@@ -96,6 +98,7 @@ export default function OpeningIntro() {
     function stop() {
       cancelAnimationFrame(frame);
       window.clearTimeout(finishTimer);
+      stopCourtSounds("marker");
     }
     function close() {
       stop();
@@ -115,10 +118,16 @@ export default function OpeningIntro() {
       // A timer also closes the modal if requestAnimationFrame pauses in a background tab.
       finishTimer = window.setTimeout(close, DURATION * 1000 + 220);
       const began = performance.now();
+      let nextCue = 0;
       const tick = (now: number) => {
         if (!dialog.open) return;
         const elapsed = (now - began) / 1000;
         render(elapsed);
+        // Play at the start of drawn strokes. Missed/background frames do not queue sound.
+        while (nextCue < MARKER_CUES.length && elapsed >= MARKER_CUES[nextCue]) {
+          const cue = MARKER_CUES[nextCue++];
+          if (elapsed - cue < .12) playCourtSound("marker");
+        }
         if (elapsed < DURATION) frame = requestAnimationFrame(tick);
         else close();
       };
@@ -172,7 +181,7 @@ export function ReplayOpeningIntro() {
   return (
     <div className="cv-opening-replay-control">
       <button type="button" className="cv-opening-replay"
-        onClick={() => window.dispatchEvent(new Event(REPLAY_EVENT))}>
+        onClick={() => { void unlockCourtSound(); window.dispatchEvent(new Event(REPLAY_EVENT)); }}>
         ↻ Replay intro
       </button>
       <span className="cv-opening-motion-note">

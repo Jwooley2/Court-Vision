@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { playCourtSound } from "../../lib/court-sounds";
 
 const MOTION_EVENT = "court-vision:home-motion";
 
@@ -34,6 +35,8 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
     let frame = 0;
     let observer: IntersectionObserver | undefined;
     let lastActive = -1;
+    let priorGuide: number | null = null;
+    let scrolled = false;
     const allowed = () => !motion.matches || override;
 
     const update = () => {
@@ -51,7 +54,14 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
         return r.top - areaBounds.top + r.height * .50;
       });
       const first = anchors[0], last = anchors[anchors.length - 1];
-      const guide = Math.max(first, Math.min(last, window.innerHeight * .56 - areaBounds.top));
+      const rawGuide = window.innerHeight * .56 - areaBounds.top;
+      const guide = Math.max(first, Math.min(last, rawGuide));
+      // A landing is a crossing of an actual feature anchor, not each scroll event.
+      if (scrolled && priorGuide !== null && anchors.some(anchor =>
+        (priorGuide! < anchor && rawGuide >= anchor) || (priorGuide! > anchor && rawGuide <= anchor)
+      )) playCourtSound("bounce");
+      priorGuide = rawGuide;
+      scrolled = false;
       let interval = 0;
       while (interval < anchors.length - 2 && guide > anchors[interval + 1]) interval++;
       const a = anchors[interval], b = anchors[interval + 1];
@@ -75,14 +85,15 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
         lastActive = active;
       }
     };
-    const scroll = () => {
-      if (!frame && allowed()) frame = requestAnimationFrame(update);
-    };
+    const resize = () => { if (!frame && allowed()) frame = requestAnimationFrame(update); };
+    const scroll = () => { scrolled = true; resize(); };
     const configure = () => {
       window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", scroll);
+      window.removeEventListener("resize", resize);
       cancelAnimationFrame(frame);
       frame = 0;
+      priorGuide = null;
+      scrolled = false;
       observer?.disconnect();
       page.style.setProperty("--cv-parallax", "0px");
       page.dataset.motionOptIn = String(override);
@@ -93,7 +104,7 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
         return;
       }
       window.addEventListener("scroll", scroll, { passive: true });
-      window.addEventListener("resize", scroll, { passive: true });
+      window.addEventListener("resize", resize, { passive: true });
       update();
       if ("IntersectionObserver" in window) {
         observer = new IntersectionObserver((entries) => {
@@ -118,7 +129,7 @@ export default function HomeMotion({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       observer?.disconnect();
       window.removeEventListener("scroll", scroll);
-      window.removeEventListener("resize", scroll);
+      window.removeEventListener("resize", resize);
       motion.removeEventListener?.("change", configure);
       window.removeEventListener(MOTION_EVENT, handleOptIn);
     };
