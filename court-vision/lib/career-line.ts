@@ -16,6 +16,7 @@ export type CareerProfile = {
   statsSource?: string;
   playoffSource?: string;
   seasonSource?: string;
+  sourceCredits?: Partial<Record<"regular" | "playoffs", { url: string; label: string; licenseUrl?: string; licenseLabel?: string }[]>>;
   dataSource?: string;
   dataSourceLabel?: string;
   dataSourceLicense?: string;

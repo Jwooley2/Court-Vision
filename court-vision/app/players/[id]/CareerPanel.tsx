@@ -101,6 +101,13 @@ export default function CareerPanel({ profile }: { profile: CareerProfile }) {
           Playoff shooting totals: <a className="underline" href={profile.playoffShootingSource}>DatabaseBasketball</a>.
         </p>
       )}
+      {profile.sourceCredits?.[regular ? "regular" : "playoffs"]?.length ? (
+        <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
+          Career data: {profile.sourceCredits[regular ? "regular" : "playoffs"]!.map((credit, index) => (
+            <span key={credit.url}>{index > 0 ? "; " : ""}<a className="underline" href={credit.url}>{credit.label}</a>{credit.licenseUrl && <> (<a className="underline" href={credit.licenseUrl}>{credit.licenseLabel}</a>)</>}</span>
+          ))}. Averages and percentages calculated by Court Vision.
+        </p>
+      ) : null}
       {profile.dataSource && (
         <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>
           Career data: <a className="underline" href={profile.dataSource}>{profile.dataSourceLabel ?? "DatabaseBasketball"}</a>{profile.dataSourceLicense && <> (<a className="underline" href={profile.dataSourceLicense}>{profile.dataSourceLicenseLabel ?? "CC BY 4.0"}</a>; career averages and percentages calculated by Court Vision)</>}.
