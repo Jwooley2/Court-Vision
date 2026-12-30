@@ -1,4 +1,4 @@
-# Court Vision data discrepancy policy — proposed December 30, 2026
+# Court Vision data discrepancy policy — approved December 30, 2026
 
 ## Source hierarchy
 Prefer the lawfully obtained BALLDONTLIE NBA All-Star career aggregates. Reconcile the same league, split, completion cutoff, appearances and stat availability with NBA.com and Basketball-Reference. Both references remain visible; credit actual provider(s) for reusable data. Exact archived values may still be used when the archive's reusable scope has been reviewed and both references confirm them. Do not substitute data from reference sites merely because a value differs.
@@ -18,4 +18,4 @@ Run locally:
 python scripts/test-career-discrepancies.py
 python scripts/validate-career-batch.py path/to/review
 ```
-Checker reads the existing five CSVs (players, career, checks, awards, sources), produces a private JSON audit, and cannot write to production. Source-use approval remains independent of accuracy. Publication and production database changes still require Jake's approval.
+Checker reads the existing five CSVs (players, career, checks, awards, sources), produces a private JSON audit, and cannot write to production. Source-use approval remains independent of accuracy. Publication and production database changes still require Jake's approval. Jake approved this policy and Gervin's release on December 30, 2026.
