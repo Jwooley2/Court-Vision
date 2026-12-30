@@ -86,6 +86,14 @@ export function comparisonValue(value: number | null, format: Format): string {
   return decimal.format(value) + (format === "percent" ? "%" : "");
 }
 
+// Highlight only a visibly higher verified number. Equal displayed values
+// stay neutral even if their unrounded averages differ by a fraction.
+export function comparisonLeader(left: number | null, right: number | null, format: Format): "left" | "right" | null {
+  if (left === null || right === null || !Number.isFinite(left) || !Number.isFinite(right) || left < 0 || right < 0) return null;
+  if (comparisonValue(left, format) === comparisonValue(right, format)) return null;
+  return left > right ? "left" : "right";
+}
+
 // Relative emphasis only: never compare an unknown value with a verified count.
 export function awardPairWidths(left: number | null, right: number | null): [number, number] | null {
   if (left === null || right === null || !Number.isFinite(left) || !Number.isFinite(right) || left < 0 || right < 0) return null;

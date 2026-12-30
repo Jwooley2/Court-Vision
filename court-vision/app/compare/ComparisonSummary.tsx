@@ -2,7 +2,7 @@
 
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { summarizeMatchup } from "../../lib/comparison-summary";
-import type { ComparisonPlayer } from "../../lib/player-comparison";
+import { comparisonLeader, type ComparisonPlayer } from "../../lib/player-comparison";
 import { activeCriteria, criteria, longevityCriteria, overlapsTotalAccolades, presets, type Criterion, type Weights } from "../../lib/rankings";
 import { parseSavedPresets, SAVED_PRESET_KEY } from "../../lib/saved-rankings";
 import { comparisonLinkQuery, type SharedComparison } from "../../lib/comparison-link";
@@ -99,9 +99,12 @@ export default function ComparisonSummary({players,left,right,shared,preview,edi
           <thead><tr><th scope="col">Criterion</th><th scope="col">{left.name}</th><th scope="col">{right.name}</th></tr></thead>
           <tbody>{active.map(({ key, label, unit }) => {
             const driver = answer.drivers.find(d => d.key === key);
+            const leader = comparisonLeader(l.values[key], r.values[key], "decimal");
+            const lv = metricLine(l.values[key]), rv = metricLine(r.values[key]);
             return <tr key={key}>
               <th scope="row">{label}<small>Weight {weights[key]}/5 · {unit}</small>{driver && <small>Edge: {driver.leading}</small>}</th>
-              <td>{metricLine(l.values[key])}</td><td>{metricLine(r.values[key])}</td>
+              <td data-leading={leader === "left"} data-missing={l.values[key] === null} aria-label={leader === "left" ? `${lv}, higher value` : undefined}>{lv}</td>
+              <td data-leading={leader === "right"} data-missing={r.values[key] === null} aria-label={leader === "right" ? `${rv}, higher value` : undefined}>{rv}</td>
             </tr>;
           })}</tbody>
         </table>

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  comparisonRows, comparisonValue, pickComparison, startingPair,
+  comparisonRows, comparisonValue, comparisonLeader, pickComparison, startingPair,
   type ComparisonPlayer, type CompareScale, type CompareView,
 } from "../../lib/player-comparison";
 import type { SharedComparison } from "../../lib/comparison-link";
@@ -92,13 +92,17 @@ export default function ComparisonBoard({players, preview = false, fixtureMode =
           <caption>{viewName}{scale === "average" ? " · Per game" : " · Career totals"}</caption>
           <colgroup><col className={styles.labelColumn} /><col /><col /></colgroup>
           <thead><tr><th scope="col">Category</th><th scope="col" data-side="left">{left.name}</th><th scope="col" data-side="right">{right.name}</th></tr></thead>
-          <tbody>{comparisonRows(left,right,view,scale).map(({ key,label,left:leftValue,right:rightValue,format }) => (
-            <tr key={key}><th scope="row">{label}</th>
-              <td data-missing={leftValue === null}>{comparisonValue(leftValue,format)}</td>
-              <td data-missing={rightValue === null}>{comparisonValue(rightValue,format)}</td></tr>
-          ))}</tbody>
+          <tbody>{comparisonRows(left,right,view,scale).map(({ key,label,left:leftValue,right:rightValue,format }) => {
+            const leader = comparisonLeader(leftValue, rightValue, format);
+            const l = comparisonValue(leftValue, format), r = comparisonValue(rightValue, format);
+            return <tr key={key}><th scope="row">{label}</th>
+              <td data-missing={leftValue === null} data-leading={leader === "left"} aria-label={leader === "left" ? `${l}, higher value` : undefined}>{l}</td>
+              <td data-missing={rightValue === null} data-leading={leader === "right"} aria-label={leader === "right" ? `${r}, higher value` : undefined}>{r}</td>
+            </tr>;
+          })}</tbody>
         </table>
         <div className={styles.notes} id="compare-notes">
+          <p><span className={styles.leadLegend}>Green</span> marks the higher value in each row. Equal or unavailable comparisons stay neutral.</p>
           <p>— means unavailable or not applicable. It isn’t zero.</p>
             <p>Games and seasons are counts; shooting percentages always use the selected career split.</p>
             {[left,right].map((p) => p.scope && <p key={p.id}><strong>{p.name}:</strong> {p.scope}</p>)}

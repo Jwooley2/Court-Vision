@@ -1,4 +1,4 @@
-import { comparisonAwards, comparisonValue, awardPairWidths, type ComparisonPlayer } from "../../lib/player-comparison";
+import { comparisonAwards, comparisonValue, comparisonLeader, awardPairWidths, type ComparisonPlayer } from "../../lib/player-comparison";
 import styles from "./compare.module.css";
 
 const headline = ["titles", "mvps", "finalsMvps", "dpoys"] as const;
@@ -15,20 +15,22 @@ export default function ComparisonHonors({ left, right }: { left: ComparisonPlay
   function row(key: Award, featured = false) {
     const label = comparisonAwards.find((item) => item.key === key)?.label ?? key;
     const widths = featured ? awardPairWidths(left.awards[key],right.awards[key]) : null;
+    const leader = comparisonLeader(left.awards[key], right.awards[key], "count");
     return <tr key={key}>
       <th scope="row">{label}</th>
       {([["left",left],["right",right]] as const).map(([side,p],i) => {
         const count = p.awards[key];
         const years = p.awardSeasons?.[key];
         const value = comparisonValue(count,"count");
-        return <td key={side} data-side={side} data-missing={count === null}>
+        const leads = leader === side;
+        return <td key={side} data-side={side} data-missing={count === null} data-leading={leads}>
           {count !== null && count > 0 && years?.length === count && key !== "totalAccolades" ?
             <details className={styles.awardDates} key={p.id}>
-              <summary aria-label={`${p.name}, ${label}: ${value}. Show award seasons`}>
+              <summary aria-label={`${p.name}, ${label}: ${value}.${leads ? " Higher value." : ""} Show award seasons`}>
                 <span data-award-count>{value}</span>
               </summary>
               <p>{years.map((year) => `${year - 1}–${String(year % 100).padStart(2,"0")}`).join(", ")}</p>
-            </details> : <span data-award-count>{value}</span>}
+            </details> : <span data-award-count aria-label={leads ? `${value}, higher value` : undefined}>{value}</span>}
           {widths && <span className={styles.awardBar} aria-hidden="true"><span style={{width:`${widths[i]}%`}} /></span>}
         </td>;
       })}
@@ -39,7 +41,7 @@ export default function ComparisonHonors({ left, right }: { left: ComparisonPlay
     <div className={styles.sectionTop}>
       <p className={styles.eyebrow}>NBA career résumé</p>
       <h2 id="honors-title">Honors &amp; accolades</h2>
-      <p>Pick a count to see the seasons behind it.</p>
+      <p>Pick a count to see the seasons behind it. Green marks the higher verified count.</p>
     </div>
     <table className={styles.table} aria-label="Championships and major NBA awards">
       {columns}{headers}
