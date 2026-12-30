@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import {comparisonRows, comparisonValue, awardPairWidths, pickComparison, startingPair, toComparisonPlayer} from "./player-comparison";
+import {comparisonRows, comparisonValue, comparisonLeader, awardPairWidths, pickComparison, startingPair, toComparisonPlayer} from "./player-comparison";
 
 const make = (id:number, external_id:string, name:string, award?:string) => toComparisonPlayer({
   id, external_id, name, position:null, championships:null, mvps:null,
@@ -48,4 +48,27 @@ test("award emphasis compares only known, nonnegative counts", () => {
   assert.deepEqual(awardPairWidths(4,0),[100,0]);
   assert.equal(awardPairWidths(null,4),null);
   assert.equal(awardPairWidths(0,0),null);
+});
+
+
+test("row leaders require known values and do not break displayed ties", () => {
+  assert.equal(comparisonLeader(30.1, 26.8, "decimal"), "left");
+  assert.equal(comparisonLeader(26.8, 30.1, "decimal"), "right");
+  assert.equal(comparisonLeader(30.11, 30.14, "decimal"), null);
+  assert.equal(comparisonLeader(55.34, 55.31, "percent"), null);
+  assert.equal(comparisonLeader(56.8, 56.9, "percent"), "right");
+  assert.equal(comparisonLeader(0, 2, "count"), "right");
+  assert.equal(comparisonLeader(0, 0, "count"), null);
+  assert.equal(comparisonLeader(5, null, "count"), null);
+  assert.equal(comparisonLeader(null, 5, "count"), null);
+  assert.equal(comparisonLeader(NaN, 5, "count"), null);
+  assert.equal(comparisonLeader(-1, 2, "count"), null);
+  assert.equal(comparisonLeader(Infinity, 3, "count"), null);
+  const points = (view: "regular"|"playoffs", scale: "average"|"total") =>
+    comparisonRows(jordan, lebron, view, scale).find(r=>r.key==="points")!;
+  const av=points("regular","average"), tot=points("regular","total");
+  assert.equal(comparisonLeader(av.left,av.right,av.format),"left");
+  assert.equal(comparisonLeader(tot.left,tot.right,tot.format),"right");
+  const missing=comparisonRows(wilt,shaq,"playoffs","total").find(r=>r.key==="blocks")!;
+  assert.equal(comparisonLeader(missing.left,missing.right,missing.format),null);
 });

@@ -68,7 +68,7 @@
 .awardBar { display: block; margin: .2rem auto 0; max-width: 5rem; width: 78%; height: 3px; background: var(--surface-hover); border-radius: 999px; overflow: hidden; }
 .awardBar > span { display: block; height: 100%; background: var(--accent); border-radius: inherit; }
 td[data-side="right"] .awardBar > span { background: var(--gold); }
-.awardDates summary { color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: .14em; min-height: 44px; padding: .55rem .1rem; }
+.awardDates summary { color: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .14em; min-height: 44px; padding: .55rem .1rem; }
 .awardDates p { margin: .15rem 0 .3rem; color: var(--text-secondary); font-size: .78rem; font-weight: 400; }
 .allHonors > summary { min-height: 44px; border-top: 1px solid var(--border); cursor: pointer; color: var(--accent); padding: .65rem .85rem; font-weight: 750; }
 .groupHeading { color: var(--text-secondary); background: var(--surface-hover); }
@@ -164,3 +164,6 @@ td[data-side="right"] .awardBar > span { background: var(--opponent); }
 .table { font-variant-numeric: tabular-nums; }
 .answer { background: linear-gradient(125deg, #3d3021, #272526); }
 .scoreCards > div { background: var(--cv-panel); }
+
+/* Green is a row-level numeric advantage, never an overall player verdict. */
+.table td[data-leading="true"], .leadLegend { color: var(--success); font-weight: 800; }
