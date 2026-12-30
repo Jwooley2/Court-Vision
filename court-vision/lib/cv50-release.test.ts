@@ -16,3 +16,14 @@ test("all verified expansion profiles have two career splits and source attribut
   assert.equal(getCareerProfile("bob_pettit", null).career.playoffs?.threePct, null);
   assert.equal(getCareerProfile("chris_paul", null).career.regular?.steals, 2728);
 });
+
+test("Gervin uses the licensed playoff blocks total; historical three-point data stays unavailable", () => {
+  const { career, bio } = getCareerProfile("george_gervin", null);
+  assert.ok(bio?.includes("Iceman"));
+  assert.equal(career.regular?.points, 20708);
+  assert.equal(career.playoffs?.blocks, 50);
+  assert.equal(career.playoffs?.threePct, null);
+  assert.deepEqual(getPlayingDecades("george_gervin"), ["1970s","1980s"]);
+  assert.ok(career.sourceCredits?.regular?.some(s => s.label.includes("DatabaseBasketball")));
+  assert.ok(career.sourceCredits?.playoffs?.some(s => s.label === "BALLDONTLIE"));
+});

@@ -3,6 +3,7 @@
 type Decade = `${number}s`;
 
 const published = {
+  george_gervin: ["1970s","1980s"],
   isiah_thomas: ["1980s","1990s"],
   dwyane_wade: ["2000s","2010s"],
   john_havlicek: ["1960s","1970s"],

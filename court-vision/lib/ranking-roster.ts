@@ -23,6 +23,7 @@ type Row = {
 // This release's audited award cohort. A new player needs an award check before
 // the absence of a dated event can be treated as a verified zero.
 const reviewedThrough: Readonly<Record<string, number | undefined>> = {
+  george_gervin: 1986,
   isiah_thomas: 1994,
   dwyane_wade: 2019,
   john_havlicek: 1978,
