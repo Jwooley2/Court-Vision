@@ -67,7 +67,7 @@ export default function ComparisonBoard({players, preview = false, fixtureMode =
       </div>
       <div className={`${styles.group} ${styles.pageModes}`} role="group" aria-label="Comparison view">
         <button type="button" aria-pressed={!showSummary} onClick={() => setShowSummary(false)}>Career comparison</button>
-        <button type="button" aria-pressed={showSummary} onClick={() => setShowSummary(true)}>Summary</button>
+        <button type="button" aria-pressed={showSummary} onClick={() => setShowSummary(true)}>Summarize &amp; Share</button>
       </div>
       <div hidden={!showSummary}><ComparisonSummary players={players} left={left} right={right} shared={shared} preview={preview} editing={editing} beginEditing={() => setEditing(true)} /></div>
       <div hidden={showSummary}>
